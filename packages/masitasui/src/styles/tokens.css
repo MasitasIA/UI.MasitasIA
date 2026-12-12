@@ -1,0 +1,465 @@
+/*
+ * MasitasUI — tokens de diseño.
+ * ARCHIVO GENERADO por scripts/generate-tokens.ts desde src/lib/design-tokens.ts. No editar a mano.
+ *
+ * Solo declara custom properties (--ms-*) y la fuente pixel: no aplica estilos a tu proyecto.
+ * Modo de color: agregá data-theme="light" | "dark" | "system" en <html> o en cualquier contenedor.
+ * Sin data-theme, los componentes se ven en modo claro.
+ * Fuente: Silkscreen (SIL Open Font License 1.1, ver fonts/OFL.txt).
+ */
+
+@font-face {
+  font-family: 'Masitas Pixel';
+  src: url('./fonts/silkscreen-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Masitas Pixel';
+  src: url('./fonts/silkscreen-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer masitas {
+  :root {
+    --ms-px: 2px;
+    --ms-space-0: 0;
+    --ms-space-1: 4px;
+    --ms-space-2: 8px;
+    --ms-space-3: 12px;
+    --ms-space-4: 16px;
+    --ms-space-5: 20px;
+    --ms-space-6: 24px;
+    --ms-space-7: 32px;
+    --ms-space-8: 40px;
+    --ms-space-9: 48px;
+    --ms-space-10: 64px;
+    --ms-space-11: 80px;
+    --ms-space-12: 96px;
+    --ms-font-display: 'Masitas Pixel', 'Courier New', ui-monospace, monospace;
+    --ms-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --ms-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+    --ms-text-xs: 0.75rem;
+    --ms-text-sm: 0.875rem;
+    --ms-text-md: 1rem;
+    --ms-text-lg: 1.125rem;
+    --ms-text-xl: 1.375rem;
+    --ms-text-2xl: 1.75rem;
+    --ms-text-3xl: 2.25rem;
+    --ms-text-4xl: 3rem;
+    --ms-leading-tight: 1.2;
+    --ms-leading-normal: 1.55;
+    --ms-duration-fast: 90ms;
+    --ms-duration-base: 160ms;
+    --ms-duration-slow: 280ms;
+    --ms-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ms-ease-steps: steps(4, jump-end);
+    --ms-z-dropdown: 1000;
+    --ms-z-sticky: 1100;
+    --ms-z-overlay: 1200;
+    --ms-z-toast: 1300;
+    --ms-z-tooltip: 1400;
+    --ms-bg-light: #fffbf3;
+    --ms-bg-dark: #17100d;
+    --ms-bg-subtle-light: #fff4de;
+    --ms-bg-subtle-dark: #1e1511;
+    --ms-surface-light: #fffdf8;
+    --ms-surface-dark: #221813;
+    --ms-surface-raised-light: #ffffff;
+    --ms-surface-raised-dark: #2c201a;
+    --ms-surface-sunken-light: #fff4de;
+    --ms-surface-sunken-dark: #120c09;
+    --ms-text-light: #1e110c;
+    --ms-text-dark: #fff4de;
+    --ms-text-muted-light: #87573f;
+    --ms-text-muted-dark: #cdb48a;
+    --ms-text-inverse-light: #fffbf3;
+    --ms-text-inverse-dark: #1e110c;
+    --ms-border-light: #2f1b14;
+    --ms-border-dark: #7f6b4f;
+    --ms-border-muted-light: #ead3a8;
+    --ms-border-muted-dark: #3b3126;
+    --ms-shadow-light: #2f1b14;
+    --ms-shadow-dark: #000000;
+    --ms-focus-light: #3d63db;
+    --ms-focus-dark: #84a5ff;
+    --ms-overlay-light: rgb(30 17 12 / 0.55);
+    --ms-overlay-dark: rgb(0 0 0 / 0.7);
+    --ms-primary-light: #c92a4b;
+    --ms-primary-dark: #ff5c7a;
+    --ms-primary-hover-light: #a01f3b;
+    --ms-primary-hover-dark: #ff8da1;
+    --ms-primary-active-light: #78172d;
+    --ms-primary-active-dark: #ffb8c4;
+    --ms-primary-contrast-light: #ffffff;
+    --ms-primary-contrast-dark: #140b08;
+    --ms-primary-subtle-light: #fff0f2;
+    --ms-primary-subtle-dark: #4f0f1e;
+    --ms-primary-text-light: #a01f3b;
+    --ms-primary-text-dark: #ff8da1;
+    --ms-secondary-light: #e39539;
+    --ms-secondary-dark: #f2b35e;
+    --ms-secondary-hover-light: #c8782a;
+    --ms-secondary-hover-dark: #f9d094;
+    --ms-secondary-active-light: #a35e1f;
+    --ms-secondary-active-dark: #fde8c8;
+    --ms-secondary-contrast-light: #1e110c;
+    --ms-secondary-contrast-dark: #140b08;
+    --ms-secondary-subtle-light: #fff6ea;
+    --ms-secondary-subtle-dark: #3a210c;
+    --ms-secondary-text-light: #7d4718;
+    --ms-secondary-text-dark: #f9d094;
+    --ms-accent-light: #2dbe8c;
+    --ms-accent-dark: #55d6a6;
+    --ms-accent-hover-light: #1c9c72;
+    --ms-accent-hover-dark: #8fe8c6;
+    --ms-accent-active-light: #157c5b;
+    --ms-accent-active-dark: #c6f4e2;
+    --ms-accent-contrast-light: #1e110c;
+    --ms-accent-contrast-dark: #140b08;
+    --ms-accent-subtle-light: #e9fbf4;
+    --ms-accent-subtle-dark: #072a20;
+    --ms-accent-text-light: #116047;
+    --ms-accent-text-dark: #8fe8c6;
+    --ms-neutral-light: #f7e6c4;
+    --ms-neutral-dark: #3b3126;
+    --ms-neutral-hover-light: #ead3a8;
+    --ms-neutral-hover-dark: #5a4b38;
+    --ms-neutral-active-light: #cdb48a;
+    --ms-neutral-active-dark: #7f6b4f;
+    --ms-neutral-contrast-light: #1e110c;
+    --ms-neutral-contrast-dark: #fff4de;
+    --ms-neutral-subtle-light: #fff4de;
+    --ms-neutral-subtle-dark: #241d17;
+    --ms-neutral-text-light: #573224;
+    --ms-neutral-text-dark: #ead3a8;
+    --ms-success-light: #157c5b;
+    --ms-success-dark: #2dbe8c;
+    --ms-success-contrast-light: #ffffff;
+    --ms-success-contrast-dark: #140b08;
+    --ms-success-subtle-light: #e9fbf4;
+    --ms-success-subtle-dark: #072a20;
+    --ms-success-text-light: #116047;
+    --ms-success-text-dark: #55d6a6;
+    --ms-warning-light: #f5c518;
+    --ms-warning-dark: #ffd93f;
+    --ms-warning-contrast-light: #1e110c;
+    --ms-warning-contrast-dark: #140b08;
+    --ms-warning-subtle-light: #fffbe5;
+    --ms-warning-subtle-dark: #332702;
+    --ms-warning-text-light: #7c5f06;
+    --ms-warning-text-dark: #ffe77a;
+    --ms-danger-light: #c2410c;
+    --ms-danger-dark: #f56a35;
+    --ms-danger-hover-light: #9a330a;
+    --ms-danger-hover-dark: #ff8e61;
+    --ms-danger-contrast-light: #ffffff;
+    --ms-danger-contrast-dark: #140b08;
+    --ms-danger-subtle-light: #fff1eb;
+    --ms-danger-subtle-dark: #4a1804;
+    --ms-danger-text-light: #9a330a;
+    --ms-danger-text-dark: #ff8e61;
+    --ms-info-light: #2e4cb5;
+    --ms-info-dark: #84a5ff;
+    --ms-info-contrast-light: #ffffff;
+    --ms-info-contrast-dark: #140b08;
+    --ms-info-subtle-light: #eef3ff;
+    --ms-info-subtle-dark: #10193b;
+    --ms-info-text-light: #24398a;
+    --ms-info-text-dark: #b0c6ff;
+    --ms-chart-1-light: #c92a4b;
+    --ms-chart-1-dark: #ff5c7a;
+    --ms-chart-2-light: #c8782a;
+    --ms-chart-2-dark: #f2b35e;
+    --ms-chart-3-light: #1c9c72;
+    --ms-chart-3-dark: #55d6a6;
+    --ms-chart-4-light: #3d63db;
+    --ms-chart-4-dark: #84a5ff;
+    --ms-chart-5-light: #8a4fe0;
+    --ms-chart-5-dark: #b98cff;
+    --ms-chart-6-light: #d4a50c;
+    --ms-chart-6-dark: #ffd93f;
+  }
+
+  :root,
+  [data-theme] {
+    --ms-color-bg: var(--ms-bg-light);
+    --ms-color-bg-subtle: var(--ms-bg-subtle-light);
+    --ms-color-surface: var(--ms-surface-light);
+    --ms-color-surface-raised: var(--ms-surface-raised-light);
+    --ms-color-surface-sunken: var(--ms-surface-sunken-light);
+    --ms-color-text: var(--ms-text-light);
+    --ms-color-text-muted: var(--ms-text-muted-light);
+    --ms-color-text-inverse: var(--ms-text-inverse-light);
+    --ms-color-border: var(--ms-border-light);
+    --ms-color-border-muted: var(--ms-border-muted-light);
+    --ms-color-shadow: var(--ms-shadow-light);
+    --ms-color-focus: var(--ms-focus-light);
+    --ms-color-overlay: var(--ms-overlay-light);
+    --ms-color-primary: var(--ms-primary-light);
+    --ms-color-primary-hover: var(--ms-primary-hover-light);
+    --ms-color-primary-active: var(--ms-primary-active-light);
+    --ms-color-primary-contrast: var(--ms-primary-contrast-light);
+    --ms-color-primary-subtle: var(--ms-primary-subtle-light);
+    --ms-color-primary-text: var(--ms-primary-text-light);
+    --ms-color-secondary: var(--ms-secondary-light);
+    --ms-color-secondary-hover: var(--ms-secondary-hover-light);
+    --ms-color-secondary-active: var(--ms-secondary-active-light);
+    --ms-color-secondary-contrast: var(--ms-secondary-contrast-light);
+    --ms-color-secondary-subtle: var(--ms-secondary-subtle-light);
+    --ms-color-secondary-text: var(--ms-secondary-text-light);
+    --ms-color-accent: var(--ms-accent-light);
+    --ms-color-accent-hover: var(--ms-accent-hover-light);
+    --ms-color-accent-active: var(--ms-accent-active-light);
+    --ms-color-accent-contrast: var(--ms-accent-contrast-light);
+    --ms-color-accent-subtle: var(--ms-accent-subtle-light);
+    --ms-color-accent-text: var(--ms-accent-text-light);
+    --ms-color-neutral: var(--ms-neutral-light);
+    --ms-color-neutral-hover: var(--ms-neutral-hover-light);
+    --ms-color-neutral-active: var(--ms-neutral-active-light);
+    --ms-color-neutral-contrast: var(--ms-neutral-contrast-light);
+    --ms-color-neutral-subtle: var(--ms-neutral-subtle-light);
+    --ms-color-neutral-text: var(--ms-neutral-text-light);
+    --ms-color-success: var(--ms-success-light);
+    --ms-color-success-contrast: var(--ms-success-contrast-light);
+    --ms-color-success-subtle: var(--ms-success-subtle-light);
+    --ms-color-success-text: var(--ms-success-text-light);
+    --ms-color-warning: var(--ms-warning-light);
+    --ms-color-warning-contrast: var(--ms-warning-contrast-light);
+    --ms-color-warning-subtle: var(--ms-warning-subtle-light);
+    --ms-color-warning-text: var(--ms-warning-text-light);
+    --ms-color-danger: var(--ms-danger-light);
+    --ms-color-danger-hover: var(--ms-danger-hover-light);
+    --ms-color-danger-contrast: var(--ms-danger-contrast-light);
+    --ms-color-danger-subtle: var(--ms-danger-subtle-light);
+    --ms-color-danger-text: var(--ms-danger-text-light);
+    --ms-color-info: var(--ms-info-light);
+    --ms-color-info-contrast: var(--ms-info-contrast-light);
+    --ms-color-info-subtle: var(--ms-info-subtle-light);
+    --ms-color-info-text: var(--ms-info-text-light);
+    --ms-color-chart-1: var(--ms-chart-1-light);
+    --ms-color-chart-2: var(--ms-chart-2-light);
+    --ms-color-chart-3: var(--ms-chart-3-light);
+    --ms-color-chart-4: var(--ms-chart-4-light);
+    --ms-color-chart-5: var(--ms-chart-5-light);
+    --ms-color-chart-6: var(--ms-chart-6-light);
+    --ms-border-width: var(--ms-px);
+    --ms-focus-width: calc(var(--ms-px) * 2);
+    --ms-focus-offset: calc(var(--ms-px) * 2);
+    --ms-shadow-sm: var(--ms-px) var(--ms-px) 0 0 var(--ms-color-shadow);
+    --ms-shadow-md: calc(var(--ms-px) * 2) calc(var(--ms-px) * 2) 0 0 var(--ms-color-shadow);
+    --ms-shadow-lg: calc(var(--ms-px) * 4) calc(var(--ms-px) * 4) 0 0 var(--ms-color-shadow);
+    --ms-pixel-border: 0 calc(var(--ms-px) * -1) 0 0 var(--ms-color-border), 0 var(--ms-px) 0 0 var(--ms-color-border), calc(var(--ms-px) * -1) 0 0 0 var(--ms-color-border), var(--ms-px) 0 0 0 var(--ms-color-border);
+  }
+
+  /* Respaldo para navegadores sin light-dark() */
+  [data-theme='dark'] {
+    --ms-color-bg: var(--ms-bg-dark);
+    --ms-color-bg-subtle: var(--ms-bg-subtle-dark);
+    --ms-color-surface: var(--ms-surface-dark);
+    --ms-color-surface-raised: var(--ms-surface-raised-dark);
+    --ms-color-surface-sunken: var(--ms-surface-sunken-dark);
+    --ms-color-text: var(--ms-text-dark);
+    --ms-color-text-muted: var(--ms-text-muted-dark);
+    --ms-color-text-inverse: var(--ms-text-inverse-dark);
+    --ms-color-border: var(--ms-border-dark);
+    --ms-color-border-muted: var(--ms-border-muted-dark);
+    --ms-color-shadow: var(--ms-shadow-dark);
+    --ms-color-focus: var(--ms-focus-dark);
+    --ms-color-overlay: var(--ms-overlay-dark);
+    --ms-color-primary: var(--ms-primary-dark);
+    --ms-color-primary-hover: var(--ms-primary-hover-dark);
+    --ms-color-primary-active: var(--ms-primary-active-dark);
+    --ms-color-primary-contrast: var(--ms-primary-contrast-dark);
+    --ms-color-primary-subtle: var(--ms-primary-subtle-dark);
+    --ms-color-primary-text: var(--ms-primary-text-dark);
+    --ms-color-secondary: var(--ms-secondary-dark);
+    --ms-color-secondary-hover: var(--ms-secondary-hover-dark);
+    --ms-color-secondary-active: var(--ms-secondary-active-dark);
+    --ms-color-secondary-contrast: var(--ms-secondary-contrast-dark);
+    --ms-color-secondary-subtle: var(--ms-secondary-subtle-dark);
+    --ms-color-secondary-text: var(--ms-secondary-text-dark);
+    --ms-color-accent: var(--ms-accent-dark);
+    --ms-color-accent-hover: var(--ms-accent-hover-dark);
+    --ms-color-accent-active: var(--ms-accent-active-dark);
+    --ms-color-accent-contrast: var(--ms-accent-contrast-dark);
+    --ms-color-accent-subtle: var(--ms-accent-subtle-dark);
+    --ms-color-accent-text: var(--ms-accent-text-dark);
+    --ms-color-neutral: var(--ms-neutral-dark);
+    --ms-color-neutral-hover: var(--ms-neutral-hover-dark);
+    --ms-color-neutral-active: var(--ms-neutral-active-dark);
+    --ms-color-neutral-contrast: var(--ms-neutral-contrast-dark);
+    --ms-color-neutral-subtle: var(--ms-neutral-subtle-dark);
+    --ms-color-neutral-text: var(--ms-neutral-text-dark);
+    --ms-color-success: var(--ms-success-dark);
+    --ms-color-success-contrast: var(--ms-success-contrast-dark);
+    --ms-color-success-subtle: var(--ms-success-subtle-dark);
+    --ms-color-success-text: var(--ms-success-text-dark);
+    --ms-color-warning: var(--ms-warning-dark);
+    --ms-color-warning-contrast: var(--ms-warning-contrast-dark);
+    --ms-color-warning-subtle: var(--ms-warning-subtle-dark);
+    --ms-color-warning-text: var(--ms-warning-text-dark);
+    --ms-color-danger: var(--ms-danger-dark);
+    --ms-color-danger-hover: var(--ms-danger-hover-dark);
+    --ms-color-danger-contrast: var(--ms-danger-contrast-dark);
+    --ms-color-danger-subtle: var(--ms-danger-subtle-dark);
+    --ms-color-danger-text: var(--ms-danger-text-dark);
+    --ms-color-info: var(--ms-info-dark);
+    --ms-color-info-contrast: var(--ms-info-contrast-dark);
+    --ms-color-info-subtle: var(--ms-info-subtle-dark);
+    --ms-color-info-text: var(--ms-info-text-dark);
+    --ms-color-chart-1: var(--ms-chart-1-dark);
+    --ms-color-chart-2: var(--ms-chart-2-dark);
+    --ms-color-chart-3: var(--ms-chart-3-dark);
+    --ms-color-chart-4: var(--ms-chart-4-dark);
+    --ms-color-chart-5: var(--ms-chart-5-dark);
+    --ms-color-chart-6: var(--ms-chart-6-dark);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    [data-theme='system'] {
+      --ms-color-bg: var(--ms-bg-dark);
+      --ms-color-bg-subtle: var(--ms-bg-subtle-dark);
+      --ms-color-surface: var(--ms-surface-dark);
+      --ms-color-surface-raised: var(--ms-surface-raised-dark);
+      --ms-color-surface-sunken: var(--ms-surface-sunken-dark);
+      --ms-color-text: var(--ms-text-dark);
+      --ms-color-text-muted: var(--ms-text-muted-dark);
+      --ms-color-text-inverse: var(--ms-text-inverse-dark);
+      --ms-color-border: var(--ms-border-dark);
+      --ms-color-border-muted: var(--ms-border-muted-dark);
+      --ms-color-shadow: var(--ms-shadow-dark);
+      --ms-color-focus: var(--ms-focus-dark);
+      --ms-color-overlay: var(--ms-overlay-dark);
+      --ms-color-primary: var(--ms-primary-dark);
+      --ms-color-primary-hover: var(--ms-primary-hover-dark);
+      --ms-color-primary-active: var(--ms-primary-active-dark);
+      --ms-color-primary-contrast: var(--ms-primary-contrast-dark);
+      --ms-color-primary-subtle: var(--ms-primary-subtle-dark);
+      --ms-color-primary-text: var(--ms-primary-text-dark);
+      --ms-color-secondary: var(--ms-secondary-dark);
+      --ms-color-secondary-hover: var(--ms-secondary-hover-dark);
+      --ms-color-secondary-active: var(--ms-secondary-active-dark);
+      --ms-color-secondary-contrast: var(--ms-secondary-contrast-dark);
+      --ms-color-secondary-subtle: var(--ms-secondary-subtle-dark);
+      --ms-color-secondary-text: var(--ms-secondary-text-dark);
+      --ms-color-accent: var(--ms-accent-dark);
+      --ms-color-accent-hover: var(--ms-accent-hover-dark);
+      --ms-color-accent-active: var(--ms-accent-active-dark);
+      --ms-color-accent-contrast: var(--ms-accent-contrast-dark);
+      --ms-color-accent-subtle: var(--ms-accent-subtle-dark);
+      --ms-color-accent-text: var(--ms-accent-text-dark);
+      --ms-color-neutral: var(--ms-neutral-dark);
+      --ms-color-neutral-hover: var(--ms-neutral-hover-dark);
+      --ms-color-neutral-active: var(--ms-neutral-active-dark);
+      --ms-color-neutral-contrast: var(--ms-neutral-contrast-dark);
+      --ms-color-neutral-subtle: var(--ms-neutral-subtle-dark);
+      --ms-color-neutral-text: var(--ms-neutral-text-dark);
+      --ms-color-success: var(--ms-success-dark);
+      --ms-color-success-contrast: var(--ms-success-contrast-dark);
+      --ms-color-success-subtle: var(--ms-success-subtle-dark);
+      --ms-color-success-text: var(--ms-success-text-dark);
+      --ms-color-warning: var(--ms-warning-dark);
+      --ms-color-warning-contrast: var(--ms-warning-contrast-dark);
+      --ms-color-warning-subtle: var(--ms-warning-subtle-dark);
+      --ms-color-warning-text: var(--ms-warning-text-dark);
+      --ms-color-danger: var(--ms-danger-dark);
+      --ms-color-danger-hover: var(--ms-danger-hover-dark);
+      --ms-color-danger-contrast: var(--ms-danger-contrast-dark);
+      --ms-color-danger-subtle: var(--ms-danger-subtle-dark);
+      --ms-color-danger-text: var(--ms-danger-text-dark);
+      --ms-color-info: var(--ms-info-dark);
+      --ms-color-info-contrast: var(--ms-info-contrast-dark);
+      --ms-color-info-subtle: var(--ms-info-subtle-dark);
+      --ms-color-info-text: var(--ms-info-text-dark);
+      --ms-color-chart-1: var(--ms-chart-1-dark);
+      --ms-color-chart-2: var(--ms-chart-2-dark);
+      --ms-color-chart-3: var(--ms-chart-3-dark);
+      --ms-color-chart-4: var(--ms-chart-4-dark);
+      --ms-color-chart-5: var(--ms-chart-5-dark);
+      --ms-color-chart-6: var(--ms-chart-6-dark);
+    }
+  }
+
+  @supports (color: light-dark(#000, #fff)) {
+    :root,
+    [data-theme] {
+      --ms-color-bg: light-dark(var(--ms-bg-light), var(--ms-bg-dark));
+      --ms-color-bg-subtle: light-dark(var(--ms-bg-subtle-light), var(--ms-bg-subtle-dark));
+      --ms-color-surface: light-dark(var(--ms-surface-light), var(--ms-surface-dark));
+      --ms-color-surface-raised: light-dark(var(--ms-surface-raised-light), var(--ms-surface-raised-dark));
+      --ms-color-surface-sunken: light-dark(var(--ms-surface-sunken-light), var(--ms-surface-sunken-dark));
+      --ms-color-text: light-dark(var(--ms-text-light), var(--ms-text-dark));
+      --ms-color-text-muted: light-dark(var(--ms-text-muted-light), var(--ms-text-muted-dark));
+      --ms-color-text-inverse: light-dark(var(--ms-text-inverse-light), var(--ms-text-inverse-dark));
+      --ms-color-border: light-dark(var(--ms-border-light), var(--ms-border-dark));
+      --ms-color-border-muted: light-dark(var(--ms-border-muted-light), var(--ms-border-muted-dark));
+      --ms-color-shadow: light-dark(var(--ms-shadow-light), var(--ms-shadow-dark));
+      --ms-color-focus: light-dark(var(--ms-focus-light), var(--ms-focus-dark));
+      --ms-color-overlay: light-dark(var(--ms-overlay-light), var(--ms-overlay-dark));
+      --ms-color-primary: light-dark(var(--ms-primary-light), var(--ms-primary-dark));
+      --ms-color-primary-hover: light-dark(var(--ms-primary-hover-light), var(--ms-primary-hover-dark));
+      --ms-color-primary-active: light-dark(var(--ms-primary-active-light), var(--ms-primary-active-dark));
+      --ms-color-primary-contrast: light-dark(var(--ms-primary-contrast-light), var(--ms-primary-contrast-dark));
+      --ms-color-primary-subtle: light-dark(var(--ms-primary-subtle-light), var(--ms-primary-subtle-dark));
+      --ms-color-primary-text: light-dark(var(--ms-primary-text-light), var(--ms-primary-text-dark));
+      --ms-color-secondary: light-dark(var(--ms-secondary-light), var(--ms-secondary-dark));
+      --ms-color-secondary-hover: light-dark(var(--ms-secondary-hover-light), var(--ms-secondary-hover-dark));
+      --ms-color-secondary-active: light-dark(var(--ms-secondary-active-light), var(--ms-secondary-active-dark));
+      --ms-color-secondary-contrast: light-dark(var(--ms-secondary-contrast-light), var(--ms-secondary-contrast-dark));
+      --ms-color-secondary-subtle: light-dark(var(--ms-secondary-subtle-light), var(--ms-secondary-subtle-dark));
+      --ms-color-secondary-text: light-dark(var(--ms-secondary-text-light), var(--ms-secondary-text-dark));
+      --ms-color-accent: light-dark(var(--ms-accent-light), var(--ms-accent-dark));
+      --ms-color-accent-hover: light-dark(var(--ms-accent-hover-light), var(--ms-accent-hover-dark));
+      --ms-color-accent-active: light-dark(var(--ms-accent-active-light), var(--ms-accent-active-dark));
+      --ms-color-accent-contrast: light-dark(var(--ms-accent-contrast-light), var(--ms-accent-contrast-dark));
+      --ms-color-accent-subtle: light-dark(var(--ms-accent-subtle-light), var(--ms-accent-subtle-dark));
+      --ms-color-accent-text: light-dark(var(--ms-accent-text-light), var(--ms-accent-text-dark));
+      --ms-color-neutral: light-dark(var(--ms-neutral-light), var(--ms-neutral-dark));
+      --ms-color-neutral-hover: light-dark(var(--ms-neutral-hover-light), var(--ms-neutral-hover-dark));
+      --ms-color-neutral-active: light-dark(var(--ms-neutral-active-light), var(--ms-neutral-active-dark));
+      --ms-color-neutral-contrast: light-dark(var(--ms-neutral-contrast-light), var(--ms-neutral-contrast-dark));
+      --ms-color-neutral-subtle: light-dark(var(--ms-neutral-subtle-light), var(--ms-neutral-subtle-dark));
+      --ms-color-neutral-text: light-dark(var(--ms-neutral-text-light), var(--ms-neutral-text-dark));
+      --ms-color-success: light-dark(var(--ms-success-light), var(--ms-success-dark));
+      --ms-color-success-contrast: light-dark(var(--ms-success-contrast-light), var(--ms-success-contrast-dark));
+      --ms-color-success-subtle: light-dark(var(--ms-success-subtle-light), var(--ms-success-subtle-dark));
+      --ms-color-success-text: light-dark(var(--ms-success-text-light), var(--ms-success-text-dark));
+      --ms-color-warning: light-dark(var(--ms-warning-light), var(--ms-warning-dark));
+      --ms-color-warning-contrast: light-dark(var(--ms-warning-contrast-light), var(--ms-warning-contrast-dark));
+      --ms-color-warning-subtle: light-dark(var(--ms-warning-subtle-light), var(--ms-warning-subtle-dark));
+      --ms-color-warning-text: light-dark(var(--ms-warning-text-light), var(--ms-warning-text-dark));
+      --ms-color-danger: light-dark(var(--ms-danger-light), var(--ms-danger-dark));
+      --ms-color-danger-hover: light-dark(var(--ms-danger-hover-light), var(--ms-danger-hover-dark));
+      --ms-color-danger-contrast: light-dark(var(--ms-danger-contrast-light), var(--ms-danger-contrast-dark));
+      --ms-color-danger-subtle: light-dark(var(--ms-danger-subtle-light), var(--ms-danger-subtle-dark));
+      --ms-color-danger-text: light-dark(var(--ms-danger-text-light), var(--ms-danger-text-dark));
+      --ms-color-info: light-dark(var(--ms-info-light), var(--ms-info-dark));
+      --ms-color-info-contrast: light-dark(var(--ms-info-contrast-light), var(--ms-info-contrast-dark));
+      --ms-color-info-subtle: light-dark(var(--ms-info-subtle-light), var(--ms-info-subtle-dark));
+      --ms-color-info-text: light-dark(var(--ms-info-text-light), var(--ms-info-text-dark));
+      --ms-color-chart-1: light-dark(var(--ms-chart-1-light), var(--ms-chart-1-dark));
+      --ms-color-chart-2: light-dark(var(--ms-chart-2-light), var(--ms-chart-2-dark));
+      --ms-color-chart-3: light-dark(var(--ms-chart-3-light), var(--ms-chart-3-dark));
+      --ms-color-chart-4: light-dark(var(--ms-chart-4-light), var(--ms-chart-4-dark));
+      --ms-color-chart-5: light-dark(var(--ms-chart-5-light), var(--ms-chart-5-dark));
+      --ms-color-chart-6: light-dark(var(--ms-chart-6-light), var(--ms-chart-6-dark));
+    }
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  [data-theme='system'] {
+    color-scheme: light dark;
+  }
+}

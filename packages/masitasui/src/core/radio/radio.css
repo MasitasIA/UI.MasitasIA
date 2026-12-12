@@ -1,0 +1,94 @@
+@layer masitas {
+  .ms-radio-group {
+    margin: 0;
+    padding: 0;
+    border: none;
+    min-width: 0;
+  }
+
+  .ms-radio-group__legend {
+    padding: 0;
+    margin-bottom: var(--ms-space-2);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    font-weight: 700;
+    color: var(--ms-color-text);
+  }
+
+  .ms-radio-group__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-radio-group--horizontal .ms-radio-group__items {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--ms-space-4);
+  }
+
+  .ms-radio {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--ms-space-2);
+    min-block-size: 34px;
+    padding-block: var(--ms-space-1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ms-radio--disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ms-radio__input {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    inline-size: 20px;
+    block-size: 20px;
+    flex-shrink: 0;
+    margin: 1px 0 0;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    box-shadow: var(--ms-shadow-sm);
+    cursor: inherit;
+  }
+
+  .ms-radio__input::before {
+    content: '';
+    inline-size: 10px;
+    block-size: 10px;
+    background-color: var(--ms-color-primary);
+    transform: scale(0);
+  }
+
+  .ms-radio__input:checked::before {
+    transform: scale(1);
+  }
+
+  .ms-radio__input:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-radio__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ms-radio__label {
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    font-weight: 500;
+    color: var(--ms-color-text);
+  }
+
+  .ms-radio__desc {
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+}

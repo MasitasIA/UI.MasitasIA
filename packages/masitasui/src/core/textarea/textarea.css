@@ -1,0 +1,44 @@
+@layer masitas {
+  .ms-textarea {
+    width: 100%;
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    line-height: var(--ms-leading-normal);
+    box-shadow: inset var(--ms-px) var(--ms-px) 0 0 var(--ms-color-border-muted);
+  }
+
+  .ms-textarea::placeholder {
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-textarea:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-px);
+  }
+
+  .ms-textarea--invalid {
+    border-color: var(--ms-color-danger);
+  }
+
+  .ms-textarea--resize-vertical {
+    resize: vertical;
+  }
+
+  .ms-textarea--resize-none {
+    resize: none;
+  }
+
+  .ms-textarea--resize-both {
+    resize: both;
+  }
+
+  .ms-textarea:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: var(--ms-color-bg-subtle);
+  }
+}

@@ -1,0 +1,27 @@
+@layer masitas {
+  .ms-hbar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ms-space-1);
+  }
+
+  .ms-hbar__heart {
+    display: inline-flex;
+    color: var(--ms-color-border-muted);
+  }
+
+  .ms-hbar__heart--full {
+    color: var(--ms-color-primary);
+  }
+
+  .ms-hbar__seg {
+    width: 14px;
+    height: 18px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface-sunken);
+  }
+
+  .ms-hbar__seg--full {
+    background-color: var(--ms-color-accent);
+  }
+}

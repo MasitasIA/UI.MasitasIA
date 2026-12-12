@@ -1,0 +1,66 @@
+@layer masitas {
+  .ms-glitch {
+    position: relative;
+    display: inline-block;
+    font-family: var(--ms-font-display);
+    font-weight: 700;
+  }
+
+  .ms-glitch::before,
+  .ms-glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .ms-glitch::before {
+    color: var(--ms-color-primary);
+    clip-path: inset(0 0 55% 0);
+  }
+
+  .ms-glitch::after {
+    color: var(--ms-color-accent);
+    clip-path: inset(50% 0 0 0);
+  }
+
+  .ms-glitch--hover:hover::before,
+  .ms-glitch--loop::before {
+    opacity: 0.9;
+    animation: ms-glitch-a 360ms steps(2, jump-none) infinite;
+  }
+
+  .ms-glitch--hover:hover::after,
+  .ms-glitch--loop::after {
+    opacity: 0.9;
+    animation: ms-glitch-b 360ms steps(2, jump-none) infinite;
+  }
+
+  @keyframes ms-glitch-a {
+    0%,
+    100% {
+      transform: translate(calc(var(--ms-px) * -1), 0);
+    }
+    50% {
+      transform: translate(var(--ms-px), calc(var(--ms-px) * -1));
+    }
+  }
+
+  @keyframes ms-glitch-b {
+    0%,
+    100% {
+      transform: translate(var(--ms-px), 0);
+    }
+    50% {
+      transform: translate(calc(var(--ms-px) * -1), var(--ms-px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-glitch::before,
+    .ms-glitch::after {
+      display: none;
+    }
+  }
+}

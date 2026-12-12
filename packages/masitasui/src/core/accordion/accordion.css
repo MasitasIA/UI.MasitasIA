@@ -1,0 +1,64 @@
+@layer masitas {
+  .ms-accordion {
+    display: flex;
+    flex-direction: column;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-accordion__item + .ms-accordion__item {
+    border-top: var(--ms-border-width) solid var(--ms-color-border-muted);
+  }
+
+  .ms-accordion__summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--ms-space-2);
+    padding: var(--ms-space-3) var(--ms-space-4);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ms-accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ms-accordion__summary:hover {
+    background-color: var(--ms-color-bg-subtle);
+  }
+
+  .ms-accordion__summary:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: calc(var(--ms-px) * -2);
+  }
+
+  .ms-accordion__marker {
+    display: inline-flex;
+    flex-shrink: 0;
+    transform: rotate(-90deg);
+    transition: transform var(--ms-duration-fast) var(--ms-ease-steps);
+  }
+
+  .ms-accordion__item[open] > .ms-accordion__summary .ms-accordion__marker {
+    transform: rotate(0deg);
+  }
+
+  .ms-accordion__content {
+    padding: 0 var(--ms-space-4) var(--ms-space-4) calc(var(--ms-space-4) + 22px);
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    line-height: var(--ms-leading-normal);
+    color: var(--ms-color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-accordion__marker {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,56 @@
+import { defineItem } from '../../../meta';
+
+export default defineItem({
+  name: 'badge',
+  title: 'Badge',
+  category: 'core',
+  description: 'Etiqueta compacta de estado, categoría o nivel con ocho tonos semánticos y tres variantes.',
+  files: ['badge.tsx', 'badge.css'],
+  api: [
+    {
+      name: 'Badge',
+      extends: 'span',
+      props: [
+        {
+          name: 'tone',
+          type: "'primary' | 'secondary' | 'accent' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+          default: "'neutral'",
+          description: 'Tono semántico.',
+        },
+        {
+          name: 'variant',
+          type: "'subtle' | 'solid' | 'outline'",
+          default: "'subtle'",
+          description: 'Nivel de énfasis visual.',
+        },
+        {
+          name: 'dot',
+          type: 'boolean',
+          default: 'false',
+          description: 'Muestra un bloque cuadrado de estado.',
+        },
+      ],
+    },
+  ],
+  playground: {
+    component: 'Badge',
+    childrenProp: 'children',
+    controls: {
+      children: { type: 'text' },
+      tone: {
+        type: 'select',
+        options: ['primary', 'secondary', 'accent', 'neutral', 'success', 'warning', 'danger', 'info'],
+      },
+      variant: { type: 'select', options: ['subtle', 'solid', 'outline'] },
+      dot: { type: 'boolean' },
+    },
+    defaults: {
+      children: 'LVL 12',
+      tone: 'primary',
+      variant: 'solid',
+      dot: true,
+    },
+  },
+  examples: [{ name: 'basic', title: 'Tonos y variantes' }],
+  keywords: ['tag', 'chip', 'status', 'pill'],
+});

@@ -1,0 +1,97 @@
+@layer masitas {
+  .ms-dropdown__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ms-space-2);
+    min-height: 36px;
+    padding: var(--ms-space-1) var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    font-weight: 700;
+    box-shadow: var(--ms-shadow-sm);
+    cursor: pointer;
+  }
+
+  .ms-dropdown__trigger:hover {
+    background-color: var(--ms-color-neutral);
+  }
+
+  .ms-dropdown__trigger:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-dropdown__menu {
+    position: fixed;
+    z-index: var(--ms-z-dropdown);
+    min-width: 200px;
+    padding: var(--ms-space-1);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface-raised);
+    box-shadow: var(--ms-shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ms-dropdown__item {
+    display: flex;
+    align-items: center;
+    gap: var(--ms-space-2);
+    width: 100%;
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border: none;
+    background: transparent;
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ms-dropdown__item:hover:not(:disabled),
+  .ms-dropdown__item:focus-visible {
+    outline: none;
+    background-color: var(--ms-color-primary-subtle);
+    color: var(--ms-color-primary-text);
+  }
+
+  .ms-dropdown__item--danger {
+    color: var(--ms-color-danger-text);
+  }
+
+  .ms-dropdown__item--danger:hover:not(:disabled),
+  .ms-dropdown__item--danger:focus-visible {
+    background-color: var(--ms-color-danger-subtle);
+    color: var(--ms-color-danger-text);
+  }
+
+  .ms-dropdown__item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ms-dropdown__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .ms-dropdown__label {
+    flex: 1;
+  }
+
+  .ms-dropdown__kbd {
+    font-family: var(--ms-font-mono);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-dropdown__sep {
+    height: var(--ms-border-width);
+    margin: var(--ms-space-1) 0;
+    background-color: var(--ms-color-border-muted);
+  }
+}

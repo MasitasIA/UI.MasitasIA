@@ -1,0 +1,78 @@
+@layer masitas {
+  .ms-table-region {
+    width: 100%;
+    overflow-x: auto;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-table-region:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-px);
+  }
+
+  .ms-table {
+    width: 100%;
+    min-inline-size: 420px;
+    border-collapse: collapse;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    color: var(--ms-color-text);
+  }
+
+  .ms-table__caption {
+    padding: var(--ms-space-2) var(--ms-space-4);
+    text-align: left;
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border-muted);
+  }
+
+  .ms-table__caption--sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .ms-table__head {
+    background-color: var(--ms-color-bg-subtle);
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border);
+  }
+
+  .ms-table__th {
+    padding: var(--ms-space-3) var(--ms-space-4);
+    text-align: left;
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .ms-table__td {
+    padding: var(--ms-space-3) var(--ms-space-4);
+    border-top: var(--ms-border-width) solid var(--ms-color-border-muted);
+    vertical-align: middle;
+  }
+
+  .ms-table--compact .ms-table__th,
+  .ms-table--compact .ms-table__td {
+    padding: var(--ms-space-2) var(--ms-space-3);
+  }
+
+  .ms-table--striped .ms-table__body .ms-table__row:nth-child(even) {
+    background-color: var(--ms-color-bg-subtle);
+  }
+
+  .ms-table__body .ms-table__row:hover {
+    background-color: var(--ms-color-neutral-subtle);
+  }
+}

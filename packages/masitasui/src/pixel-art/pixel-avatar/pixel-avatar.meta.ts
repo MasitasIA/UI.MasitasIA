@@ -1,0 +1,33 @@
+import { defineItem } from '../../../meta';
+
+export default defineItem({
+  name: 'pixel-avatar',
+  title: 'PixelAvatar',
+  category: 'pixel-art',
+  description: 'Identicon simétrico 7×7 generado por código a partir de cualquier texto semilla, sin imágenes externas.',
+  files: ['pixel-avatar.tsx', 'pixel-avatar.css'],
+  api: [
+    {
+      name: 'PixelAvatar',
+      extends: 'svg',
+      props: [
+        { name: 'seed', type: 'string', required: true, description: 'Texto que determina forma y paleta.' },
+        { name: 'size', type: 'number', default: '44', description: 'Tamaño del marco en px.' },
+        { name: 'label', type: 'string', description: 'Nombre accesible personalizado.' },
+      ],
+    },
+  ],
+  playground: {
+    component: 'PixelAvatar',
+    controls: {
+      seed: { type: 'text' },
+      size: { type: 'number', min: 28, max: 96, step: 4 },
+    },
+    defaults: {
+      seed: 'masitas-player-1',
+      size: 56,
+    },
+  },
+  examples: [{ name: 'basic', title: 'Galería determinista por semilla' }],
+  keywords: ['identicon', 'generative', 'avatar', '8bit'],
+});

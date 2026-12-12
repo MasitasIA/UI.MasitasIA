@@ -1,0 +1,28 @@
+@layer masitas {
+  .ms-particles {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ms-particles__dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    pointer-events: none;
+    z-index: 5;
+    animation: ms-particle-pop 420ms steps(5, jump-end) forwards;
+  }
+
+  @keyframes ms-particle-pop {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--ms-part-dx), var(--ms-part-dy)) scale(0.5);
+    }
+  }
+}

@@ -1,0 +1,63 @@
+@layer masitas {
+  .ms-select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-select-wrap--sm {
+    min-height: 32px;
+  }
+
+  .ms-select-wrap--md {
+    min-height: 38px;
+  }
+
+  .ms-select-wrap--lg {
+    min-height: 46px;
+  }
+
+  .ms-select-wrap:focus-within {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-px);
+  }
+
+  .ms-select-wrap--invalid {
+    border-color: var(--ms-color-danger);
+  }
+
+  .ms-select-wrap--disabled {
+    opacity: 0.6;
+    background-color: var(--ms-color-bg-subtle);
+  }
+
+  .ms-select {
+    appearance: none;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    padding: var(--ms-space-2) var(--ms-space-7) var(--ms-space-2) var(--ms-space-3);
+    cursor: pointer;
+  }
+
+  .ms-select:disabled {
+    cursor: not-allowed;
+  }
+
+  .ms-select__chevron {
+    position: absolute;
+    right: var(--ms-space-3);
+    pointer-events: none;
+    display: inline-flex;
+    color: var(--ms-color-text);
+  }
+}

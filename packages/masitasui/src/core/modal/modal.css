@@ -1,0 +1,107 @@
+@layer masitas {
+  .ms-modal {
+    padding: 0;
+    margin: auto;
+    width: min(520px, calc(100vw - var(--ms-space-6)));
+    max-height: calc(100dvh - var(--ms-space-8));
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface-raised);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-lg);
+  }
+
+  .ms-modal[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ms-modal:modal {
+    overscroll-behavior: contain;
+  }
+
+  .ms-modal::backdrop {
+    background-color: var(--ms-color-overlay);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .ms-modal--sm {
+    width: min(380px, calc(100vw - var(--ms-space-6)));
+  }
+
+  .ms-modal--lg {
+    width: min(720px, calc(100vw - var(--ms-space-6)));
+  }
+
+  .ms-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ms-space-3);
+    padding: var(--ms-space-4) var(--ms-space-5);
+    background-color: var(--ms-color-bg-subtle);
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border);
+  }
+
+  .ms-modal__titles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
+    min-width: 0;
+  }
+
+  .ms-modal__title {
+    margin: 0;
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-md);
+    line-height: var(--ms-leading-tight);
+  }
+
+  .ms-modal__desc {
+    margin: 0;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-modal__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ms-modal__close:hover {
+    background-color: var(--ms-color-danger);
+    color: var(--ms-color-danger-contrast);
+  }
+
+  .ms-modal__close:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+  }
+
+  .ms-modal__body {
+    padding: var(--ms-space-5);
+    overflow-y: auto;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    line-height: var(--ms-leading-normal);
+  }
+
+  .ms-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ms-space-2);
+    padding: var(--ms-space-3) var(--ms-space-5);
+    background-color: var(--ms-color-bg-subtle);
+    border-top: var(--ms-border-width) solid var(--ms-color-border-muted);
+  }
+}

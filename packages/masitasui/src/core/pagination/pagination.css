@@ -1,0 +1,56 @@
+@layer masitas {
+  .ms-pagination {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-1);
+  }
+
+  .ms-pagination__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding-inline: var(--ms-space-2);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    font-weight: 700;
+    box-shadow: var(--ms-shadow-sm);
+    cursor: pointer;
+  }
+
+  .ms-pagination__btn:hover:not(:disabled) {
+    background-color: var(--ms-color-neutral);
+  }
+
+  .ms-pagination__btn--active {
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+  }
+
+  .ms-pagination__btn--active:hover:not(:disabled) {
+    background-color: var(--ms-color-primary-hover);
+  }
+
+  .ms-pagination__btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .ms-pagination__btn:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-px);
+  }
+
+  .ms-pagination__dots {
+    padding-inline: var(--ms-space-1);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+}

@@ -1,0 +1,82 @@
+@layer masitas {
+  .ms-alert {
+    --ms-alert-bg: var(--ms-color-info-subtle);
+    --ms-alert-fg: var(--ms-color-text);
+    --ms-alert-accent: var(--ms-color-info);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ms-space-3);
+    padding: var(--ms-space-3) var(--ms-space-4);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    border-left-width: calc(var(--ms-px) * 4);
+    border-left-color: var(--ms-alert-accent);
+    background-color: var(--ms-alert-bg);
+    color: var(--ms-alert-fg);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-alert--success {
+    --ms-alert-bg: var(--ms-color-success-subtle);
+    --ms-alert-accent: var(--ms-color-success);
+  }
+
+  .ms-alert--warning {
+    --ms-alert-bg: var(--ms-color-warning-subtle);
+    --ms-alert-accent: var(--ms-color-warning);
+  }
+
+  .ms-alert--danger {
+    --ms-alert-bg: var(--ms-color-danger-subtle);
+    --ms-alert-accent: var(--ms-color-danger);
+  }
+
+  .ms-alert__icon {
+    display: inline-flex;
+    margin-top: 2px;
+    color: var(--ms-alert-accent);
+    flex-shrink: 0;
+  }
+
+  .ms-alert__content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ms-alert__title {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    line-height: var(--ms-leading-tight);
+  }
+
+  .ms-alert__body {
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    line-height: var(--ms-leading-normal);
+  }
+
+  .ms-alert__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: var(--ms-border-width) solid transparent;
+    background: transparent;
+    color: currentColor;
+    cursor: pointer;
+  }
+
+  .ms-alert__close:hover {
+    border-color: var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+  }
+
+  .ms-alert__close:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+  }
+}

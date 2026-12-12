@@ -1,0 +1,57 @@
+@layer masitas {
+  .ms-tabs {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ms-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ms-space-1);
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border);
+  }
+
+  .ms-tabs__tab {
+    position: relative;
+    bottom: calc(var(--ms-border-width) * -1);
+    padding: var(--ms-space-2) var(--ms-space-4);
+    border: var(--ms-border-width) solid transparent;
+    border-bottom-color: var(--ms-color-border);
+    background-color: transparent;
+    color: var(--ms-color-text-muted);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ms-tabs__tab:hover:not(:disabled) {
+    color: var(--ms-color-text);
+    background-color: var(--ms-color-bg-subtle);
+  }
+
+  .ms-tabs__tab--active {
+    color: var(--ms-color-text);
+    background-color: var(--ms-color-surface);
+    border-color: var(--ms-color-border);
+    border-bottom-color: var(--ms-color-surface);
+  }
+
+  .ms-tabs__tab:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: calc(var(--ms-px) * -2);
+  }
+
+  .ms-tabs__panel {
+    padding: var(--ms-space-4);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    border-top: none;
+    background-color: var(--ms-color-surface);
+  }
+
+  .ms-tabs__panel:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: calc(var(--ms-px) * -2);
+  }
+}

@@ -1,0 +1,90 @@
+@layer masitas {
+  .ms-chk {
+    --ms-chk-check: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'><path d='M9 1h2v1H9zM8 2h2v1H8zM7 3h2v1H7zM6 4h2v1H6zM0 5h2v1H0zM5 5h2v1H5zM1 6h2v1H1zM4 6h2v1H4zM2 7h3v1H2zM3 8h1v1H3z'/></svg>");
+    --ms-chk-dash: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'><path d='M1 4h9v3H1z'/></svg>");
+
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--ms-space-2);
+    min-block-size: 36px;
+    padding-block: var(--ms-space-1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ms-chk--disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ms-chk__input {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    inline-size: 20px;
+    block-size: 20px;
+    flex-shrink: 0;
+    margin: 1px 0 0;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-primary-contrast);
+    box-shadow: var(--ms-shadow-sm);
+    cursor: inherit;
+  }
+
+  .ms-chk__input::before {
+    content: '';
+    inline-size: 12px;
+    block-size: 12px;
+    background-color: currentColor;
+    mask: var(--ms-chk-icon, var(--ms-chk-check)) no-repeat center / contain;
+    transform: scale(0);
+  }
+
+  .ms-chk__input:checked,
+  .ms-chk__input:indeterminate {
+    background-color: var(--ms-color-primary);
+  }
+
+  .ms-chk__input:checked {
+    --ms-chk-icon: var(--ms-chk-check);
+  }
+
+  .ms-chk__input:indeterminate {
+    --ms-chk-icon: var(--ms-chk-dash);
+  }
+
+  .ms-chk__input:is(:checked, :indeterminate)::before {
+    transform: scale(1);
+  }
+
+  .ms-chk__input:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  @media (forced-colors: active) {
+    .ms-chk__input::before {
+      background-color: CanvasText;
+    }
+  }
+
+  .ms-chk__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ms-chk__label {
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    font-weight: 500;
+    color: var(--ms-color-text);
+  }
+
+  .ms-chk__desc {
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+}

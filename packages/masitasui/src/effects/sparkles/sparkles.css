@@ -1,0 +1,52 @@
+@layer masitas {
+  .ms-sparkles {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .ms-sparkles__content {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+  }
+
+  .ms-sparkles__star {
+    position: absolute;
+    pointer-events: none;
+    color: var(--ms-color-secondary);
+    z-index: 2;
+    animation: ms-sparkle-twinkle 1.4s steps(3, jump-none) infinite;
+  }
+
+  .ms-sparkles__star--a {
+    top: -8px;
+    right: -12px;
+  }
+
+  .ms-sparkles__star--b {
+    bottom: -6px;
+    left: -10px;
+    animation-delay: 700ms;
+  }
+
+  @keyframes ms-sparkle-twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-sparkles__star {
+      animation: none;
+      opacity: 0.9;
+    }
+  }
+}

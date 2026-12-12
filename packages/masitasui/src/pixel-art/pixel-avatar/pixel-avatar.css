@@ -1,0 +1,8 @@
+@layer masitas {
+  .ms-pavatar {
+    display: inline-block;
+    flex-shrink: 0;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    box-shadow: var(--ms-shadow-sm);
+  }
+}

@@ -1,0 +1,18 @@
+@layer masitas {
+  .ms-flex {
+    display: flex;
+    flex-direction: var(--ms-flex-dir, row);
+    align-items: var(--ms-flex-align, stretch);
+    justify-content: var(--ms-flex-justify, flex-start);
+    flex-wrap: var(--ms-flex-wrap, nowrap);
+    gap: var(--ms-flex-gap, var(--ms-space-3));
+  }
+
+  .ms-flex > * {
+    min-width: 0;
+  }
+
+  .ms-flex--inline {
+    display: inline-flex;
+  }
+}

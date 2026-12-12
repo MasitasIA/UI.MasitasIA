@@ -1,0 +1,104 @@
+@layer masitas {
+  .ms-badge {
+    --ms-badge-bg: var(--ms-color-neutral-subtle);
+    --ms-badge-fg: var(--ms-color-neutral-text);
+    --ms-badge-border: var(--ms-color-border-muted);
+    --ms-badge-solid-bg: var(--ms-color-neutral);
+    --ms-badge-solid-fg: var(--ms-color-neutral-contrast);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ms-space-1);
+    max-width: 100%;
+    padding: calc(var(--ms-px) * 1.5) var(--ms-space-2);
+    border: var(--ms-border-width) solid var(--ms-badge-border);
+    background-color: var(--ms-badge-bg);
+    color: var(--ms-badge-fg);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .ms-badge--primary {
+    --ms-badge-bg: var(--ms-color-primary-subtle);
+    --ms-badge-fg: var(--ms-color-primary-text);
+    --ms-badge-border: var(--ms-color-primary);
+    --ms-badge-solid-bg: var(--ms-color-primary);
+    --ms-badge-solid-fg: var(--ms-color-primary-contrast);
+  }
+
+  .ms-badge--secondary {
+    --ms-badge-bg: var(--ms-color-secondary-subtle);
+    --ms-badge-fg: var(--ms-color-secondary-text);
+    --ms-badge-border: var(--ms-color-secondary);
+    --ms-badge-solid-bg: var(--ms-color-secondary);
+    --ms-badge-solid-fg: var(--ms-color-secondary-contrast);
+  }
+
+  .ms-badge--accent {
+    --ms-badge-bg: var(--ms-color-accent-subtle);
+    --ms-badge-fg: var(--ms-color-accent-text);
+    --ms-badge-border: var(--ms-color-accent);
+    --ms-badge-solid-bg: var(--ms-color-accent);
+    --ms-badge-solid-fg: var(--ms-color-accent-contrast);
+  }
+
+  .ms-badge--success {
+    --ms-badge-bg: var(--ms-color-success-subtle);
+    --ms-badge-fg: var(--ms-color-success-text);
+    --ms-badge-border: var(--ms-color-success);
+    --ms-badge-solid-bg: var(--ms-color-success);
+    --ms-badge-solid-fg: var(--ms-color-success-contrast);
+  }
+
+  .ms-badge--warning {
+    --ms-badge-bg: var(--ms-color-warning-subtle);
+    --ms-badge-fg: var(--ms-color-warning-text);
+    --ms-badge-border: var(--ms-color-warning);
+    --ms-badge-solid-bg: var(--ms-color-warning);
+    --ms-badge-solid-fg: var(--ms-color-warning-contrast);
+  }
+
+  .ms-badge--danger {
+    --ms-badge-bg: var(--ms-color-danger-subtle);
+    --ms-badge-fg: var(--ms-color-danger-text);
+    --ms-badge-border: var(--ms-color-danger);
+    --ms-badge-solid-bg: var(--ms-color-danger);
+    --ms-badge-solid-fg: var(--ms-color-danger-contrast);
+  }
+
+  .ms-badge--info {
+    --ms-badge-bg: var(--ms-color-info-subtle);
+    --ms-badge-fg: var(--ms-color-info-text);
+    --ms-badge-border: var(--ms-color-info);
+    --ms-badge-solid-bg: var(--ms-color-info);
+    --ms-badge-solid-fg: var(--ms-color-info-contrast);
+  }
+
+  .ms-badge--solid {
+    background-color: var(--ms-badge-solid-bg);
+    color: var(--ms-badge-solid-fg);
+    border-color: var(--ms-color-border);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-badge--outline {
+    background-color: transparent;
+  }
+
+  .ms-badge__dot {
+    width: calc(var(--ms-px) * 3);
+    height: calc(var(--ms-px) * 3);
+    background-color: currentColor;
+    flex-shrink: 0;
+  }
+
+  .ms-badge__icon {
+    display: inline-flex;
+    line-height: 0;
+  }
+}

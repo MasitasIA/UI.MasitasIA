@@ -1,0 +1,36 @@
+import { defineItem } from '../../../meta';
+
+export default defineItem({
+  name: 'avatar',
+  title: 'Avatar',
+  category: 'core',
+  description: 'Identificador cuadrado de usuario con iniciales y color deterministas, respaldo automático e indicador de estado.',
+  files: ['avatar.tsx', 'avatar.css'],
+  api: [
+    {
+      name: 'Avatar',
+      extends: 'span',
+      props: [
+        { name: 'name', type: 'string', required: true, description: 'Nombre del usuario para iniciales y aria-label.' },
+        { name: 'src', type: 'string', description: 'URL de imagen opcional con fallback a iniciales.' },
+        { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: 'Tamaño del marco.' },
+        { name: 'status', type: "'online' | 'busy' | 'away' | 'offline'", description: 'Indicador de presencia.' },
+      ],
+    },
+  ],
+  playground: {
+    component: 'Avatar',
+    controls: {
+      name: { type: 'text' },
+      size: { type: 'select', options: ['sm', 'md', 'lg', 'xl'] },
+      status: { type: 'select', options: ['online', 'busy', 'away', 'offline'] },
+    },
+    defaults: {
+      name: 'MasitasIA',
+      size: 'lg',
+      status: 'online',
+    },
+  },
+  examples: [{ name: 'basic', title: 'Tamaños y estados' }],
+  keywords: ['user', 'profile', 'initials'],
+});

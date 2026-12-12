@@ -1,0 +1,46 @@
+@layer masitas {
+  .ms-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-breadcrumb__entry {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ms-space-1);
+  }
+
+  .ms-breadcrumb__link {
+    color: var(--ms-color-text-muted);
+    text-decoration: none;
+    padding: 2px 4px;
+  }
+
+  .ms-breadcrumb__link:hover {
+    color: var(--ms-color-primary-text);
+    text-decoration: underline;
+  }
+
+  .ms-breadcrumb__link:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+  }
+
+  .ms-breadcrumb__current {
+    font-family: var(--ms-font-display);
+    font-weight: 700;
+    color: var(--ms-color-text);
+    padding: 2px 4px;
+  }
+
+  .ms-breadcrumb__sep {
+    display: inline-flex;
+    color: var(--ms-color-text-muted);
+  }
+}

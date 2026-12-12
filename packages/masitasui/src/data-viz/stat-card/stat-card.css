@@ -1,0 +1,74 @@
+@layer masitas {
+  .ms-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-stat__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-stat__label {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .ms-stat__icon {
+    display: inline-flex;
+    color: var(--ms-color-primary);
+  }
+
+  .ms-stat__value {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-2xl);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .ms-stat__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-2);
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-stat__delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px var(--ms-space-1);
+    border: var(--ms-border-width) solid var(--ms-color-border-muted);
+    font-family: var(--ms-font-display);
+    font-weight: 700;
+  }
+
+  .ms-stat__delta--up {
+    background-color: var(--ms-color-success-subtle);
+    color: var(--ms-color-success-text);
+    border-color: var(--ms-color-success);
+  }
+
+  .ms-stat__delta--down {
+    background-color: var(--ms-color-danger-subtle);
+    color: var(--ms-color-danger-text);
+    border-color: var(--ms-color-danger);
+  }
+
+  .ms-stat__hint {
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-stat__footer {
+    margin-top: var(--ms-space-1);
+    padding-top: var(--ms-space-2);
+    border-top: var(--ms-border-width) solid var(--ms-color-border-muted);
+  }
+}

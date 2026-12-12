@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.tmp
+apps/docs/public/r
+apps/docs/src/generated
+packages/masitasui/src/index.ts
+packages/masitasui/cli/defaults.ts
+package-lock.json
+*.woff2
+.changeset/*.md

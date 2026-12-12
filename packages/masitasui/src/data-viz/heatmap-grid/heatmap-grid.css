@@ -1,0 +1,35 @@
+@layer masitas {
+  .ms-heatmap {
+    display: inline-grid;
+    gap: calc(var(--ms-px) * 1.5);
+    padding: var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+  }
+
+  .ms-heatmap__cell {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--ms-color-border-muted);
+  }
+
+  .ms-heatmap__cell--l0 {
+    background-color: var(--ms-color-surface-sunken);
+  }
+
+  .ms-heatmap__cell--l1 {
+    background-color: var(--ms-color-accent-subtle);
+  }
+
+  .ms-heatmap__cell--l2 {
+    background-color: var(--ms-color-secondary);
+  }
+
+  .ms-heatmap__cell--l3 {
+    background-color: var(--ms-color-accent);
+  }
+
+  .ms-heatmap__cell--l4 {
+    background-color: var(--ms-color-primary);
+  }
+}

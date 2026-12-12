@@ -1,0 +1,33 @@
+@layer masitas {
+  .ms-container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--ms-space-4);
+  }
+
+  @media (min-width: 640px) {
+    .ms-container {
+      padding-inline: var(--ms-space-6);
+    }
+  }
+
+  .ms-container--sm {
+    max-width: 640px;
+  }
+
+  .ms-container--md {
+    max-width: 896px;
+  }
+
+  .ms-container--lg {
+    max-width: 1152px;
+  }
+
+  .ms-container--xl {
+    max-width: 1360px;
+  }
+
+  .ms-container--full {
+    max-width: none;
+  }
+}

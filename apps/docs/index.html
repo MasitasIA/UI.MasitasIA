@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#c92a4b" />
+    <meta
+      name="description"
+      content="MasitasUI (@masitasia/ui): 58 componentes React y Next.js en TypeScript con estética pixel art, instalación selectiva vía CLI + Registry y paquete npm sin dependencias externas."
+    />
+    <meta name="author" content="MasitasIA" />
+    <link rel="canonical" href="https://ui.masitasia.com.ar/" />
+    <link rel="icon" type="image/png" href="./Logo.png" />
+    <link rel="apple-touch-icon" href="./Logo.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="MasitasUI" />
+    <meta property="og:url" content="https://ui.masitasia.com.ar/" />
+    <meta property="og:title" content="MasitasUI — Componentes React con identidad Pixel Art" />
+    <meta
+      property="og:description"
+      content="Biblioteca React/Next.js en TypeScript con 58 componentes pixel art, editor en vivo y distribución CLI + Registry."
+    />
+    <meta property="og:image" content="https://ui.masitasia.com.ar/Logo.png" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MasitasUI — Componentes React con identidad Pixel Art" />
+    <meta
+      name="twitter:description"
+      content="58 componentes React y Next.js en TypeScript con identidad pixel art, CLI + Registry y cero dependencias visuales."
+    />
+    <meta name="twitter:image" content="https://ui.masitasia.com.ar/Logo.png" />
+
+    <script>
+      try {
+        var t = localStorage.getItem('masitas-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+          document.querySelector('meta[name="color-scheme"]').content = t;
+        }
+      } catch (_) {}
+    </script>
+    <title>MasitasUI — Componentes React con identidad Pixel Art</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

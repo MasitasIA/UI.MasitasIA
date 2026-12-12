@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "masitasui": ["../../packages/masitasui/src/index.ts"],
+      "@masitasui/src/*": ["../../packages/masitasui/src/*"],
+      "@masitasui/meta": ["../../packages/masitasui/meta.ts"],
+      "@masitasui/config": ["../../masitas.config.ts"]
+    },
+    "types": ["vite/client"]
+  },
+  "include": ["src", "../../packages/masitasui/meta.ts", "../../masitas.config.ts"]
+}

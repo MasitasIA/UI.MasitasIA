@@ -1,0 +1,106 @@
+@layer masitas {
+  .ms-window {
+    overflow: hidden;
+  }
+
+  .ms-window__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--ms-space-3);
+    padding: var(--ms-space-2) var(--ms-space-3);
+    background-color: var(--ms-color-bg-subtle);
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border);
+  }
+
+  .ms-window__leds {
+    display: inline-flex;
+    gap: calc(var(--ms-px) * 2);
+  }
+
+  .ms-window__led {
+    width: calc(var(--ms-px) * 4);
+    height: calc(var(--ms-px) * 4);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+  }
+
+  .ms-window__led--a {
+    background-color: var(--ms-color-primary);
+  }
+
+  .ms-window__led--b {
+    background-color: var(--ms-color-secondary);
+  }
+
+  .ms-window__led--c {
+    background-color: var(--ms-color-accent);
+  }
+
+  .ms-window__title {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--ms-space-2);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ms-window__icon {
+    display: inline-flex;
+    line-height: 0;
+  }
+
+  .ms-window__controls {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ms-space-1);
+  }
+
+  .ms-window__ctrl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    cursor: pointer;
+  }
+
+  .ms-window__ctrl:hover {
+    background-color: var(--ms-color-neutral);
+  }
+
+  .ms-window__ctrl--danger:hover {
+    background-color: var(--ms-color-danger);
+    color: var(--ms-color-danger-contrast);
+  }
+
+  .ms-window__ctrl:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-px);
+  }
+
+  .ms-window__body--pad-none {
+    padding: 0;
+  }
+
+  .ms-window__body--pad-sm {
+    padding: var(--ms-space-3);
+  }
+
+  .ms-window__body--pad-md {
+    padding: var(--ms-space-5);
+  }
+
+  .ms-window__body--pad-lg {
+    padding: var(--ms-space-7);
+  }
+}

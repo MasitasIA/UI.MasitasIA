@@ -1,0 +1,85 @@
+@layer masitas {
+  .ms-pbg {
+    --ms-pbg-size: 24px;
+    --ms-pbg-line: var(--ms-color-border-muted);
+
+    position: relative;
+    overflow: hidden;
+    background-color: var(--ms-color-bg);
+    color: var(--ms-color-text);
+  }
+
+  .ms-pbg__layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.65;
+  }
+
+  .ms-pbg__layer--grid {
+    background-image:
+      linear-gradient(to right, var(--ms-pbg-line) var(--ms-px), transparent var(--ms-px)),
+      linear-gradient(to bottom, var(--ms-pbg-line) var(--ms-px), transparent var(--ms-px));
+    background-size: var(--ms-pbg-size) var(--ms-pbg-size);
+  }
+
+  .ms-pbg__layer--dots {
+    background-image: linear-gradient(
+      45deg,
+      var(--ms-pbg-line) 0 calc(var(--ms-px) * 2),
+      transparent 0
+    );
+    background-size: var(--ms-pbg-size) var(--ms-pbg-size);
+  }
+
+  .ms-pbg__layer--checker {
+    background-image:
+      linear-gradient(45deg, var(--ms-color-bg-subtle) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--ms-color-bg-subtle) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--ms-color-bg-subtle) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--ms-color-bg-subtle) 75%);
+    background-size: var(--ms-pbg-size) var(--ms-pbg-size);
+    background-position:
+      0 0,
+      0 calc(var(--ms-pbg-size) / 2),
+      calc(var(--ms-pbg-size) / 2) calc(var(--ms-pbg-size) / -2),
+      calc(var(--ms-pbg-size) / -2) 0;
+  }
+
+  .ms-pbg__layer--cross {
+    background-image:
+      linear-gradient(to right, var(--ms-pbg-line) var(--ms-px), transparent var(--ms-px)),
+      linear-gradient(to bottom, var(--ms-pbg-line) var(--ms-px), transparent var(--ms-px));
+    background-size: var(--ms-pbg-size) var(--ms-pbg-size);
+    mask-image: radial-gradient(circle at var(--ms-px) var(--ms-px), #000 5px, transparent 6px);
+    mask-size: var(--ms-pbg-size) var(--ms-pbg-size);
+  }
+
+  .ms-pbg__layer--fade {
+    mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 35%, transparent 100%);
+  }
+
+  .ms-pbg__layer--animated {
+    animation: ms-pbg-pan 6s linear infinite;
+  }
+
+  @keyframes ms-pbg-pan {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: var(--ms-pbg-size) var(--ms-pbg-size);
+    }
+  }
+
+  .ms-pbg__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-pbg__layer--animated {
+      animation: none;
+    }
+  }
+}

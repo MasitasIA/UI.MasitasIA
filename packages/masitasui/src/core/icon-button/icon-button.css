@@ -1,0 +1,21 @@
+@layer masitas {
+  .ms-icon-btn {
+    padding: 0;
+    aspect-ratio: 1;
+  }
+
+  .ms-icon-btn--sm {
+    width: 30px;
+    min-height: 30px;
+  }
+
+  .ms-icon-btn--md {
+    width: 38px;
+    min-height: 38px;
+  }
+
+  .ms-icon-btn--lg {
+    width: 46px;
+    min-height: 46px;
+  }
+}

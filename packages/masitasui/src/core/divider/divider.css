@@ -1,0 +1,70 @@
+@layer masitas {
+  .ms-divider {
+    --ms-divider-color: var(--ms-color-border-muted);
+    display: flex;
+    align-items: center;
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-divider--horizontal {
+    width: 100%;
+    margin-block: var(--ms-space-3);
+  }
+
+  .ms-divider--horizontal::before,
+  .ms-divider--horizontal::after {
+    content: '';
+    flex: 1;
+    height: var(--ms-border-width);
+    background-color: var(--ms-divider-color);
+  }
+
+  .ms-divider--horizontal:not(.ms-divider--labeled)::after {
+    display: none;
+  }
+
+  .ms-divider--dashed.ms-divider--horizontal::before,
+  .ms-divider--dashed.ms-divider--horizontal::after {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ms-divider-color) 0 calc(var(--ms-px) * 4),
+      transparent calc(var(--ms-px) * 4) calc(var(--ms-px) * 7)
+    );
+  }
+
+  .ms-divider--pixel.ms-divider--horizontal::before,
+  .ms-divider--pixel.ms-divider--horizontal::after {
+    height: calc(var(--ms-px) * 2);
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--ms-divider-color) 0 calc(var(--ms-px) * 2),
+        transparent calc(var(--ms-px) * 2) calc(var(--ms-px) * 4)
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 calc(var(--ms-px) * 2),
+        var(--ms-divider-color) calc(var(--ms-px) * 2) calc(var(--ms-px) * 4)
+      );
+    background-size: 100% var(--ms-px);
+    background-position: 0 0, 0 var(--ms-px);
+    background-repeat: repeat-x;
+  }
+
+  .ms-divider--vertical {
+    display: inline-flex;
+    align-self: stretch;
+    min-height: 20px;
+    width: var(--ms-border-width);
+    margin-inline: var(--ms-space-2);
+    background-color: var(--ms-divider-color);
+  }
+
+  .ms-divider__label {
+    padding-inline: var(--ms-space-3);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+}

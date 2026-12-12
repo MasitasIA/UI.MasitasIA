@@ -1,0 +1,93 @@
+@layer masitas {
+  .ms-panel {
+    --ms-panel-bg: var(--ms-color-surface);
+    --ms-panel-border: var(--ms-color-border);
+
+    position: relative;
+    background-color: var(--ms-panel-bg);
+    color: var(--ms-color-text);
+    border: var(--ms-border-width) solid var(--ms-panel-border);
+  }
+
+  .ms-panel--raised {
+    --ms-panel-bg: var(--ms-color-surface-raised);
+  }
+
+  .ms-panel--sunken {
+    --ms-panel-bg: var(--ms-color-surface-sunken);
+  }
+
+  .ms-panel--primary {
+    --ms-panel-bg: var(--ms-color-primary-subtle);
+    --ms-panel-border: var(--ms-color-primary);
+  }
+
+  .ms-panel--secondary {
+    --ms-panel-bg: var(--ms-color-secondary-subtle);
+    --ms-panel-border: var(--ms-color-secondary);
+  }
+
+  .ms-panel--accent {
+    --ms-panel-bg: var(--ms-color-accent-subtle);
+    --ms-panel-border: var(--ms-color-accent);
+  }
+
+  .ms-panel--pad-none {
+    padding: 0;
+  }
+
+  .ms-panel--pad-sm {
+    padding: var(--ms-space-3);
+  }
+
+  .ms-panel--pad-md {
+    padding: var(--ms-space-5);
+  }
+
+  .ms-panel--pad-lg {
+    padding: var(--ms-space-7);
+  }
+
+  .ms-panel--shadow-none {
+    box-shadow: none;
+  }
+
+  .ms-panel--shadow-sm {
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-panel--shadow-md {
+    box-shadow: var(--ms-shadow-md);
+  }
+
+  .ms-panel--shadow-lg {
+    box-shadow: var(--ms-shadow-lg);
+  }
+
+  /* Esquinas escalonadas mediante box-shadow multicapa */
+  .ms-panel--notched {
+    margin: var(--ms-px);
+    border: none;
+    box-shadow:
+      0 calc(var(--ms-px) * -1) 0 0 var(--ms-panel-border),
+      0 var(--ms-px) 0 0 var(--ms-panel-border),
+      calc(var(--ms-px) * -1) 0 0 0 var(--ms-panel-border),
+      var(--ms-px) 0 0 0 var(--ms-panel-border),
+      calc(var(--ms-px) * 3) calc(var(--ms-px) * 3) 0 0 var(--ms-color-shadow);
+  }
+
+  .ms-panel--rivets {
+    background-image:
+      linear-gradient(var(--ms-color-border-muted) 0 0),
+      linear-gradient(var(--ms-color-border-muted) 0 0),
+      linear-gradient(var(--ms-color-border-muted) 0 0),
+      linear-gradient(var(--ms-color-border-muted) 0 0);
+    background-size: calc(var(--ms-px) * 2) calc(var(--ms-px) * 2);
+    background-position:
+      calc(var(--ms-px) * 3) calc(var(--ms-px) * 3),
+      calc(100% - var(--ms-px) * 3) calc(var(--ms-px) * 3),
+      calc(var(--ms-px) * 3) calc(100% - var(--ms-px) * 3),
+      calc(100% - var(--ms-px) * 3) calc(100% - var(--ms-px) * 3);
+    background-repeat: no-repeat;
+  }
+}

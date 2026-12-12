@@ -1,0 +1,51 @@
+@layer masitas {
+  .ms-skeleton {
+    display: block;
+    border: var(--ms-border-width) solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-neutral-subtle);
+  }
+
+  .ms-skeleton--line {
+    width: 100%;
+    height: 14px;
+  }
+
+  .ms-skeleton--block {
+    width: 100%;
+    height: 56px;
+  }
+
+  .ms-skeleton--avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ms-skeleton--animated {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 35%,
+      var(--ms-color-neutral) 35%,
+      var(--ms-color-neutral) 65%,
+      transparent 65%,
+      transparent 100%
+    );
+    background-size: 240% 100%;
+    animation: ms-skeleton-scan 1.2s steps(6, jump-end) infinite;
+  }
+
+  @keyframes ms-skeleton-scan {
+    0% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: -100% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-skeleton--animated {
+      animation: none;
+    }
+  }
+}

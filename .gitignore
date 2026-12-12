@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-*
+coverage
+.tmp
+apps/docs/public/r
+apps/docs/src/generated
+*.tsbuildinfo
+.DS_Store
+.vite

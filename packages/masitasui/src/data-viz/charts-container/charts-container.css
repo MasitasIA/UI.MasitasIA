@@ -1,0 +1,91 @@
+@layer masitas {
+  .ms-chart-box {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ms-chart-box__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ms-space-3);
+    padding: var(--ms-space-4) var(--ms-space-5);
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border-muted);
+  }
+
+  .ms-chart-box__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ms-chart-box__title {
+    margin: 0;
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-sm);
+  }
+
+  .ms-chart-box__subtitle {
+    margin: 0;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-chart-box__canvas {
+    padding: var(--ms-space-4) var(--ms-space-5);
+    min-height: 180px;
+  }
+
+  .ms-chart-box__state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-sm);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-chart-box__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ms-space-4);
+    padding: var(--ms-space-3) var(--ms-space-5);
+    border-top: var(--ms-border-width) solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-bg-subtle);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-chart-box__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-chart-box__swatch {
+    width: 12px;
+    height: 12px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+  }
+
+  .ms-chart-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .ms-chart-svg__label {
+    fill: var(--ms-color-text-muted);
+    font-family: var(--ms-font-display);
+    font-size: 10px;
+  }
+
+  .ms-sparkline {
+    display: inline-block;
+    vertical-align: middle;
+  }
+}

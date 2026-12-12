@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": [
+    "./**/*.ts",
+    "../masitas.config.ts",
+    "../packages/masitasui/meta.ts",
+    "../packages/masitasui/src/lib/design-tokens.ts"
+  ]
+}

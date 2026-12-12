@@ -1,0 +1,17 @@
+@layer masitas {
+  .ms-grid {
+    display: grid;
+    grid-template-columns: var(--ms-grid-template, repeat(3, minmax(0, 1fr)));
+    gap: var(--ms-grid-gap, var(--ms-space-4));
+  }
+
+  .ms-grid > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 768px) {
+    .ms-grid--fixed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

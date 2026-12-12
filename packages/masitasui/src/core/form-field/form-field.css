@@ -1,0 +1,42 @@
+@layer masitas {
+  .ms-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
+    width: 100%;
+  }
+
+  .ms-field__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ms-space-1);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    font-weight: 700;
+    color: var(--ms-color-text);
+    letter-spacing: 0.03em;
+  }
+
+  .ms-field__req {
+    color: var(--ms-color-danger-text);
+  }
+
+  .ms-field__hint {
+    margin: 0;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-field__error {
+    margin: 0;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-xs);
+    font-weight: 600;
+    color: var(--ms-color-danger-text);
+  }
+
+  .ms-field--disabled {
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,88 @@
+@layer masitas {
+  .ms-crt {
+    --ms-crt-dark: 0.14;
+    --ms-crt-light: 0.05;
+    --ms-crt-vignette: 0.24;
+
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ms-crt--medium {
+    --ms-crt-dark: 0.28;
+    --ms-crt-light: 0.1;
+    --ms-crt-vignette: 0.38;
+  }
+
+  .ms-crt--strong {
+    --ms-crt-dark: 0.48;
+    --ms-crt-light: 0.16;
+    --ms-crt-vignette: 0.56;
+  }
+
+  .ms-crt__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgb(0 0 0 / var(--ms-crt-dark)) 0 var(--ms-px),
+      rgb(255 255 255 / var(--ms-crt-light)) var(--ms-px) calc(var(--ms-px) * 2),
+      transparent calc(var(--ms-px) * 2) calc(var(--ms-px) * 3)
+    );
+    background-size: 100% calc(var(--ms-px) * 3);
+    animation: ms-crt-scroll 1.8s linear infinite;
+  }
+
+  .ms-crt__overlay::after {
+    content: '';
+    position: absolute;
+    inset: -40% 0 auto 0;
+    height: 36%;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgb(255 255 255 / var(--ms-crt-light)) 50%,
+      transparent 100%
+    );
+    animation: ms-crt-beam 4.5s linear infinite;
+  }
+
+  .ms-crt--vignette .ms-crt__overlay {
+    box-shadow: inset 0 0 42px rgb(0 0 0 / var(--ms-crt-vignette));
+  }
+
+  .ms-crt__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes ms-crt-scroll {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 0 calc(var(--ms-px) * 6);
+    }
+  }
+
+  @keyframes ms-crt-beam {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(420%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-crt__overlay {
+      animation: none;
+    }
+    .ms-crt__overlay::after {
+      animation: none;
+      display: none;
+    }
+  }
+}

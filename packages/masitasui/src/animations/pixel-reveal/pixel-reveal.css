@@ -1,0 +1,47 @@
+@layer masitas {
+  .ms-reveal {
+    --ms-reveal-x: 0px;
+    --ms-reveal-y: 0px;
+    opacity: 0;
+  }
+
+  .ms-reveal--up {
+    --ms-reveal-y: calc(var(--ms-px) * 12);
+  }
+
+  .ms-reveal--down {
+    --ms-reveal-y: calc(var(--ms-px) * -12);
+  }
+
+  .ms-reveal--left {
+    --ms-reveal-x: calc(var(--ms-px) * 12);
+  }
+
+  .ms-reveal--right {
+    --ms-reveal-x: calc(var(--ms-px) * -12);
+  }
+
+  .ms-reveal--visible {
+    animation: ms-reveal-in 380ms var(--ms-ease-steps) var(--ms-reveal-delay, 0ms) both;
+  }
+
+  @keyframes ms-reveal-in {
+    from {
+      opacity: 0;
+      transform: translate(var(--ms-reveal-x), var(--ms-reveal-y));
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-reveal,
+    .ms-reveal--visible {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+}

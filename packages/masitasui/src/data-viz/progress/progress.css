@@ -1,0 +1,85 @@
+@layer masitas {
+  .ms-progress {
+    --ms-progress-color: var(--ms-color-primary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
+    width: 100%;
+  }
+
+  .ms-progress--secondary {
+    --ms-progress-color: var(--ms-color-secondary);
+  }
+
+  .ms-progress--accent {
+    --ms-progress-color: var(--ms-color-accent);
+  }
+
+  .ms-progress--success {
+    --ms-progress-color: var(--ms-color-success);
+  }
+
+  .ms-progress--warning {
+    --ms-progress-color: var(--ms-color-warning);
+  }
+
+  .ms-progress--danger {
+    --ms-progress-color: var(--ms-color-danger);
+  }
+
+  .ms-progress__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-progress__track {
+    position: relative;
+    height: 16px;
+    padding: var(--ms-px);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface-sunken);
+    overflow: hidden;
+  }
+
+  .ms-progress__fill {
+    height: 100%;
+    width: var(--ms-progress-pct, 0%);
+    background-color: var(--ms-progress-color);
+    transition: width var(--ms-duration-base) var(--ms-ease-steps);
+  }
+
+  .ms-progress__track--segmented .ms-progress__fill {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 10px,
+      var(--ms-color-surface-sunken) 10px 12px
+    );
+  }
+
+  .ms-progress__track--indeterminate .ms-progress__fill {
+    width: 35%;
+    animation: ms-progress-slide 1s steps(6, jump-end) infinite;
+  }
+
+  @keyframes ms-progress-slide {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(300%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-progress__fill {
+      transition: none;
+    }
+    .ms-progress__track--indeterminate .ms-progress__fill {
+      animation: none;
+      width: 50%;
+    }
+  }
+}
