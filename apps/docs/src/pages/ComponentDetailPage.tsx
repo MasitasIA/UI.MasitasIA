@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   Alert,
@@ -35,12 +35,20 @@ import { ComponentPlayground } from '../components/ComponentPlayground';
 import { LiveEditor } from '../components/LiveEditor';
 
 function LazyExample({ example }: { example: DocsExampleEntry }) {
-  const LazyComp = useMemo(() => lazy(example.load), [example]);
-  return (
-    <Suspense fallback={<Spinner label="Cargando demostración…" />}>
-      <LazyComp />
-    </Suspense>
-  );
+  const [Comp, setComp] = useState<ComponentType | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    example.load().then((mod) => {
+      if (active) setComp(() => mod.default);
+    });
+    return () => {
+      active = false;
+    };
+  }, [example]);
+
+  if (!Comp) return <Spinner label="Cargando demostración…" />;
+  return <Comp />;
 }
 
 export function ComponentDetailPage() {
