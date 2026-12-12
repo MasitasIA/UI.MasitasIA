@@ -66,10 +66,11 @@ export function CatalogPage() {
       </Stack>
 
       <Flex gap={2} wrap="wrap" align="center" justify="between">
-        <Flex gap={1} wrap="wrap">
+        <Flex gap={1} wrap="wrap" role="group" aria-label="Filtrar por categoría">
           <Button
             size="sm"
             variant={activeCategory === 'all' ? 'primary' : 'outline'}
+            aria-pressed={activeCategory === 'all'}
             onClick={() => setSearchParams({})}
           >
             Todos ({CATALOG_ITEMS.length})
@@ -79,6 +80,7 @@ export function CatalogPage() {
               key={cat}
               size="sm"
               variant={activeCategory === cat ? 'primary' : 'outline'}
+              aria-pressed={activeCategory === cat}
               onClick={() => setSearchParams({ cat })}
             >
               {CATEGORY_LABELS[cat]}

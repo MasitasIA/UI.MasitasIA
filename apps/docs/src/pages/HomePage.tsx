@@ -49,6 +49,8 @@ export function HomePage() {
               alt={masitasConfig.name}
               width={76}
               height={76}
+              fetchPriority="high"
+              decoding="async"
               className="docs-hero-logo"
             />
             <Sparkles>
@@ -104,7 +106,7 @@ export function HomePage() {
         </Container>
       </PixelBackground>
 
-      <Container size="lg" style={{ paddingBlock: 'var(--ms-space-9)' }}>
+      <Container size="lg" className="docs-below-fold" style={{ paddingBlock: 'var(--ms-space-9)' }}>
         <Stack gap={8}>
           <Stack gap={2}>
             <Badge tone="secondary">DEMOSTRACIÓN EN VIVO</Badge>

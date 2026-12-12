@@ -5,6 +5,56 @@
     box-sizing: border-box;
   }
 
+  :root {
+    accent-color: var(--ms-color-primary);
+    --docs-scrollbar-thumb: var(--ms-color-text-muted);
+    --docs-scrollbar-track: var(--ms-color-bg-subtle);
+    scrollbar-color: var(--docs-scrollbar-thumb) var(--docs-scrollbar-track);
+    scrollbar-width: auto;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    :root::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    :root::-webkit-scrollbar-thumb {
+      background: var(--docs-scrollbar-thumb);
+    }
+
+    :root::-webkit-scrollbar-track {
+      background: var(--docs-scrollbar-track);
+    }
+  }
+
+  ::selection {
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+  }
+
+  .docs-skip-link {
+    position: fixed;
+    top: var(--ms-space-2);
+    left: var(--ms-space-2);
+    z-index: 200;
+    padding: var(--ms-space-2) var(--ms-space-3);
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    box-shadow: var(--ms-shadow-md);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    text-decoration: none;
+    transform: translateY(-160%);
+  }
+
+  .docs-skip-link:focus-visible {
+    transform: translateY(0);
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
   html,
   body {
     margin: 0;
@@ -84,6 +134,14 @@
     padding: var(--ms-space-6) var(--ms-space-6) var(--ms-space-10);
   }
 
+  .docs-main:focus {
+    outline: none;
+  }
+
+  .docs-main [id] {
+    scroll-margin-top: 76px;
+  }
+
   .docs-main--wide {
     padding: 0;
   }
@@ -94,6 +152,7 @@
     font-size: clamp(1.3rem, 5.5vw, var(--ms-text-3xl));
     line-height: var(--ms-leading-tight);
     overflow-wrap: break-word;
+    text-wrap: balance;
   }
 
   .docs-h2 {
@@ -101,6 +160,7 @@
     font-family: var(--ms-font-display);
     font-size: var(--ms-text-lg);
     line-height: var(--ms-leading-tight);
+    text-wrap: balance;
   }
 
   .docs-lead {
@@ -108,6 +168,7 @@
     font-size: var(--ms-text-md);
     color: var(--ms-color-text-muted);
     max-width: 68ch;
+    text-wrap: pretty;
   }
 
   .docs-codeblock {
@@ -272,6 +333,17 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
     gap: var(--ms-space-4);
+  }
+
+  /* Defer off-screen catalog cards below the initial fold without layout shift */
+  .docs-catalog-grid > :nth-child(n + 7) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 210px;
+  }
+
+  .docs-below-fold {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 640px;
   }
 
   .docs-hero-inner {

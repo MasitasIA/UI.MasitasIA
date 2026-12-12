@@ -49,14 +49,17 @@ export function DocsLayout({
     })).filter((g) => g.items.length > 0);
   }, [filter]);
 
-  const navLinkClass = (prefix: string) => {
-    const active =
-      prefix === '/' ? location.pathname === '/' : location.pathname.startsWith(prefix);
-    return `ms-navbar__link${active ? ' ms-navbar__link--active' : ''}`;
-  };
+  const isNavActive = (prefix: string) =>
+    prefix === '/' ? location.pathname === '/' : location.pathname.startsWith(prefix);
+
+  const navLinkClass = (prefix: string) =>
+    `ms-navbar__link${isNavActive(prefix) ? ' ms-navbar__link--active' : ''}`;
 
   return (
     <div className="docs-shell">
+      <a href="#main-content" className="docs-skip-link">
+        Saltar al contenido principal
+      </a>
       <Navbar
         sticky
         brand={
@@ -99,22 +102,38 @@ export function DocsLayout({
           </Flex>
         }
       >
-        <Link to="/filosofia" className={navLinkClass('/filosofia')}>
+        <Link
+          to="/filosofia"
+          className={navLinkClass('/filosofia')}
+          aria-current={isNavActive('/filosofia') ? 'page' : undefined}
+        >
           Filosofía
         </Link>
-        <Link to="/instalacion" className={navLinkClass('/instalacion')}>
+        <Link
+          to="/instalacion"
+          className={navLinkClass('/instalacion')}
+          aria-current={isNavActive('/instalacion') ? 'page' : undefined}
+        >
           Instalación y CLI
         </Link>
-        <Link to="/componentes" className={navLinkClass('/componentes')}>
+        <Link
+          to="/componentes"
+          className={navLinkClass('/componentes')}
+          aria-current={isNavActive('/componentes') ? 'page' : undefined}
+        >
           Componentes ({CATALOG_ITEMS.length})
         </Link>
-        <Link to="/temas" className={navLinkClass('/temas')}>
+        <Link
+          to="/temas"
+          className={navLinkClass('/temas')}
+          aria-current={isNavActive('/temas') ? 'page' : undefined}
+        >
           Temas
         </Link>
       </Navbar>
 
       {isHome ? (
-        <main className="docs-main docs-main--wide">
+        <main id="main-content" tabIndex={-1} className="docs-main docs-main--wide">
           <Outlet />
         </main>
       ) : (
@@ -180,7 +199,7 @@ export function DocsLayout({
               ))}
             </Sidebar>
           </div>
-          <main className="docs-main">
+          <main id="main-content" tabIndex={-1} className="docs-main">
             <Container size="lg">
               <Outlet />
             </Container>
