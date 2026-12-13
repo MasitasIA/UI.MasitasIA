@@ -8,11 +8,15 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci
       - run: npm run build
@@ -21,3 +25,53 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run test:e2e
+
+  compat-react:
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        react-version: ['18', '19']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:lib
+      - name: Pack @masitasia/ui and verify with React ${{ matrix.react-version }}
+        run: |
+          TARBALL=$(cd packages/masitasui && npm pack --silent)
+          mv "packages/masitasui/$TARBALL" /tmp/masitasia-ui.tgz
+          cp -r examples/vite-app /tmp/vite-react-${{ matrix.react-version }}
+          cd /tmp/vite-react-${{ matrix.react-version }}
+          npm pkg set dependencies.react="^${{ matrix.react-version }}.0.0"
+          npm pkg set dependencies.react-dom="^${{ matrix.react-version }}.0.0"
+          npm pkg set devDependencies.@types/react="^${{ matrix.react-version }}.0.0"
+          npm pkg set devDependencies.@types/react-dom="^${{ matrix.react-version }}.0.0"
+          npm pkg set dependencies.@masitasia/ui="file:/tmp/masitasia-ui.tgz"
+          npm install
+          npm run build
+
+  integration-nextjs:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:lib
+      - name: Verify Next.js App Router SSR build
+        run: |
+          TARBALL=$(cd packages/masitasui && npm pack --silent)
+          mv "packages/masitasui/$TARBALL" /tmp/masitasia-ui.tgz
+          cp -r examples/nextjs-app /tmp/nextjs-integration
+          cd /tmp/nextjs-integration
+          npm pkg set dependencies.@masitasia/ui="file:/tmp/masitasia-ui.tgz"
+          npm install
+          npm run build

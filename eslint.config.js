@@ -10,6 +10,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/coverage/**',
       '**/.tmp/**',
+      '**/.next/**',
       'apps/docs/public/r/**',
       'apps/docs/src/generated/**',
     ],

@@ -309,18 +309,56 @@ export function ComponentPlayground({
   const [page, setPage] = useState(3);
   const [replayCount, setReplayCount] = useState(0);
   const [loadedComp, setLoadedComp] = useState<ComponentType<Record<string, unknown>> | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [showMatrix, setShowMatrix] = useState(false);
   const isAnimation = item.category === 'animations';
 
   useEffect(() => {
     if (!pg) return;
     let active = true;
-    item.loadComponents().then((mod) => {
-      if (active) setLoadedComp(() => mod[pg.component] ?? null);
-    });
+    item
+      .loadComponents()
+      .then((mod) => {
+        if (active) {
+          setLoadedComp(() => mod[pg.component] ?? null);
+          setLoadError(null);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setLoadError(err instanceof Error ? err.message : 'No se pudo cargar el componente.');
+        }
+      });
     return () => {
       active = false;
     };
   }, [item, pg]);
+
+  const matrixCells = useMemo<Array<{ label: string; overrides: Record<string, unknown> }>>(() => {
+    if (!pg) return [];
+    const cells: Array<{ label: string; overrides: Record<string, unknown> }> = [];
+    const entries = Object.entries(pg.controls);
+    const primarySelect =
+      entries.find(([k, c]) => c.type === 'select' && ['variant', 'tone', 'rarity'].includes(k)) ??
+      entries.find(([, c]) => c.type === 'select');
+
+    if (primarySelect && primarySelect[1].type === 'select') {
+      const [propName, ctrl] = primarySelect;
+      for (const opt of ctrl.options.slice(0, 6)) {
+        cells.push({ label: `${propName}="${opt}"`, overrides: { [propName]: opt } });
+      }
+    }
+
+    const stateBooleans = entries.filter(
+      ([k, c]) =>
+        c.type === 'boolean' &&
+        ['disabled', 'loading', 'invalid', 'checked', 'dot', 'interactive', 'striped'].includes(k),
+    );
+    for (const [propName] of stateBooleans.slice(0, 4)) {
+      cells.push({ label: `${propName}={true}`, overrides: { [propName]: true } });
+    }
+    return cells.slice(0, 10);
+  }, [pg]);
 
   const snippet = useMemo(() => {
     if (!pg) return '';
@@ -350,7 +388,11 @@ export function ComponentPlayground({
       <div className="docs-playground">
         <div className="docs-playground__canvas">
           <div style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
-            {TargetComponent ? (
+            {loadError ? (
+              <span style={{ fontSize: 13, color: 'var(--ms-color-danger-text)' }}>
+                Error al cargar el playground: {loadError}
+              </span>
+            ) : TargetComponent ? (
               <TargetComponent
                 key={isAnimation ? `${item.name}-${replayCount}` : item.name}
                 {...mergedProps}
@@ -466,8 +508,8 @@ export function ComponentPlayground({
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <CodeBlock label="JSX GENERADO" code={snippet} />
-        {onSendToEditor && (
-          <div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {onSendToEditor && (
             <Button
               size="sm"
               variant="secondary"
@@ -479,6 +521,30 @@ export function ComponentPlayground({
             >
               Abrir en el editor en tiempo real ↑
             </Button>
+          )}
+          {matrixCells.length > 1 && TargetComponent && (
+            <Button
+              size="sm"
+              variant={showMatrix ? 'primary' : 'outline'}
+              aria-expanded={showMatrix}
+              onClick={() => setShowMatrix((v) => !v)}
+            >
+              {showMatrix
+                ? 'Ocultar comparativa de variantes y estados'
+                : `Comparar variantes y estados (${matrixCells.length})`}
+            </Button>
+          )}
+        </div>
+        {showMatrix && TargetComponent && matrixCells.length > 1 && (
+          <div className="docs-matrix-grid">
+            {matrixCells.map((cell) => (
+              <div key={cell.label} className="docs-matrix-cell">
+                <div className="docs-matrix-cell__label">{cell.label}</div>
+                <div className="docs-matrix-cell__stage">
+                  <TargetComponent {...mergedProps} {...cell.overrides} />
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </div>

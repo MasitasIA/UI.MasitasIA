@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { createTheme, MasitasProvider, Spinner, ToastProvider } from 'masitasui';
+import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Alert, Button, createTheme, MasitasProvider, Spinner, Stack, ToastProvider } from 'masitasui';
 import masitasConfig from '@masitasui/config';
 import { DocsLayout } from './components/DocsLayout';
 import { HomePage } from './pages/HomePage';
+import { useRouteSeo } from './lib/seo';
 import './docs.css';
 
 const PhilosophyPage = lazy(() =>
@@ -30,6 +31,77 @@ function ScrollToTop() {
   return null;
 }
 
+/** Redirige enlaces heredados de HashRouter (`/#/componentes/button`) a BrowserRouter (`/componentes/button`). */
+function LegacyHashRedirect() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash.startsWith('#/')) {
+      const target = hash.slice(1);
+      navigate(target, { replace: true });
+    }
+  }, [navigate]);
+  return null;
+}
+
+function RouteSeoManager() {
+  useRouteSeo();
+  return null;
+}
+
+class RouteErrorBoundary extends Component<
+  { resetKey: string; children: ReactNode },
+  { error: string | null }
+> {
+  state: { error: string | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error: error.message || 'No se pudo cargar esta sección.' };
+  }
+
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  componentDidCatch(_error: Error, _info: ErrorInfo) {
+    // Error manejado visualmente con botón de reintento.
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div style={{ padding: 32, maxWidth: 680, marginInline: 'auto' }}>
+          <Stack gap={4}>
+            <Alert tone="danger" title="Error al cargar la vista">
+              {this.state.error}
+            </Alert>
+            <div>
+              <Button onClick={() => this.setState({ error: null })}>Reintentar</Button>
+            </div>
+          </Stack>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function NotFoundPage() {
+  const navigate = useNavigate();
+  return (
+    <Stack gap={4}>
+      <Alert tone="warning" title="Página no encontrada (404)">
+        La ruta que buscaste no existe en la documentación de MasitasUI.
+      </Alert>
+      <div>
+        <Button onClick={() => navigate('/componentes')}>Explorar catálogo</Button>
+      </div>
+    </Stack>
+  );
+}
+
 function RouteFallback() {
   return (
     <div style={{ display: 'flex', justifyContent: 'center', padding: 48 }}>
@@ -38,13 +110,42 @@ function RouteFallback() {
   );
 }
 
+function AppRoutes({
+  pxScale,
+  onPxScaleChange,
+}: {
+  pxScale: string;
+  onPxScaleChange: (val: string) => void;
+}) {
+  const location = useLocation();
+  return (
+    <>
+      <LegacyHashRedirect />
+      <RouteSeoManager />
+      <ScrollToTop />
+      <RouteErrorBoundary resetKey={location.pathname}>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route element={<DocsLayout pxScale={pxScale} onPxScaleChange={onPxScaleChange} />}>
+              <Route index element={<HomePage />} />
+              <Route path="filosofia" element={<PhilosophyPage />} />
+              <Route path="instalacion" element={<InstallPage />} />
+              <Route path="temas" element={<ThemesPage />} />
+              <Route path="componentes" element={<CatalogPage />} />
+              <Route path="componentes/:name" element={<ComponentDetailPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
+    </>
+  );
+}
+
 export function App() {
   const [pxScale, setPxScale] = useState<string>(masitasConfig.ui.defaultPixelSize);
   const rootCustomTheme = createTheme({ px: pxScale });
-
-  useEffect(() => {
-    document.title = masitasConfig.ui.docsTitle;
-  }, []);
+  const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
 
   return (
     <MasitasProvider
@@ -53,21 +154,9 @@ export function App() {
       customTheme={rootCustomTheme}
     >
       <ToastProvider>
-        <HashRouter>
-          <ScrollToTop />
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route element={<DocsLayout pxScale={pxScale} onPxScaleChange={setPxScale} />}>
-                <Route index element={<HomePage />} />
-                <Route path="filosofia" element={<PhilosophyPage />} />
-                <Route path="instalacion" element={<InstallPage />} />
-                <Route path="temas" element={<ThemesPage />} />
-                <Route path="componentes" element={<CatalogPage />} />
-                <Route path="componentes/:name" element={<ComponentDetailPage />} />
-              </Route>
-            </Routes>
-          </Suspense>
-        </HashRouter>
+        <BrowserRouter basename={basename}>
+          <AppRoutes pxScale={pxScale} onPxScaleChange={setPxScale} />
+        </BrowserRouter>
       </ToastProvider>
     </MasitasProvider>
   );

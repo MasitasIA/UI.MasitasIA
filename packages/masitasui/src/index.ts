@@ -18,9 +18,15 @@ export { Breadcrumb, BreadcrumbItem, type BreadcrumbProps, type BreadcrumbItemPr
 export { Button, type ButtonVariant, type ButtonSize, type ButtonProps } from './core/button/button';
 export { Card, CardHeader, CardBody, CardFooter, type CardProps, type CardHeaderProps } from './core/card/card';
 export { Checkbox, type CheckboxProps } from './core/checkbox/checkbox';
+export { Combobox, type ComboboxOption, type ComboboxProps } from './core/combobox/combobox';
+export { CommandPalette, type CommandPaletteItem, type CommandPaletteProps } from './core/command-palette/command-palette';
+export { DatePicker, type DatePickerProps } from './core/date-picker/date-picker';
 export { Dialog, type DialogProps } from './core/dialog/dialog';
 export { Divider, type DividerProps } from './core/divider/divider';
+export { Drawer, type DrawerProps } from './core/drawer/drawer';
 export { DropdownMenu, DropdownItem, DropdownSeparator, type DropdownMenuProps, type DropdownItemProps } from './core/dropdown-menu/dropdown-menu';
+export { EmptyState, type EmptyStateProps } from './core/empty-state/empty-state';
+export { FileUpload, type FileUploadProps } from './core/file-upload/file-upload';
 export { useFormFieldContext, FormField, type FormFieldContextValue, type FormFieldProps } from './core/form-field/form-field';
 export { IconButton, type IconButtonProps } from './core/icon-button/icon-button';
 export { Input, type InputSize, type InputProps } from './core/input/input';

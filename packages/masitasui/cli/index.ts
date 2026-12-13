@@ -1,12 +1,28 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmdirSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { formatLineDiff } from './diff-util.js';
 import { fetchBinary, fetchRegistryIndex, fetchRegistryItem } from './fetcher.js';
 import { hashStrings, resolveTargetPath, rewriteSourceImports } from './rewrite.js';
+import {
+  assertPathInsideProject,
+  validateConfigPaths,
+  validateDependencyName,
+  validateFontAssetPath,
+  validateItemName,
+} from './security.js';
 import {
   DEFAULT_CHANNEL,
   DEFAULT_CONFIG_FILE,
@@ -53,11 +69,54 @@ function detectFramework(cwd: string): 'nextjs' | 'vite' | 'react' {
 function readConfig(cwd: string): MasitasConfig {
   const path = join(cwd, CONFIG_FILE);
   if (!existsSync(path)) {
-    throw new Error(
-      `No se encontró ${CONFIG_FILE} en ${cwd}. Ejecutá primero: npx masitasui init`,
-    );
+    throw new Error(`No se encontró ${CONFIG_FILE} en ${cwd}. Ejecutá primero: npx masitasui init`);
   }
-  return JSON.parse(readFileSync(path, 'utf8')) as MasitasConfig;
+  const parsed = JSON.parse(readFileSync(path, 'utf8')) as MasitasConfig;
+  validateConfigPaths(cwd, parsed);
+  return parsed;
+}
+
+function installExternalDependencies(cwd: string, deps: Iterable<string>, io: CliIo): boolean {
+  const safeDeps = [...deps].map((d) => validateDependencyName(d));
+  if (safeDeps.length === 0) return true;
+
+  const pm = detectPackageManager(cwd);
+  io.out(`Instalando dependencias externas con ${pm}: ${safeDeps.join(', ')}`);
+
+  // En Windows evitamos invocar un shell genérico cuando es posible:
+  // si npm_execpath apunta al CLI JS de npm, lo ejecutamos directo con Node (shell: false).
+  if (
+    pm === 'npm' &&
+    process.env.npm_execpath &&
+    existsSync(process.env.npm_execpath) &&
+    /\.(c?js|mjs)$/i.test(process.env.npm_execpath)
+  ) {
+    const res = spawnSync(
+      process.execPath,
+      [process.env.npm_execpath, 'install', '--', ...safeDeps],
+      { cwd, stdio: 'inherit', shell: false },
+    );
+    return res.status === 0;
+  }
+
+  const installArgs = pm === 'npm' ? ['install', '--', ...safeDeps] : ['add', '--', ...safeDeps];
+
+  if (process.platform === 'win32') {
+    if (pm === 'bun') {
+      const res = spawnSync('bun.exe', installArgs, { cwd, stdio: 'inherit', shell: false });
+      return res.status === 0;
+    }
+    const comspec = process.env.ComSpec || 'cmd.exe';
+    const res = spawnSync(comspec, ['/d', '/s', '/c', `${pm}.cmd`, ...installArgs], {
+      cwd,
+      stdio: 'inherit',
+      shell: false,
+    });
+    return res.status === 0;
+  }
+
+  const res = spawnSync(pm, installArgs, { cwd, stdio: 'inherit', shell: false });
+  return res.status === 0;
 }
 
 function writeConfig(cwd: string, config: MasitasConfig): void {
@@ -69,12 +128,72 @@ async function confirmPrompt(question: string, assumeYes: boolean): Promise<bool
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
     const answer = (await rl.question(`${question} (s/N): `)).trim().toLowerCase();
-    return answer === 's' || answer === 'si' || answer === 'sí' || answer === 'y' || answer === 'yes';
+    return (
+      answer === 's' || answer === 'si' || answer === 'sí' || answer === 'y' || answer === 'yes'
+    );
   } finally {
     rl.close();
   }
 }
 
+async function resolveConflictPrompt(
+  relPath: string,
+  strategy: string | undefined,
+  force: boolean,
+): Promise<'overwrite' | 'keep' | 'side-by-side'> {
+  if (force || strategy === 'overwrite') return 'overwrite';
+  if (strategy === 'keep') return 'keep';
+  if (strategy === 'side-by-side') return 'side-by-side';
+  if (!process.stdin.isTTY) return 'keep';
+
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = (
+      await rl.question(
+        `Conflicto local en ${relPath}. Elegí [s]obrescribir / [m]antener local / [n]uevo (.masitas-new): `,
+      )
+    )
+      .trim()
+      .toLowerCase();
+    if (answer === 's' || answer === 'overwrite') return 'overwrite';
+    if (answer === 'n' || answer === 'new' || answer === 'side-by-side') return 'side-by-side';
+    return 'keep';
+  } finally {
+    rl.close();
+  }
+}
+
+function removeAggregatedCss(
+  cwd: string,
+  config: MasitasConfig,
+  relCssPath: string,
+  dryRun: boolean,
+) {
+  const bundleRel = `${config.paths.styles.replace(/\/+$/, '')}/components.css`;
+  const bundleAbs = assertPathInsideProject(cwd, bundleRel);
+  if (!existsSync(bundleAbs) || dryRun) return;
+  const current = readFileSync(bundleAbs, 'utf8');
+  const fileName = relCssPath.split('/').pop() ?? '';
+  const filtered = current
+    .split('\n')
+    .filter((line) => !line.includes(fileName))
+    .join('\n');
+  if (filtered !== current) {
+    writeFileSync(bundleAbs, filtered);
+  }
+}
+
+function cleanupEmptyDir(cwd: string, dirAbs: string): void {
+  const rootAbs = resolve(cwd);
+  let cur = resolve(dirAbs);
+  while (cur.startsWith(rootAbs) && cur !== rootAbs) {
+    if (!existsSync(cur)) break;
+    const entries = readdirSync(cur);
+    if (entries.length > 0) break;
+    rmdirSync(cur);
+    cur = dirname(cur);
+  }
+}
 /** Resuelve el grafo completo de dependencias del registry en orden topológico (sin duplicados). */
 async function resolveInstallGraph(
   requestedNames: string[],
@@ -120,11 +239,12 @@ async function installFontAssets(
     'fonts/OFL.txt',
   ];
   for (const fontRel of fontList) {
-    const fileName = fontRel.split('/').pop()!;
+    const safeFont = validateFontAssetPath(fontRel);
+    const fileName = safeFont.split('/').pop()!;
     const relDest = `${config.paths.styles.replace(/\/+$/, '')}/fonts/${fileName}`;
-    const absDest = join(cwd, ...relDest.split('/'));
+    const absDest = assertPathInsideProject(cwd, relDest);
     if (!dryRun) {
-      const buf = await fetchBinary(registryBase, fontRel);
+      const buf = await fetchBinary(registryBase, safeFont);
       mkdirSync(dirname(absDest), { recursive: true });
       writeFileSync(absDest, buf);
     }
@@ -133,9 +253,14 @@ async function installFontAssets(
   return written;
 }
 
-function appendAggregatedCss(cwd: string, config: MasitasConfig, relCssPath: string, dryRun: boolean) {
+function appendAggregatedCss(
+  cwd: string,
+  config: MasitasConfig,
+  relCssPath: string,
+  dryRun: boolean,
+) {
   const bundleRel = `${config.paths.styles.replace(/\/+$/, '')}/components.css`;
-  const bundleAbs = join(cwd, ...bundleRel.split('/'));
+  const bundleAbs = assertPathInsideProject(cwd, bundleRel);
   const relImport = (() => {
     const fromParts = bundleRel.split('/').slice(0, -1);
     const toParts = relCssPath.split('/');
@@ -181,6 +306,9 @@ Uso:
   npx @masitasia/ui init [opciones]
   npx @masitasia/ui add <componente...> [opciones]
   npx @masitasia/ui add --all [--category <categoria>]
+  npx @masitasia/ui update <componente...> | --all [opciones]
+  npx @masitasia/ui remove <componente...> [--force] [--dry-run]
+  npx @masitasia/ui doctor [--cwd <ruta>] [--registry <url|dir>]
   npx @masitasia/ui list [--category <categoria>] [--json]
   npx @masitasia/ui diff [componente]
 
@@ -189,24 +317,22 @@ Opciones comunes:
   --registry <url|dir>  URL o carpeta local del registry
   --version <ver>       Snapshot de versión del registry (por defecto: v1)
   --yes, -y             Aceptar confirmaciones sin preguntar
-  --overwrite           Sobrescribir archivos existentes
-  --dry-run             Mostrar qué haría sin escribir archivos
+  --overwrite, --force  Sobrescribir archivos modificados o forzar eliminación
+  --strategy <modo>     Resolución de conflictos en update: overwrite | keep | side-by-side
+  --dry-run             Mostrar qué haría sin escribir ni borrar archivos
   --ts / --js           Forzar TypeScript o JavaScript en init
   --no-css-auto-import  Concentrar CSS en styles/components.css en init
   --skip-install        Omitir npm/pnpm/yarn/bun install de dependencias externas
 `);
 }
 
-export async function runCli(
-  argv = process.argv.slice(2),
-  io: CliIo = defaultIo,
-): Promise<number> {
+export async function runCli(argv = process.argv.slice(2), io: CliIo = defaultIo): Promise<number> {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
     options: {
       help: { type: 'boolean', short: 'h', default: false },
-       'show-version': { type: 'boolean', short: 'v', default: false },
+      'show-version': { type: 'boolean', short: 'v', default: false },
       cwd: { type: 'string' },
       registry: { type: 'string' },
       version: { type: 'string' },
@@ -214,6 +340,8 @@ export async function runCli(
       all: { type: 'boolean', default: false },
       yes: { type: 'boolean', short: 'y', default: false },
       overwrite: { type: 'boolean', default: false },
+      force: { type: 'boolean', short: 'f', default: false },
+      strategy: { type: 'string' },
       'dry-run': { type: 'boolean', default: false },
       json: { type: 'boolean', default: false },
       ts: { type: 'boolean', default: false },
@@ -243,11 +371,7 @@ export async function runCli(
     if (command === 'init') {
       const registryBase = values.registry ?? envRegistry ?? DEFAULT_REGISTRY_URL;
       const prefix = detectRootPrefix(cwd);
-      const language: 'tsx' | 'jsx' = values.js
-        ? 'jsx'
-        : values.ts
-          ? 'tsx'
-          : detectLanguage(cwd);
+      const language: 'tsx' | 'jsx' = values.js ? 'jsx' : values.ts ? 'tsx' : detectLanguage(cwd);
       const autoImport = !values['no-css-auto-import'];
 
       const configPath = join(cwd, CONFIG_FILE);
@@ -283,7 +407,7 @@ export async function runCli(
       const tokensManifest = await fetchRegistryItem(registryBase, 'tokens', channel);
       const tokenFile = tokensManifest.files[0]!;
       const tokenRel = resolveTargetPath('tokens', tokenFile, config);
-      const tokenAbs = join(cwd, ...tokenRel.split('/'));
+      const tokenAbs = assertPathInsideProject(cwd, tokenRel);
 
       if (!dryRun) {
         mkdirSync(dirname(tokenAbs), { recursive: true });
@@ -321,9 +445,7 @@ export async function runCli(
         values.registry ?? envRegistry ?? existing?.registry ?? DEFAULT_REGISTRY_URL;
       const index = await fetchRegistryIndex(registryBase, channel);
       const items = index.items.filter(
-        (i) =>
-          i.kind === 'component' &&
-          (!values.category || i.category === values.category),
+        (i) => i.kind === 'component' && (!values.category || i.category === values.category),
       );
 
       if (values.json) {
@@ -361,9 +483,7 @@ export async function runCli(
       if (values.all || values.category) {
         targetNames = index.items
           .filter(
-            (i) =>
-              i.kind === 'component' &&
-              (!values.category || i.category === values.category),
+            (i) => i.kind === 'component' && (!values.category || i.category === values.category),
           )
           .map((i) => i.name);
       }
@@ -398,7 +518,7 @@ export async function runCli(
 
         for (const file of manifest.files) {
           const relTarget = resolveTargetPath(manifest.name, file, config);
-          const absTarget = join(cwd, ...relTarget.split('/'));
+          const absTarget = assertPathInsideProject(cwd, relTarget);
 
           if (existsSync(absTarget) && !values.overwrite && prev) {
             const ok = await confirmPrompt(
@@ -414,16 +534,18 @@ export async function runCli(
           const rawSource =
             config.language === 'jsx' && file.contentJs ? file.contentJs : file.content;
           const finalContent =
-            file.type === 'style'
-              ? rawSource
-              : rewriteSourceImports(rawSource, relTarget, config);
+            file.type === 'style' ? rawSource : rewriteSourceImports(rawSource, relTarget, config);
 
           if (!dryRun) {
             mkdirSync(dirname(absTarget), { recursive: true });
             writeFileSync(absTarget, finalContent);
           }
 
-          if (file.type === 'style' && manifest.name !== 'tokens' && config.css?.autoImport === false) {
+          if (
+            file.type === 'style' &&
+            manifest.name !== 'tokens' &&
+            config.css?.autoImport === false
+          ) {
             appendAggregatedCss(cwd, config, relTarget, dryRun);
           }
 
@@ -451,16 +573,8 @@ export async function runCli(
       if (!dryRun) writeConfig(cwd, config);
 
       if (npmDeps.size > 0 && !dryRun && !values['skip-install']) {
-        const pm = detectPackageManager(cwd);
-        const installArgs =
-          pm === 'npm' ? ['install', ...npmDeps] : ['add', ...npmDeps];
-        io.out(`Instalando dependencias externas con ${pm}: ${[...npmDeps].join(', ')}`);
-        const res = spawnSync(pm, installArgs, {
-          cwd,
-          stdio: 'inherit',
-          shell: process.platform === 'win32',
-        });
-        if (res.status !== 0) {
+        const ok = installExternalDependencies(cwd, npmDeps, io);
+        if (!ok) {
           io.err('Falló la instalación automática de dependencias npm.');
           return 1;
         }
@@ -484,16 +598,17 @@ export async function runCli(
       }
 
       for (const name of names) {
-        const entry = config.installed[name];
+        const safeName = validateItemName(name);
+        const entry = config.installed[safeName];
         if (!entry) {
-          io.err(`"${name}" no figura como instalado en masitas.json.`);
+          io.err(`"${safeName}" no figura como instalado en masitas.json.`);
           return 1;
         }
-        const remote = await fetchRegistryItem(registryBase, name, channel);
+        const remote = await fetchRegistryItem(registryBase, safeName, channel);
         const currentContents: string[] = [];
         let missing = false;
         for (const rel of entry.files) {
-          const abs = join(cwd, ...rel.split('/'));
+          const abs = assertPathInsideProject(cwd, rel);
           if (!existsSync(abs)) {
             missing = true;
             break;
@@ -518,6 +633,351 @@ export async function runCli(
         io.out(`• ${name.padEnd(20)} ${status}`);
       }
       return 0;
+    }
+
+    if (command === 'update') {
+      const config = readConfig(cwd);
+      const registryBase = values.registry ?? envRegistry ?? config.registry;
+      const force = Boolean(values.force || values.overwrite);
+      const strategy = values.strategy;
+      if (strategy && !['overwrite', 'keep', 'side-by-side'].includes(strategy)) {
+        io.err(`Estrategia inválida "${strategy}". Usá: overwrite, keep o side-by-side.`);
+        return 1;
+      }
+
+      const targetNames = values.all
+        ? Object.keys(config.installed)
+        : positionals.slice(1).map((n) => validateItemName(n));
+
+      if (targetNames.length === 0) {
+        io.err('Indicá al menos un componente o usá `update --all`.');
+        return 1;
+      }
+
+      for (const name of targetNames) {
+        if (!config.installed[name]) {
+          io.err(`"${name}" no figura como instalado en masitas.json.`);
+          return 1;
+        }
+      }
+
+      const index = await fetchRegistryIndex(registryBase, channel);
+      const npmDeps = new Set<string>();
+      let updatedCount = 0;
+      let keptCount = 0;
+      let upToDateCount = 0;
+
+      for (const name of targetNames) {
+        const prev = config.installed[name]!;
+        const manifest = await fetchRegistryItem(registryBase, name, channel);
+
+        const currentDiskContents: string[] = [];
+        let missingOnDisk = false;
+        for (const rel of prev.files) {
+          const abs = assertPathInsideProject(cwd, rel);
+          if (!existsSync(abs)) {
+            missingOnDisk = true;
+            break;
+          }
+          currentDiskContents.push(readFileSync(abs, 'utf8'));
+        }
+
+        const diskHash = missingOnDisk ? 'missing' : hashStrings(currentDiskContents);
+        const locallyEdited = !missingOnDisk && diskHash !== prev.localHash;
+        const upstreamChanged = manifest.hash !== prev.hash;
+
+        if (!upstreamChanged && !missingOnDisk && !force) {
+          upToDateCount += 1;
+          io.out(`• ${name.padEnd(20)} ya está actualizado (${manifest.version})`);
+          continue;
+        }
+
+        if (manifest.name === 'tokens') {
+          await installFontAssets(cwd, config, index, registryBase, dryRun);
+        }
+
+        const nextFiles: string[] = [];
+        const nextContents: string[] = [];
+        let itemHadConflictKept = false;
+
+        for (const file of manifest.files) {
+          const relTarget = resolveTargetPath(manifest.name, file, config);
+          const absTarget = assertPathInsideProject(cwd, relTarget);
+          const rawSource =
+            config.language === 'jsx' && file.contentJs ? file.contentJs : file.content;
+          const finalContent =
+            file.type === 'style' ? rawSource : rewriteSourceImports(rawSource, relTarget, config);
+
+          const existingContent = existsSync(absTarget) ? readFileSync(absTarget, 'utf8') : null;
+
+          if (existingContent !== null && existingContent !== finalContent) {
+            const diffPreview = formatLineDiff(existingContent, finalContent);
+            if (diffPreview) {
+              io.out(`\n--- Cambios en ${relTarget} (${prev.version} → ${manifest.version}) ---`);
+              io.out(diffPreview);
+            }
+          }
+
+          if (locallyEdited && existingContent !== null && existingContent !== finalContent) {
+            const decision = await resolveConflictPrompt(relTarget, strategy, force);
+            if (decision === 'keep') {
+              io.out(
+                `⚠ ${relTarget}: modificado localmente, se conserva tu versión (usá --force o --strategy=overwrite|side-by-side).`,
+              );
+              itemHadConflictKept = true;
+              nextFiles.push(relTarget);
+              nextContents.push(existingContent);
+              continue;
+            }
+            if (decision === 'side-by-side') {
+              const sideRel = `${relTarget}.masitas-new`;
+              const sideAbs = assertPathInsideProject(cwd, sideRel);
+              if (!dryRun) {
+                mkdirSync(dirname(sideAbs), { recursive: true });
+                writeFileSync(sideAbs, finalContent);
+              }
+              io.out(`✔ ${sideRel} creado para revisión manual (se conservó ${relTarget}).`);
+              itemHadConflictKept = true;
+              nextFiles.push(relTarget);
+              nextContents.push(existingContent);
+              continue;
+            }
+          }
+
+          if (!dryRun) {
+            mkdirSync(dirname(absTarget), { recursive: true });
+            writeFileSync(absTarget, finalContent);
+          }
+          nextFiles.push(relTarget);
+          nextContents.push(finalContent);
+        }
+
+        for (const dep of manifest.dependencies) npmDeps.add(dep);
+
+        if (itemHadConflictKept) {
+          keptCount += 1;
+        } else {
+          config.installed[name] = {
+            version: manifest.version,
+            hash: manifest.hash,
+            localHash: hashStrings(nextContents),
+            files: nextFiles,
+          };
+          updatedCount += 1;
+          io.out(
+            `✔ ${name} actualizado (${prev.version} → ${manifest.version})${dryRun ? ' (dry-run)' : ''}`,
+          );
+        }
+      }
+
+      if (!dryRun) writeConfig(cwd, config);
+
+      if (npmDeps.size > 0 && !dryRun && !values['skip-install']) {
+        const ok = installExternalDependencies(cwd, npmDeps, io);
+        if (!ok) {
+          io.err('Falló la instalación de dependencias externas.');
+          return 1;
+        }
+      }
+
+      io.out(
+        `\nResumen update: ${updatedCount} actualizado(s), ${upToDateCount} al día, ${keptCount} con cambios locales preservados${dryRun ? ' (dry-run)' : ''}.`,
+      );
+      return 0;
+    }
+
+    if (command === 'remove') {
+      const config = readConfig(cwd);
+      const registryBase = values.registry ?? envRegistry ?? config.registry;
+      const force = Boolean(values.force || values.overwrite);
+      const targetNames = positionals.slice(1).map((n) => validateItemName(n));
+
+      if (targetNames.length === 0) {
+        io.err(
+          'Indicá al menos un componente para eliminar. Ejemplo: npx @masitasia/ui remove button',
+        );
+        return 1;
+      }
+
+      for (const name of targetNames) {
+        if (!config.installed[name]) {
+          io.err(`"${name}" no está instalado en masitas.json.`);
+          return 1;
+        }
+      }
+
+      // Verificar si otros ítems instalados dependen de los que se quieren borrar
+      const targetSet = new Set(targetNames);
+      let index: RegistryIndex | null = null;
+      try {
+        index = await fetchRegistryIndex(registryBase, channel);
+      } catch {
+        // Si no hay red, continuamos sin bloquear si --force está activo
+      }
+
+      if (index && !force) {
+        const byName = new Map(index.items.map((i) => [i.name, i]));
+        const blockers: string[] = [];
+        for (const installedName of Object.keys(config.installed)) {
+          if (targetSet.has(installedName)) continue;
+          const meta = byName.get(installedName);
+          if (!meta) continue;
+          for (const dep of meta.registryDependencies) {
+            if (targetSet.has(dep)) {
+              blockers.push(`${installedName} depende de ${dep}`);
+            }
+          }
+        }
+        if (blockers.length > 0) {
+          io.err(
+            `No se puede eliminar de forma segura porque otros ítems instalados lo requieren:\n  - ${blockers.join('\n  - ')}\nUsá --force para eliminarlo igualmente.`,
+          );
+          return 1;
+        }
+      }
+
+      let removedFiles = 0;
+      for (const name of targetNames) {
+        const entry = config.installed[name]!;
+        for (const rel of entry.files) {
+          const abs = assertPathInsideProject(cwd, rel);
+          if (existsSync(abs)) {
+            if (!dryRun) {
+              unlinkSync(abs);
+              cleanupEmptyDir(cwd, dirname(abs));
+            }
+            removedFiles += 1;
+          }
+          if (rel.endsWith('.css') && config.css?.autoImport === false) {
+            removeAggregatedCss(cwd, config, rel, dryRun);
+          }
+        }
+        delete config.installed[name];
+        io.out(
+          `✔ ${name} eliminado (${entry.files.length} archivo(s))${dryRun ? ' (dry-run)' : ''}`,
+        );
+      }
+
+      if (!dryRun) writeConfig(cwd, config);
+      io.out(
+        `\nResumen remove: ${targetNames.length} ítem(s), ${removedFiles} archivo(s) borrados${dryRun ? ' (dry-run)' : ''}.`,
+      );
+      return 0;
+    }
+
+    if (command === 'doctor') {
+      let errors = 0;
+      let warnings = 0;
+      const reportOk = (msg: string) => io.out(`✔ ${msg}`);
+      const reportWarn = (msg: string) => {
+        warnings += 1;
+        io.out(`⚠ ${msg}`);
+      };
+      const reportErr = (msg: string) => {
+        errors += 1;
+        io.err(`✖ ${msg}`);
+      };
+
+      const configPath = join(cwd, CONFIG_FILE);
+      if (!existsSync(configPath)) {
+        reportErr(`No se encontró ${CONFIG_FILE} en ${cwd}. Ejecutá: npx @masitasia/ui init`);
+        return 1;
+      }
+
+      let config: MasitasConfig;
+      try {
+        config = readConfig(cwd);
+        reportOk(`${CONFIG_FILE} válido y rutas seguras dentro del proyecto`);
+      } catch (err) {
+        reportErr(err instanceof Error ? err.message : String(err));
+        return 1;
+      }
+
+      if (config.language === 'tsx' && !existsSync(join(cwd, 'tsconfig.json'))) {
+        reportWarn('El proyecto usa language="tsx" pero no se encontró tsconfig.json.');
+      } else {
+        reportOk(`Lenguaje configurado: ${config.language.toUpperCase()}`);
+      }
+
+      const tokensPath = assertPathInsideProject(
+        cwd,
+        `${config.paths.styles.replace(/\/+$/, '')}/tokens.css`,
+      );
+      if (existsSync(tokensPath)) {
+        reportOk(`tokens.css encontrado en ${config.paths.styles}/tokens.css`);
+      } else {
+        reportErr(`Falta tokens.css en ${config.paths.styles}/tokens.css`);
+      }
+
+      const fontsDir = assertPathInsideProject(
+        cwd,
+        `${config.paths.styles.replace(/\/+$/, '')}/fonts`,
+      );
+      if (existsSync(join(fontsDir, 'silkscreen-400.woff2'))) {
+        reportOk('Fuentes pixel Silkscreen autoalojadas presentes');
+      } else {
+        reportWarn(`No se encontró silkscreen-400.woff2 en ${config.paths.styles}/fonts`);
+      }
+
+      const installedEntries = Object.entries(config.installed);
+      let missingFilesCount = 0;
+      let modifiedCount = 0;
+      for (const [name, entry] of installedEntries) {
+        const contents: string[] = [];
+        let missing = false;
+        for (const rel of entry.files) {
+          const abs = assertPathInsideProject(cwd, rel);
+          if (!existsSync(abs)) {
+            missing = true;
+            missingFilesCount += 1;
+            reportErr(`Falta archivo de "${name}": ${rel}`);
+          } else {
+            contents.push(readFileSync(abs, 'utf8'));
+          }
+        }
+        if (!missing && hashStrings(contents) !== entry.localHash) {
+          modifiedCount += 1;
+        }
+      }
+
+      if (missingFilesCount === 0) {
+        reportOk(
+          `Integridad de ${installedEntries.length} ítem(s) instalados verificada${modifiedCount > 0 ? ` (${modifiedCount} con ediciones locales)` : ''}`,
+        );
+      }
+
+      const pkgPath = join(cwd, 'package.json');
+      if (existsSync(pkgPath)) {
+        try {
+          const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as {
+            dependencies?: Record<string, string>;
+            devDependencies?: Record<string, string>;
+          };
+          const allDeps = { ...pkg.dependencies, ...pkg.devDependencies };
+          if (!allDeps.react || !allDeps['react-dom']) {
+            reportWarn('react o react-dom no figuran en package.json.');
+          } else {
+            reportOk(`React detectado en package.json (${allDeps.react})`);
+          }
+        } catch {
+          reportWarn('No se pudo parsear package.json para verificar dependencias.');
+        }
+      } else {
+        reportWarn('No se encontró package.json en el directorio raíz.');
+      }
+
+      const registryBase = values.registry ?? envRegistry ?? config.registry;
+      try {
+        const idx = await fetchRegistryIndex(registryBase, channel);
+        reportOk(`Registry accesible (${idx.version}, ${idx.items.length} ítems)`);
+      } catch (err) {
+        reportErr(
+          `No se pudo verificar el registry (${registryBase}): ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+
+      io.out(`\nDiagnóstico doctor: ${errors} error(es), ${warnings} advertencia(s).`);
+      return errors === 0 ? 0 : 1;
     }
 
     io.err(`Comando desconocido: "${command}". Ejecutá npx masitasui --help.`);

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { posix } from 'node:path';
+import { validateItemName, validateRelativeSubPath } from './security.js';
 import type { MasitasConfig, RegistryFile } from './types.js';
 
 function norm(p: string): string {
@@ -14,8 +15,12 @@ export function resolveTargetPath(
   file: RegistryFile,
   config: MasitasConfig,
 ): string {
-  const chosen = config.language === 'jsx' ? file.pathJs : file.path;
-  if (file.type === 'style' && itemName === 'tokens') {
+  const safeItem = validateItemName(itemName);
+  const chosen = validateRelativeSubPath(
+    config.language === 'jsx' ? file.pathJs : file.path,
+    'ruta de archivo',
+  );
+  if (file.type === 'style' && safeItem === 'tokens') {
     const fileName = posix.basename(chosen);
     return posix.join(norm(config.paths.styles), fileName);
   }
@@ -24,7 +29,7 @@ export function resolveTargetPath(
     return posix.join(norm(config.paths.lib), fileName);
   }
   const fileName = posix.basename(chosen);
-  return posix.join(norm(config.paths.components), itemName, fileName);
+  return posix.join(norm(config.paths.components), safeItem, fileName);
 }
 
 function relativeModuleSpec(fromFile: string, toFileNoExt: string): string {

@@ -1,57 +1,59 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
+  Alert,
   Badge,
   Button,
   Card,
   CardBody,
   CardFooter,
   CardHeader,
+  EmptyState,
   Flex,
   Input,
   PixelIcon,
   Stack,
-  useToast,
 } from 'masitasui';
 import { CATEGORIES, CATEGORY_LABELS, type Category } from '@masitasui/meta';
 import masitasConfig from '@masitasui/config';
 import { CATALOG_ITEMS } from '../generated/catalog';
+import { matchesCatalogItem, normalizeSearchText } from '../lib/search';
+import { useCopyToClipboard } from '../lib/useCopyToClipboard';
+
+const VALID_CATEGORIES = new Set<string>(CATEGORIES);
+const MAX_QUERY_LEN = 80;
 
 export function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { toast } = useToast();
-  const [query, setQuery] = useState('');
+  const { copy } = useCopyToClipboard();
 
-  const activeCategory = (searchParams.get('cat') as Category | null) ?? 'all';
+  const rawCat = searchParams.get('cat');
+  const invalidCat = rawCat !== null && rawCat !== '' && !VALID_CATEGORIES.has(rawCat);
+  const activeCategory: Category | 'all' =
+    rawCat && VALID_CATEGORIES.has(rawCat) ? (rawCat as Category) : 'all';
+
+  const query = (searchParams.get('q') ?? '').slice(0, MAX_QUERY_LEN);
+
+  const updateParams = (nextCat: Category | 'all', nextQuery: string) => {
+    const params = new URLSearchParams();
+    if (nextCat !== 'all') params.set('cat', nextCat);
+    const trimmed = nextQuery.slice(0, MAX_QUERY_LEN);
+    if (trimmed.length > 0) params.set('q', trimmed);
+    setSearchParams(params, { replace: true });
+  };
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearchText(query);
     return CATALOG_ITEMS.filter((item) => {
       if (activeCategory !== 'all' && item.category !== activeCategory) return false;
-      if (!q) return true;
-      return (
-        item.name.includes(q) ||
-        item.title.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
-        item.keywords.some((k) => k.includes(q))
-      );
+      return matchesCatalogItem(item, q);
     });
   }, [activeCategory, query]);
 
-  const copyCli = async (name: string) => {
+  const copyCli = (name: string) => {
     const cmd = `${masitasConfig.cliCommand} add ${name}`;
-    try {
-      await navigator.clipboard.writeText(cmd);
-      toast({
-        tone: 'success',
-        title: 'Comando copiado',
-        description: cmd,
-        duration: 2000,
-      });
-    } catch {
-      // ignore
-    }
+    void copy(cmd, { title: 'Comando copiado', description: cmd });
   };
 
   return (
@@ -65,13 +67,19 @@ export function CatalogPage() {
         </p>
       </Stack>
 
+      {invalidCat && (
+        <Alert tone="warning" title="Categoría no reconocida en la URL">
+          La categoría <code>{rawCat}</code> no existe. Mostrando todos los componentes disponibles.
+        </Alert>
+      )}
+
       <Flex gap={2} wrap="wrap" align="center" justify="between">
         <Flex gap={1} wrap="wrap" role="group" aria-label="Filtrar por categoría">
           <Button
             size="sm"
             variant={activeCategory === 'all' ? 'primary' : 'outline'}
             aria-pressed={activeCategory === 'all'}
-            onClick={() => setSearchParams({})}
+            onClick={() => updateParams('all', query)}
           >
             Todos ({CATALOG_ITEMS.length})
           </Button>
@@ -81,7 +89,7 @@ export function CatalogPage() {
               size="sm"
               variant={activeCategory === cat ? 'primary' : 'outline'}
               aria-pressed={activeCategory === cat}
-              onClick={() => setSearchParams({ cat })}
+              onClick={() => updateParams(cat, query)}
             >
               {CATEGORY_LABELS[cat]}
             </Button>
@@ -92,43 +100,57 @@ export function CatalogPage() {
           <Input
             size="sm"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => updateParams(activeCategory, e.target.value)}
             aria-label="Buscar componente por nombre o palabra clave"
-            placeholder="Buscar (ej. modal, chart, glitch)…"
+            placeholder="Buscar (ej. botón, modal, gráfico)…"
             leftAddon={<PixelIcon name="search" size={14} />}
           />
         </div>
       </Flex>
 
-      <div className="docs-catalog-grid">
-        {filtered.map((item) => (
-          <Card key={item.name} interactive>
-            <CardHeader
-              title={item.title}
-              subtitle={`${masitasConfig.cliCommand} add ${item.name}`}
-              action={<Badge tone="neutral">{CATEGORY_LABELS[item.category]}</Badge>}
-            />
-            <CardBody>{item.description}</CardBody>
-            <CardFooter>
-              <Button
-                size="sm"
-                variant="ghost"
-                leftIcon={<PixelIcon name="copy" size={13} />}
-                onClick={() => copyCli(item.name)}
-              >
-                CLI
-              </Button>
-              <Button
-                size="sm"
-                rightIcon={<PixelIcon name="arrow-right" size={13} />}
-                onClick={() => navigate(`/componentes/${item.name}`)}
-              >
-                Ver ficha
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
-      </div>
+      {filtered.length === 0 ? (
+        <EmptyState
+          tone="info"
+          icon={<PixelIcon name="search" size={24} />}
+          title="Sin resultados en el catálogo"
+          description={`No encontramos componentes que coincidan con "${query}".`}
+          action={
+            <Button size="sm" onClick={() => updateParams('all', '')}>
+              Limpiar filtros
+            </Button>
+          }
+        />
+      ) : (
+        <div className="docs-catalog-grid">
+          {filtered.map((item) => (
+            <Card key={item.name} interactive>
+              <CardHeader
+                title={item.title}
+                subtitle={`${masitasConfig.cliCommand} add ${item.name}`}
+                action={<Badge tone="neutral">{CATEGORY_LABELS[item.category]}</Badge>}
+              />
+              <CardBody>{item.description}</CardBody>
+              <CardFooter>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  leftIcon={<PixelIcon name="copy" size={13} />}
+                  onClick={() => copyCli(item.name)}
+                >
+                  CLI
+                </Button>
+                <Button
+                  size="sm"
+                  rightIcon={<PixelIcon name="arrow-right" size={13} />}
+                  onClick={() => navigate(`/componentes/${item.name}`)}
+                >
+                  Ver ficha
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      )}
     </Stack>
   );
 }

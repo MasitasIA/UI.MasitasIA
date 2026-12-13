@@ -1,0 +1,163 @@
+@layer masitas {
+  .ms-upload {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-3);
+    width: 100%;
+    font-family: var(--ms-font-body);
+  }
+
+  .ms-upload--disabled {
+    opacity: 0.6;
+  }
+
+  .ms-upload__zone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--ms-space-2);
+    padding: var(--ms-space-6) var(--ms-space-4);
+    border: var(--ms-border-width) dashed var(--ms-color-border);
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text);
+    transition: background-color var(--ms-duration-fast) var(--ms-ease-out),
+      border-color var(--ms-duration-fast) var(--ms-ease-out);
+  }
+
+  .ms-upload__zone--dragging {
+    border-style: solid;
+    border-color: var(--ms-color-primary);
+    background-color: var(--ms-color-primary-subtle);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-upload__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ms-upload__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-primary-text);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-upload__label {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    line-height: var(--ms-leading-tight);
+    cursor: pointer;
+  }
+
+  .ms-upload__hint {
+    margin: 0;
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-upload__trigger {
+    margin-top: var(--ms-space-1);
+    padding: var(--ms-space-2) var(--ms-space-3);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    box-shadow: var(--ms-shadow-sm);
+    cursor: pointer;
+  }
+
+  .ms-upload__trigger:hover:not(:disabled) {
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+  }
+
+  .ms-upload__trigger:focus-visible,
+  .ms-upload__remove:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-upload__errors {
+    margin: 0;
+    padding: var(--ms-space-2) var(--ms-space-3);
+    list-style: none;
+    border: var(--ms-border-width) solid var(--ms-color-danger);
+    background-color: var(--ms-color-danger-subtle);
+    color: var(--ms-color-danger-text);
+    font-size: var(--ms-text-xs);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
+  }
+
+  .ms-upload__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-upload__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-3);
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+  }
+
+  .ms-upload__meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ms-upload__name {
+    font-size: var(--ms-text-sm);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ms-upload__size {
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-upload__remove {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: var(--ms-border-width) solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-danger-text);
+    cursor: pointer;
+  }
+
+  .ms-upload__remove:hover:not(:disabled) {
+    border-color: var(--ms-color-danger);
+    background-color: var(--ms-color-danger-subtle);
+  }
+}

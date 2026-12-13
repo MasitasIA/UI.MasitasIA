@@ -1,54 +1,6 @@
-import React, {
-  Component,
-  useEffect,
-  useId,
-  useMemo,
-  useState,
-  type ComponentType,
-  type ErrorInfo,
-  type ReactNode,
-} from 'react';
-import * as MasitasUI from 'masitasui';
-import { Alert, Badge, Button, Flex, MasitasProvider, PixelIcon, Select, useToast } from 'masitasui';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Alert, Badge, Button, Flex, PixelIcon, Select, useTheme, useToast } from 'masitasui';
 import type { DocsCatalogItem } from '../generated/catalog';
-
-interface BoundaryProps {
-  resetKey: string;
-  children: ReactNode;
-}
-
-interface BoundaryState {
-  error: string | null;
-}
-
-class LiveErrorBoundary extends Component<BoundaryProps, BoundaryState> {
-  state: BoundaryState = { error: null };
-
-  static getDerivedStateFromError(error: Error): BoundaryState {
-    return { error: error.message || String(error) };
-  }
-
-  componentDidUpdate(prevProps: BoundaryProps) {
-    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
-      this.setState({ error: null });
-    }
-  }
-
-  componentDidCatch(_error: Error, _info: ErrorInfo) {
-    // El error ya se muestra en el panel del editor en vivo.
-  }
-
-  render() {
-    if (this.state.error) {
-      return (
-        <Alert tone="danger" title="Error en tiempo de ejecución">
-          <code>{this.state.error}</code>
-        </Alert>
-      );
-    }
-    return this.props.children;
-  }
-}
 
 type TransformFn = (
   code: string,
@@ -60,24 +12,16 @@ type TransformFn = (
   },
 ) => { code: string };
 
-const REACT_HOOKS = {
-  useState: React.useState,
-  useEffect: React.useEffect,
-  useMemo: React.useMemo,
-  useRef: React.useRef,
-  useCallback: React.useCallback,
-  useId: React.useId,
-  Fragment: React.Fragment,
-};
+type SandboxStatus = 'booting' | 'compiling' | 'running' | 'error' | 'resetting';
+
+const EXECUTION_TIMEOUT_MS = 3500;
 
 function prepareSource(raw: string): string {
-  // Quitamos imports (React y MasitasUI se inyectan en el scope del sandbox)
   const withoutImports = raw.replace(
     /^\s*import\s+(?:type\s+)?[\s\S]*?\s+from\s+['"][^'"]+['"];?\s*$/gm,
     '',
   );
 
-  // Convertimos `export default function Foo` o `export default ...` en `const __LiveDefault = ...`
   if (/export\s+default\s+function\s+[A-Za-z0-9_$]+/.test(withoutImports)) {
     return withoutImports.replace(
       /export\s+default\s+function\s+([A-Za-z0-9_$]+)/,
@@ -87,7 +31,6 @@ function prepareSource(raw: string): string {
   if (/export\s+default\s+/.test(withoutImports)) {
     return withoutImports.replace(/export\s+default\s+/, 'const __LiveDefault = ');
   }
-  // Si el usuario pegó JSX suelto (p. ej. `<Button>Hola</Button>`), lo envolvemos en un componente
   return `const __LiveDefault = () => (${withoutImports.trim()});`;
 }
 
@@ -99,8 +42,12 @@ function buildInitialCss(item: DocsCatalogItem): string {
   return `/* Editá estilos o variables CSS en tiempo real para este preview */\n.live-scope {\n${varHints}\n}\n`;
 }
 
-function scopeCss(css: string, scopeId: string): string {
-  return css.replace(/\.live-scope\b/g, `#${scopeId}`);
+function createChannelId(baseId: string): string {
+  const rand =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID().slice(0, 8)
+      : Math.random().toString(36).slice(2, 10);
+  return `ms-${baseId}-${rand}`;
 }
 
 export function LiveEditor({
@@ -111,6 +58,7 @@ export function LiveEditor({
   initialOverride?: string | null;
 }) {
   const { toast } = useToast();
+  const { resolvedTheme } = useTheme();
   const rawId = useId().replace(/:/g, '');
   const scopeId = `ms-live-${rawId}`;
 
@@ -124,22 +72,41 @@ export function LiveEditor({
   const [activeTab, setActiveTab] = useState<'tsx' | 'css'>('tsx');
   const [previewTheme, setPreviewTheme] = useState<'inherit' | 'light' | 'dark'>('inherit');
   const [transformFn, setTransformFn] = useState<TransformFn | null>(null);
+  const [compilerError, setCompilerError] = useState<string | null>(null);
+
+  const [sandboxEpoch, setSandboxEpoch] = useState(0);
+  const [channelId, setChannelId] = useState(() => createChannelId(rawId));
+  const [sandboxReady, setSandboxReady] = useState(false);
+  const [isResetting, setIsResetting] = useState(false);
+  const [lastCompletedKey, setLastCompletedKey] = useState<string | null>(null);
+  const [runtimeError, setRuntimeError] = useState<{ key: string; message: string } | null>(null);
+  const [iframeHeight, setIframeHeight] = useState(260);
+
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const runCounterRef = useRef(0);
+  const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     let mounted = true;
-    import('sucrase').then((mod) => {
-      if (mounted) setTransformFn(() => mod.transform as TransformFn);
-    });
+    import('sucrase')
+      .then((mod) => {
+        if (mounted) setTransformFn(() => mod.transform as TransformFn);
+      })
+      .catch((err) => {
+        if (mounted) {
+          setCompilerError(
+            `No se pudo cargar el compilador TSX: ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+      });
     return () => {
       mounted = false;
     };
   }, []);
 
-  const compiled = useMemo<{
-    Component: ComponentType | null;
-    error: string | null;
-  }>(() => {
-    if (!transformFn) return { Component: null, error: null };
+  const compiled = useMemo<{ js: string | null; error: string | null }>(() => {
+    if (compilerError) return { js: null, error: compilerError };
+    if (!transformFn) return { js: null, error: null };
     try {
       const prepared = prepareSource(code);
       const { code: js } = transformFn(prepared, {
@@ -148,34 +115,138 @@ export function LiveEditor({
         jsxPragma: 'React.createElement',
         jsxFragmentPragma: 'React.Fragment',
       });
-
-      const scopeKeys = [...Object.keys(REACT_HOOKS), ...Object.keys(MasitasUI)];
-      const scopeVals = [...Object.values(REACT_HOOKS), ...Object.values(MasitasUI)];
-
-      const factory = new Function(
-        'React',
-        ...scopeKeys,
-        `"use strict";\n${js}\nreturn typeof __LiveDefault !== 'undefined' ? __LiveDefault : null;`,
-      );
-      const result = factory(React, ...scopeVals) as ComponentType | null;
-      if (typeof result !== 'function') {
-        return {
-          Component: null,
-          error: 'Exportá un componente por defecto (`export default function Demo() { ... }`) o escribí JSX válido.',
-        };
-      }
-      return { Component: result, error: null };
+      return { js, error: null };
     } catch (err) {
       return {
-        Component: null,
+        js: null,
         error: err instanceof Error ? err.message : String(err),
       };
     }
-  }, [code, transformFn]);
+  }, [code, compilerError, transformFn]);
+
+  const effectiveTheme = previewTheme === 'inherit' ? resolvedTheme : previewTheme;
+  const renderKey = `${sandboxEpoch}:${effectiveTheme}:${code}:${cssCode}`;
+  const renderKeyRef = useRef(renderKey);
+
+  useEffect(() => {
+    renderKeyRef.current = renderKey;
+  }, [renderKey]);
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      const data = event.data as Record<string, unknown> | null;
+      if (!data || typeof data !== 'object' || data.channel !== channelId) return;
+
+      if (data.type === 'ready') {
+        setSandboxReady(true);
+        setIsResetting(false);
+        return;
+      }
+
+      if (data.type === 'resize' && typeof data.height === 'number') {
+        setIframeHeight(Math.min(720, Math.max(240, data.height)));
+        return;
+      }
+
+      if (data.type === 'rendered' && data.runId === runCounterRef.current) {
+        if (timeoutRef.current !== null) {
+          window.clearTimeout(timeoutRef.current);
+          timeoutRef.current = null;
+        }
+        setRuntimeError(null);
+        setLastCompletedKey(renderKeyRef.current);
+        return;
+      }
+
+      if (data.type === 'error') {
+        if (timeoutRef.current !== null) {
+          window.clearTimeout(timeoutRef.current);
+          timeoutRef.current = null;
+        }
+        setRuntimeError({
+          key: renderKeyRef.current,
+          message: typeof data.message === 'string' ? data.message : 'Error de ejecución.',
+        });
+      }
+    };
+
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [channelId]);
+
+  useEffect(() => {
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+
+    if (compiled.error || !sandboxReady || !compiled.js || !iframeRef.current?.contentWindow) {
+      return;
+    }
+
+    const nextRunId = ++runCounterRef.current;
+    const expectedKey = renderKey;
+    const pxScale =
+      getComputedStyle(document.documentElement).getPropertyValue('--ms-px').trim() || '2px';
+
+    iframeRef.current.contentWindow.postMessage(
+      {
+        type: 'render',
+        channel: channelId,
+        runId: nextRunId,
+        js: compiled.js,
+        css: cssCode,
+        theme: effectiveTheme,
+        pxScale,
+      },
+      '*',
+    );
+
+    timeoutRef.current = window.setTimeout(() => {
+      if (runCounterRef.current === nextRunId) {
+        setRuntimeError({
+          key: expectedKey,
+          message:
+            'El código tardó demasiado en responder en el sandbox. Reiniciá el sandbox o revisá posibles bucles infinitos.',
+        });
+      }
+    }, EXECUTION_TIMEOUT_MS);
+
+    return () => {
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+    };
+  }, [channelId, compiled.error, compiled.js, cssCode, effectiveTheme, renderKey, sandboxReady]);
+
+  const activeError =
+    compiled.error ?? (runtimeError?.key === renderKey ? runtimeError.message : null);
+
+  const status: SandboxStatus = isResetting
+    ? 'resetting'
+    : activeError
+      ? 'error'
+      : !sandboxReady
+        ? 'booting'
+        : lastCompletedKey === renderKey
+          ? 'running'
+          : 'compiling';
+
+  const restartSandbox = () => {
+    setIsResetting(true);
+    setSandboxReady(false);
+    setRuntimeError(null);
+    setLastCompletedKey(null);
+    setChannelId(createChannelId(rawId));
+    setSandboxEpoch((n) => n + 1);
+  };
 
   const handleReset = () => {
     setCode(defaultExampleCode);
     setCssCode(buildInitialCss(item));
+    restartSandbox();
   };
 
   const handleCopy = async () => {
@@ -189,38 +260,35 @@ export function LiveEditor({
         duration: 2000,
       });
     } catch {
-      // ignore
+      toast({
+        tone: 'danger',
+        title: 'No se pudo copiar',
+        description: 'Tu navegador bloqueó el acceso al portapapeles. Copiá el texto manualmente.',
+        duration: 3000,
+      });
     }
   };
 
-  const LiveComp = compiled.Component;
-  const scopedStyle = scopeCss(cssCode, scopeId);
+  const statusMeta: Record<
+    SandboxStatus,
+    { label: string; tone: 'accent' | 'warning' | 'danger' | 'neutral' }
+  > = {
+    booting: { label: 'INICIANDO SANDBOX', tone: 'neutral' },
+    compiling: { label: 'COMPILANDO', tone: 'warning' },
+    running: { label: 'SANDBOX ACTIVO', tone: 'accent' },
+    error: { label: 'ERROR', tone: 'danger' },
+    resetting: { label: 'REINICIANDO', tone: 'warning' },
+  };
 
-  const previewNode = (
-    <div id={scopeId} className="docs-live__stage-inner">
-      <style>{scopedStyle}</style>
-      {compiled.error ? (
-        <Alert tone="danger" title="Error de sintaxis">
-          <code>{compiled.error}</code>
-        </Alert>
-      ) : LiveComp ? (
-        <LiveErrorBoundary resetKey={code}>
-          <LiveComp />
-        </LiveErrorBoundary>
-      ) : (
-        <span style={{ fontSize: 13, color: 'var(--ms-color-text-muted)' }}>
-          Cargando compilador en vivo…
-        </span>
-      )}
-    </div>
-  );
+  const activeStatus = statusMeta[status];
+  const sandboxSrc = `${import.meta.env.BASE_URL}sandbox.html?channel=${encodeURIComponent(channelId)}`;
 
   return (
     <div className="docs-live">
       <div className="docs-live__bar">
         <Flex gap={2} align="center" wrap="wrap">
-          <Badge tone="accent" dot>
-            EN VIVO
+          <Badge tone={activeStatus.tone} dot>
+            {activeStatus.label}
           </Badge>
           <Button
             size="sm"
@@ -259,10 +327,13 @@ export function LiveEditor({
             size="sm"
             variant="ghost"
             onClick={() =>
-              setPreviewTheme((t) => (t === 'inherit' ? 'dark' : t === 'dark' ? 'light' : 'inherit'))
+              setPreviewTheme((t) =>
+                t === 'inherit' ? 'dark' : t === 'dark' ? 'light' : 'inherit',
+              )
             }
           >
-            Tema: {previewTheme === 'inherit' ? 'Auto' : previewTheme === 'dark' ? 'Oscuro' : 'Claro'}
+            Tema:{' '}
+            {previewTheme === 'inherit' ? 'Auto' : previewTheme === 'dark' ? 'Oscuro' : 'Claro'}
           </Button>
           <Button
             size="sm"
@@ -272,6 +343,9 @@ export function LiveEditor({
           >
             Copiar
           </Button>
+          <Button size="sm" variant="ghost" onClick={restartSandbox}>
+            Reiniciar
+          </Button>
           <Button size="sm" variant="ghost" onClick={handleReset}>
             Restaurar
           </Button>
@@ -279,19 +353,39 @@ export function LiveEditor({
       </div>
 
       <div className="docs-live__grid">
-        <div className="docs-live__preview">
-          {previewTheme === 'inherit' ? (
-            previewNode
-          ) : (
-            <MasitasProvider scope="local" theme={previewTheme} className="docs-live__theme-box">
-              {previewNode}
-            </MasitasProvider>
+        <div className="docs-live__preview docs-live__preview--sandbox">
+          {activeError && (
+            <div className="docs-live__error-banner">
+              <Alert
+                tone="danger"
+                title={compiled.error ? 'Error de compilación' : 'Error en sandbox'}
+              >
+                <code>{activeError}</code>
+              </Alert>
+            </div>
           )}
+          <iframe
+            key={sandboxEpoch}
+            ref={iframeRef}
+            title={`Vista previa aislada de ${item.title}`}
+            src={sandboxSrc}
+            sandbox="allow-scripts"
+            className="docs-live__iframe"
+            style={{ height: iframeHeight }}
+            onLoad={() => {
+              iframeRef.current?.contentWindow?.postMessage(
+                { type: 'ping', channel: channelId },
+                '*',
+              );
+            }}
+          />
         </div>
 
         <div className="docs-live__editor-pane">
           <label htmlFor={`${scopeId}-editor`} className="docs-live__sr">
-            {activeTab === 'tsx' ? 'Editor de código TSX en tiempo real' : 'Editor de CSS en tiempo real'}
+            {activeTab === 'tsx'
+              ? 'Editor de código TSX en tiempo real'
+              : 'Editor de CSS en tiempo real'}
           </label>
           <textarea
             id={`${scopeId}-editor`}

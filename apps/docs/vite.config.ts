@@ -8,6 +8,26 @@ const here = dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   base: process.env.MASITAS_BASE_URL ?? '/',
   plugins: [react()],
+  server: {
+    cors: true,
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+    },
+  },
+  preview: {
+    cors: true,
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+    },
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(here, 'index.html'),
+        sandbox: resolve(here, 'sandbox.html'),
+      },
+    },
+  },
   resolve: {
     alias: {
       masitasui: resolve(here, '../../packages/masitasui/src/index.ts'),

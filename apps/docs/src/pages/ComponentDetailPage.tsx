@@ -35,20 +35,59 @@ import { ComponentPlayground } from '../components/ComponentPlayground';
 import { LiveEditor } from '../components/LiveEditor';
 
 function LazyExample({ example }: { example: DocsExampleEntry }) {
-  const [Comp, setComp] = useState<ComponentType | null>(null);
+  const [state, setState] = useState<{
+    status: 'loading' | 'ready' | 'error';
+    Comp: ComponentType | null;
+    error: string | null;
+  }>({ status: 'loading', Comp: null, error: null });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
-    example.load().then((mod) => {
-      if (active) setComp(() => mod.default);
-    });
+    example
+      .load()
+      .then((mod) => {
+        if (active) setState({ status: 'ready', Comp: mod.default, error: null });
+      })
+      .catch((err) => {
+        if (active) {
+          setState({
+            status: 'error',
+            Comp: null,
+            error: err instanceof Error ? err.message : 'No se pudo cargar la demostración.',
+          });
+        }
+      });
     return () => {
       active = false;
     };
-  }, [example]);
+  }, [example, attempt]);
 
-  if (!Comp) return <Spinner label="Cargando demostración…" />;
-  return <Comp />;
+  if (state.status === 'error') {
+    return (
+      <Stack gap={2}>
+        <Alert tone="danger" title="Error al cargar la demostración">
+          {state.error}
+        </Alert>
+        <div>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setState({ status: 'loading', Comp: null, error: null });
+              setAttempt((n) => n + 1);
+            }}
+          >
+            Reintentar
+          </Button>
+        </div>
+      </Stack>
+    );
+  }
+
+  if (!state.Comp) return <Spinner label="Cargando demostración…" />;
+  const Loaded = state.Comp;
+  return <Loaded />;
 }
 
 export function ComponentDetailPage() {
@@ -59,10 +98,18 @@ export function ComponentDetailPage() {
     key: 0,
     code: null,
   });
-  const [sourceFiles, setSourceFiles] = useState<{ item: string; files: DocsFileEntry[] }>({
+  const [sourceState, setSourceState] = useState<{
+    item: string;
+    status: 'loading' | 'ready' | 'error';
+    files: DocsFileEntry[];
+    error: string | null;
+  }>({
     item: '',
+    status: 'loading',
     files: [],
+    error: null,
   });
+  const [sourceRetry, setSourceRetry] = useState(0);
 
   const item = CATALOG_BY_NAME[name];
 
@@ -70,19 +117,42 @@ export function ComponentDetailPage() {
     if (!item) return;
     let active = true;
     fetch(`${import.meta.env.BASE_URL}r/v1/${item.name}.json`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((manifest: { files?: DocsFileEntry[] } | null) => {
-        if (active && manifest?.files) {
-          setSourceFiles({ item: item.name, files: manifest.files });
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`No se pudo descargar el manifiesto (HTTP ${res.status}).`);
+        }
+        return (await res.json()) as { files?: DocsFileEntry[] };
+      })
+      .then((manifest) => {
+        if (!active) return;
+        if (manifest?.files && manifest.files.length > 0) {
+          setSourceState({ item: item.name, status: 'ready', files: manifest.files, error: null });
+        } else {
+          setSourceState({
+            item: item.name,
+            status: 'error',
+            files: [],
+            error: 'El manifiesto del registry no devolvió archivos.',
+          });
         }
       })
-      .catch(() => {
-        // Sin conexión al JSON estático en entorno aislado
+      .catch((err) => {
+        if (active) {
+          setSourceState({
+            item: item.name,
+            status: 'error',
+            files: [],
+            error:
+              err instanceof Error
+                ? err.message
+                : 'No se pudo cargar el código fuente del registry.',
+          });
+        }
       });
     return () => {
       active = false;
     };
-  }, [item]);
+  }, [item, sourceRetry]);
 
   if (!item) {
     return (
@@ -101,15 +171,19 @@ export function ComponentDetailPage() {
   const prevItem = index > 0 ? CATALOG_ITEMS[index - 1] : undefined;
   const nextItem = index < CATALOG_ITEMS.length - 1 ? CATALOG_ITEMS[index + 1] : undefined;
   const exportedNames = item.api.map((a) => a.name).join(', ');
-  const activeFiles = sourceFiles.item === item.name ? sourceFiles.files : [];
+  const isCurrentSource = sourceState.item === item.name;
+  const activeFiles = isCurrentSource ? sourceState.files : [];
+  const sourceError = isCurrentSource && sourceState.status === 'error' ? sourceState.error : null;
 
   return (
     <Stack key={item.name} gap={6}>
       <Breadcrumb>
-        <BreadcrumbItem href="#/">Inicio</BreadcrumbItem>
-        <BreadcrumbItem href={`#/componentes?cat=${item.category}`}>
+        <Link to="/" className="ms-breadcrumb__link">
+          Inicio
+        </Link>
+        <Link to={`/componentes?cat=${item.category}`} className="ms-breadcrumb__link">
           {CATEGORY_LABELS[item.category]}
-        </BreadcrumbItem>
+        </Link>
         <BreadcrumbItem current>{item.title}</BreadcrumbItem>
       </Breadcrumb>
 
@@ -220,7 +294,25 @@ export function ComponentDetailPage() {
             </Button>
           </Flex>
         </Flex>
-        {activeFiles.length === 0 ? (
+        {sourceError ? (
+          <Stack gap={2}>
+            <Alert tone="warning" title="No se pudo cargar el código fuente del registry">
+              {sourceError}
+            </Alert>
+            <div>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  setSourceState({ item: item.name, status: 'loading', files: [], error: null });
+                  setSourceRetry((n) => n + 1);
+                }}
+              >
+                Reintentar carga
+              </Button>
+            </div>
+          </Stack>
+        ) : activeFiles.length === 0 ? (
           <div style={{ padding: 20, display: 'flex', justifyContent: 'center' }}>
             <Spinner label="Cargando código fuente del registry…" />
           </div>

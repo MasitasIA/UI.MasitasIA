@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>MasitasUI Live Sandbox</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--ms-color-bg);
+        color: var(--ms-color-text);
+        font-family: var(--ms-font-body);
+        line-height: var(--ms-leading-normal);
+        overflow: visible;
+      }
+      #sandbox-root {
+        padding: 20px;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sandbox-root"></div>
+    <script type="module" src="/src/sandbox/main.tsx"></script>
+  </body>
+</html>

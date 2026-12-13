@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Button, PixelIcon, useToast } from 'masitasui';
+import { Button, PixelIcon } from 'masitasui';
+import { useCopyToClipboard } from '../lib/useCopyToClipboard';
 
 export function CodeBlock({
   code,
@@ -8,27 +8,13 @@ export function CodeBlock({
   code: string;
   label?: string;
 }) {
-  const { toast } = useToast();
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code.trim());
-      setCopied(true);
-      toast({
-        tone: 'success',
-        title: 'Código copiado',
-        description: `${label} copiado al portapapeles.`,
-        duration: 2200,
-      });
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      toast({
-        tone: 'warning',
-        title: 'No se pudo copiar automáticamente',
-        description: 'Seleccioná el bloque manualmente.',
-      });
-    }
+  const handleCopy = () => {
+    void copy(code.trim(), {
+      title: 'Código copiado',
+      description: `${label} copiado al portapapeles.`,
+    });
   };
 
   return (
