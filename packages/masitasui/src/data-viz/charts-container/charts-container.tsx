@@ -86,12 +86,27 @@ export interface PixelBarChartProps {
   data: readonly ChartDatum[];
   height?: number;
   label?: string;
+  /** Esquinas superiores de las barras: rectas o escalonadas pixel art. */
+  corners?: 'sharp' | 'pixel' | 'pixel-lg';
+}
+
+function buildBarPath(x: number, y: number, w: number, h: number, corners: 'sharp' | 'pixel' | 'pixel-lg'): string {
+  const bottom = y + h;
+  if (corners === 'sharp' || h < 8 || w < 12) {
+    return `M${x} ${bottom} V${y} H${x + w} V${bottom} Z`;
+  }
+  const s = corners === 'pixel-lg' && w >= 20 && h >= 12 ? 3 : 2;
+  if (corners === 'pixel-lg' && w >= 20 && h >= 12) {
+    return `M${x} ${bottom} V${y + s * 2} H${x + s} V${y + s} H${x + s * 2} V${y} H${x + w - s * 2} V${y + s} H${x + w - s} V${y + s * 2} H${x + w} V${bottom} Z`;
+  }
+  return `M${x} ${bottom} V${y + s} H${x + s} V${y} H${x + w - s} V${y + s} H${x + w} V${bottom} Z`;
 }
 
 export function PixelBarChart({
   data,
   height = 180,
   label = 'Gráfico de barras',
+  corners = 'sharp',
 }: PixelBarChartProps) {
   const max = Math.max(1, ...data.map((d) => d.value));
   const w = Math.max(240, data.length * 56);
@@ -128,21 +143,13 @@ export function PixelBarChart({
         const steppedH = Math.max(4, Math.round(rawH / 4) * 4);
         const x = Math.round(idx * slotW + (slotW - barW) / 2);
         const y = padTop + plotH - steppedH;
+        const barPath = buildBarPath(x, y, barW, steppedH, corners);
+        const shadowPath = buildBarPath(x + 3, y + 3, barW, steppedH, corners);
         return (
           <g key={d.label}>
-            <rect
-              x={x + 3}
-              y={y + 3}
-              width={barW}
-              height={steppedH}
-              fill="var(--ms-color-shadow)"
-              opacity="0.35"
-            />
-            <rect
-              x={x}
-              y={y}
-              width={barW}
-              height={steppedH}
+            <path d={shadowPath} fill="var(--ms-color-shadow)" opacity="0.35" />
+            <path
+              d={barPath}
               fill={d.color ?? 'var(--ms-color-chart-1)'}
               stroke="var(--ms-color-border)"
               strokeWidth="2"

@@ -256,7 +256,7 @@ export function DatePicker({
             ))}
           </div>
 
-          <div className="ms-datepicker__grid" role="grid">
+          <div className="ms-datepicker__grid" role="group" aria-label="Días del mes">
             {cells.map((cell, idx) =>
               cell.iso === null ? (
                 <span key={`empty-${idx}`} className="ms-datepicker__empty" />

@@ -1,0 +1,127 @@
+@layer masitas {
+  .ms-dialogue {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ms-space-4);
+    padding: var(--ms-space-4);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-md);
+    font-family: var(--ms-font-body);
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .ms-dialogue__portrait {
+    flex-shrink: 0;
+    padding: 4px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-bg-subtle);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-dialogue__content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-dialogue__speaker {
+    align-self: flex-start;
+    padding: 2px var(--ms-space-2);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    line-height: 1.2;
+  }
+
+  .ms-dialogue__text {
+    position: relative;
+    min-height: 3.1em;
+    font-size: var(--ms-text-sm);
+    line-height: var(--ms-leading-normal);
+    cursor: pointer;
+  }
+
+  .ms-dialogue__cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    margin-left: 3px;
+    vertical-align: text-bottom;
+    background-color: var(--ms-color-primary);
+    animation: ms-dialogue-blink 0.7s steps(2, start) infinite;
+  }
+
+  @keyframes ms-dialogue-blink {
+    to {
+      opacity: 0;
+    }
+  }
+
+  .ms-dialogue__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ms-dialogue__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ms-space-2);
+    margin-top: var(--ms-space-1);
+  }
+
+  .ms-dialogue__choice,
+  .ms-dialogue__next {
+    padding: var(--ms-space-1) var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-display);
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .ms-dialogue__choice:hover:not(:disabled),
+  .ms-dialogue__next:hover {
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+  }
+
+  .ms-dialogue__choice:focus-visible,
+  .ms-dialogue__next:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-dialogue__choice:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ms-dialogue__footer {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-dialogue__cursor {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .ms-dialogue {
+      flex-direction: column;
+    }
+  }
+}

@@ -46,6 +46,15 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         onSelect: () => navigate('/temas'),
       },
       {
+        id: 'page-bordes',
+        group: 'Páginas y guías',
+        title: 'Bordes redondeados Pixel Art',
+        subtitle: 'Probador interactivo de esquinas sharp, pixel y pixel-lg',
+        badge: <Badge tone="primary">Nuevo</Badge>,
+        keywords: ['bordes', 'borders', 'corners', 'redondeados', 'rounded', 'pixel'],
+        onSelect: () => navigate('/bordes'),
+      },
+      {
         id: 'page-catalogo',
         group: 'Páginas y guías',
         title: 'Catálogo completo',
@@ -53,6 +62,24 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         badge: <Badge tone="primary">{CATALOG_ITEMS.length}</Badge>,
         keywords: ['catalogo', 'componentes', 'buscar'],
         onSelect: () => navigate('/componentes'),
+      },
+      {
+        id: 'page-changelog',
+        group: 'Páginas y guías',
+        title: 'Changelog por versiones',
+        subtitle: 'Novedades de v0.1.0, v0.2.0 y v0.3.0',
+        badge: <Badge tone="secondary">Versiones</Badge>,
+        keywords: ['changelog', 'versiones', 'release', 'novedades', 'historial'],
+        onSelect: () => navigate('/changelog'),
+      },
+      {
+        id: 'page-licencia',
+        group: 'Páginas y guías',
+        title: 'Licencia MIT',
+        subtitle: 'Condiciones de uso open source y licencia Silkscreen OFL',
+        badge: <Badge tone="neutral">MIT</Badge>,
+        keywords: ['licencia', 'license', 'mit', 'open source', 'ofl'],
+        onSelect: () => navigate('/licencia'),
       },
     ];
 

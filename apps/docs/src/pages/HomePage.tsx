@@ -30,10 +30,10 @@ import { CATALOG_ITEMS } from '../generated/catalog';
 import { CodeBlock } from '../components/CodeBlock';
 
 const demoBars = [
-  { label: 'Core', value: 30, color: 'var(--ms-color-chart-1)' },
+  { label: 'Core', value: 31, color: 'var(--ms-color-chart-1)' },
   { label: 'Layouts', value: 7, color: 'var(--ms-color-chart-2)' },
-  { label: 'DataViz', value: 6, color: 'var(--ms-color-chart-3)' },
-  { label: 'Creativo', value: 21, color: 'var(--ms-color-chart-4)' },
+  { label: 'DataViz', value: 8, color: 'var(--ms-color-chart-3)' },
+  { label: 'Creativo', value: 23, color: 'var(--ms-color-chart-4)' },
 ];
 
 export function HomePage() {

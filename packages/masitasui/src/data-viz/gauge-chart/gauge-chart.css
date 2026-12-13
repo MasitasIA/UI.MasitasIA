@@ -1,0 +1,47 @@
+@layer masitas {
+  .ms-gauge {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--ms-font-body);
+    color: var(--ms-color-text);
+  }
+
+  .ms-gauge__svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .ms-gauge__readout {
+    margin-top: -42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ms-gauge__value {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xl);
+    line-height: 1.1;
+  }
+
+  .ms-gauge__label {
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+    color: var(--ms-color-text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .ms-gauge__bounds {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding-inline: var(--ms-space-2);
+    margin-top: var(--ms-space-1);
+    font-family: var(--ms-font-mono);
+    font-size: 10px;
+    color: var(--ms-color-text-muted);
+  }
+}

@@ -48,6 +48,8 @@ export const masitasConfig = {
   urls: {
     homepage: `${HOMEPAGE_URL}/`,
     registry: `${HOMEPAGE_URL}/r`,
+    portfolio: 'https://masitasia.com.ar/',
+    githubWeb: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`,
     repository: `git+https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}.git`,
   },
 
@@ -69,6 +71,8 @@ export const masitasConfig = {
     logo: 'Logo.png',
     themeStorageKey: 'masitas-theme',
     defaultTheme: 'system' as 'light' | 'dark' | 'system',
+    cornersStorageKey: 'masitas-corners',
+    defaultCorners: 'pixel' as 'sharp' | 'pixel' | 'pixel-lg',
     defaultPixelSize: scales.px,
     pixelScaleOptions: [
       { value: '2px', label: 'px: 2px' },

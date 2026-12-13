@@ -95,6 +95,147 @@ ${block(':root,\n    [data-theme]', lightDark, 4)}
   [data-theme='system'] {
     color-scheme: light dark;
   }
+
+  /* =========================================================================
+     Esquinas redondeadas pixel art (escalonadas con --ms-px, CSS puro)
+     - data-corners="pixel" | "pixel-lg" en <html> / MasitasProvider aplica
+       esquinas pixel redondeadas automáticamente a botones (.ms-btn y .ms-icon-btn).
+     - Las clases .ms-corners-pixel / .ms-corners-pixel-lg permiten aplicar
+       el mismo borde pixelado opcionalmente en cualquier otro componente.
+     ========================================================================= */
+  .ms-corners-pixel.ms-corners-pixel:not(.ms-combobox):not(.ms-datepicker),
+  .ms-combobox.ms-corners-pixel > .ms-combobox__control,
+  .ms-datepicker.ms-corners-pixel > .ms-datepicker__trigger,
+  [data-corners='pixel'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel-lg) {
+    position: relative;
+    border: none;
+    box-shadow: none;
+    clip-path: polygon(
+      0 calc(var(--ms-px) * 2),
+      var(--ms-px) calc(var(--ms-px) * 2),
+      var(--ms-px) var(--ms-px),
+      calc(var(--ms-px) * 2) var(--ms-px),
+      calc(var(--ms-px) * 2) 0,
+      calc(100% - var(--ms-px) * 2) 0,
+      calc(100% - var(--ms-px) * 2) var(--ms-px),
+      calc(100% - var(--ms-px)) var(--ms-px),
+      calc(100% - var(--ms-px)) calc(var(--ms-px) * 2),
+      100% calc(var(--ms-px) * 2),
+      100% calc(100% - var(--ms-px) * 2),
+      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 2),
+      calc(100% - var(--ms-px)) calc(100% - var(--ms-px)),
+      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px)),
+      calc(100% - var(--ms-px) * 2) 100%,
+      calc(var(--ms-px) * 2) 100%,
+      calc(var(--ms-px) * 2) calc(100% - var(--ms-px)),
+      var(--ms-px) calc(100% - var(--ms-px)),
+      var(--ms-px) calc(100% - var(--ms-px) * 2),
+      0 calc(100% - var(--ms-px) * 2)
+    );
+  }
+
+  .ms-corners-pixel.ms-corners-pixel:not(.ms-combobox):not(.ms-datepicker)::after,
+  .ms-combobox.ms-corners-pixel > .ms-combobox__control::after,
+  .ms-datepicker.ms-corners-pixel > .ms-datepicker__trigger::after,
+  [data-corners='pixel'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel-lg)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow:
+      inset 0 var(--ms-px) 0 0 var(--ms-color-border),
+      inset 0 calc(var(--ms-px) * -1) 0 0 var(--ms-color-border),
+      inset var(--ms-px) 0 0 0 var(--ms-color-border),
+      inset calc(var(--ms-px) * -1) 0 0 0 var(--ms-color-border);
+    background-repeat: no-repeat;
+    background-size: var(--ms-px) var(--ms-px);
+    background-image:
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border));
+    background-position:
+      left var(--ms-px) top var(--ms-px),
+      right var(--ms-px) top var(--ms-px),
+      left var(--ms-px) bottom var(--ms-px),
+      right var(--ms-px) bottom var(--ms-px);
+  }
+
+  .ms-corners-pixel-lg.ms-corners-pixel-lg:not(.ms-combobox):not(.ms-datepicker),
+  .ms-combobox.ms-corners-pixel-lg > .ms-combobox__control,
+  .ms-datepicker.ms-corners-pixel-lg > .ms-datepicker__trigger,
+  [data-corners='pixel-lg'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel) {
+    position: relative;
+    border: none;
+    box-shadow: none;
+    clip-path: polygon(
+      0 calc(var(--ms-px) * 3),
+      var(--ms-px) calc(var(--ms-px) * 3),
+      var(--ms-px) calc(var(--ms-px) * 2),
+      calc(var(--ms-px) * 2) calc(var(--ms-px) * 2),
+      calc(var(--ms-px) * 2) var(--ms-px),
+      calc(var(--ms-px) * 3) var(--ms-px),
+      calc(var(--ms-px) * 3) 0,
+      calc(100% - var(--ms-px) * 3) 0,
+      calc(100% - var(--ms-px) * 3) var(--ms-px),
+      calc(100% - var(--ms-px) * 2) var(--ms-px),
+      calc(100% - var(--ms-px) * 2) calc(var(--ms-px) * 2),
+      calc(100% - var(--ms-px)) calc(var(--ms-px) * 2),
+      calc(100% - var(--ms-px)) calc(var(--ms-px) * 3),
+      100% calc(var(--ms-px) * 3),
+      100% calc(100% - var(--ms-px) * 3),
+      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 3),
+      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 2),
+      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px) * 2),
+      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px)),
+      calc(100% - var(--ms-px) * 3) calc(100% - var(--ms-px)),
+      calc(100% - var(--ms-px) * 3) 100%,
+      calc(var(--ms-px) * 3) 100%,
+      calc(var(--ms-px) * 3) calc(100% - var(--ms-px)),
+      calc(var(--ms-px) * 2) calc(100% - var(--ms-px)),
+      calc(var(--ms-px) * 2) calc(100% - var(--ms-px) * 2),
+      var(--ms-px) calc(100% - var(--ms-px) * 2),
+      var(--ms-px) calc(100% - var(--ms-px) * 3),
+      0 calc(100% - var(--ms-px) * 3)
+    );
+  }
+
+  .ms-corners-pixel-lg.ms-corners-pixel-lg:not(.ms-combobox):not(.ms-datepicker)::after,
+  .ms-combobox.ms-corners-pixel-lg > .ms-combobox__control::after,
+  .ms-datepicker.ms-corners-pixel-lg > .ms-datepicker__trigger::after,
+  [data-corners='pixel-lg'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow:
+      inset 0 var(--ms-px) 0 0 var(--ms-color-border),
+      inset 0 calc(var(--ms-px) * -1) 0 0 var(--ms-color-border),
+      inset var(--ms-px) 0 0 0 var(--ms-color-border),
+      inset calc(var(--ms-px) * -1) 0 0 0 var(--ms-color-border);
+    background-repeat: no-repeat;
+    background-size: var(--ms-px) var(--ms-px);
+    background-image:
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
+      linear-gradient(var(--ms-color-border), var(--ms-color-border));
+    background-position:
+      left var(--ms-px) top calc(var(--ms-px) * 2),
+      left calc(var(--ms-px) * 2) top var(--ms-px),
+      right var(--ms-px) top calc(var(--ms-px) * 2),
+      right calc(var(--ms-px) * 2) top var(--ms-px),
+      left var(--ms-px) bottom calc(var(--ms-px) * 2),
+      left calc(var(--ms-px) * 2) bottom var(--ms-px),
+      right var(--ms-px) bottom calc(var(--ms-px) * 2),
+      right calc(var(--ms-px) * 2) bottom var(--ms-px);
+  }
 }
 `;
 

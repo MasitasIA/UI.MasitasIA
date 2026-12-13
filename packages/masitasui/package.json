@@ -1,6 +1,6 @@
 {
   "name": "@masitasia/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Componentes React con identidad pixel art. Instalalos de a uno con el CLI o usalos como paquete npm.",
   "license": "MIT",
   "type": "module",
@@ -78,6 +78,10 @@
     "./command-palette": {
       "types": "./dist/core/command-palette/command-palette.d.ts",
       "import": "./dist/core/command-palette/command-palette.js"
+    },
+    "./context-menu": {
+      "types": "./dist/core/context-menu/context-menu.d.ts",
+      "import": "./dist/core/context-menu/context-menu.js"
     },
     "./date-picker": {
       "types": "./dist/core/date-picker/date-picker.d.ts",
@@ -223,9 +227,17 @@
       "types": "./dist/pixel-art/pixel-card/pixel-card.d.ts",
       "import": "./dist/pixel-art/pixel-card/pixel-card.js"
     },
+    "./pixel-dialogue": {
+      "types": "./dist/pixel-art/pixel-dialogue/pixel-dialogue.d.ts",
+      "import": "./dist/pixel-art/pixel-dialogue/pixel-dialogue.js"
+    },
     "./pixel-icon": {
       "types": "./dist/pixel-art/pixel-icon/pixel-icon.d.ts",
       "import": "./dist/pixel-art/pixel-icon/pixel-icon.js"
+    },
+    "./pixel-inventory": {
+      "types": "./dist/pixel-art/pixel-inventory/pixel-inventory.d.ts",
+      "import": "./dist/pixel-art/pixel-inventory/pixel-inventory.js"
     },
     "./pixel-sprite": {
       "types": "./dist/pixel-art/pixel-sprite/pixel-sprite.d.ts",
@@ -278,6 +290,14 @@
     "./data-table": {
       "types": "./dist/data-viz/data-table/data-table.d.ts",
       "import": "./dist/data-viz/data-table/data-table.js"
+    },
+    "./donut-chart": {
+      "types": "./dist/data-viz/donut-chart/donut-chart.d.ts",
+      "import": "./dist/data-viz/donut-chart/donut-chart.js"
+    },
+    "./gauge-chart": {
+      "types": "./dist/data-viz/gauge-chart/gauge-chart.d.ts",
+      "import": "./dist/data-viz/gauge-chart/gauge-chart.js"
     },
     "./heatmap-grid": {
       "types": "./dist/data-viz/heatmap-grid/heatmap-grid.d.ts",

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="system">
+<html lang="es" data-theme="system" data-corners="pixel">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -42,6 +42,12 @@
         if (t === 'light' || t === 'dark') {
           document.documentElement.setAttribute('data-theme', t);
           document.querySelector('meta[name="color-scheme"]').content = t;
+        }
+        var c = localStorage.getItem('masitas-corners');
+        if (c === 'sharp') {
+          document.documentElement.removeAttribute('data-corners');
+        } else if (c === 'pixel' || c === 'pixel-lg') {
+          document.documentElement.setAttribute('data-corners', c);
         }
       } catch (_) {}
     </script>

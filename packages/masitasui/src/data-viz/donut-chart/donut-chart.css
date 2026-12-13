@@ -1,0 +1,100 @@
+@layer masitas {
+  .ms-donut {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-5);
+    font-family: var(--ms-font-body);
+    color: var(--ms-color-text);
+  }
+
+  .ms-donut__chart {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .ms-donut__slice {
+    cursor: pointer;
+    transition: stroke-width var(--ms-duration-fast) var(--ms-ease-out);
+  }
+
+  .ms-donut__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    padding: var(--ms-space-4);
+  }
+
+  .ms-donut__value {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-lg);
+    line-height: 1.1;
+  }
+
+  .ms-donut__label {
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+    color: var(--ms-color-text-muted);
+    max-width: 10ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ms-donut__legend {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
+    min-width: 170px;
+  }
+
+  .ms-donut__legend-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--ms-space-2);
+    padding: var(--ms-space-1) var(--ms-space-2);
+    border: var(--ms-border-width) solid transparent;
+    background: transparent;
+    color: var(--ms-color-text);
+    font-family: inherit;
+    font-size: var(--ms-text-xs);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .ms-donut__legend-btn--active,
+  .ms-donut__legend-btn:focus-visible {
+    border-color: var(--ms-color-border);
+    background-color: var(--ms-color-bg-subtle);
+    outline: none;
+  }
+
+  .ms-donut__swatch {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+  }
+
+  .ms-donut__legend-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ms-donut__legend-val {
+    font-family: var(--ms-font-mono);
+    color: var(--ms-color-text-muted);
+  }
+}

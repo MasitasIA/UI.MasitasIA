@@ -22,6 +22,15 @@ const CatalogPage = lazy(() =>
 const ComponentDetailPage = lazy(() =>
   import('./pages/ComponentDetailPage').then((m) => ({ default: m.ComponentDetailPage })),
 );
+const ChangelogPage = lazy(() =>
+  import('./pages/ChangelogPage').then((m) => ({ default: m.ChangelogPage })),
+);
+const LicensePage = lazy(() =>
+  import('./pages/LicensePage').then((m) => ({ default: m.LicensePage })),
+);
+const BordersPage = lazy(() =>
+  import('./pages/BordersPage').then((m) => ({ default: m.BordersPage })),
+);
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -133,6 +142,9 @@ function AppRoutes({
               <Route path="temas" element={<ThemesPage />} />
               <Route path="componentes" element={<CatalogPage />} />
               <Route path="componentes/:name" element={<ComponentDetailPage />} />
+              <Route path="changelog" element={<ChangelogPage />} />
+              <Route path="licencia" element={<LicensePage />} />
+              <Route path="bordes" element={<BordersPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
@@ -151,6 +163,8 @@ export function App() {
     <MasitasProvider
       defaultTheme={masitasConfig.ui.defaultTheme}
       storageKey={masitasConfig.ui.themeStorageKey}
+      defaultCorners={masitasConfig.ui.defaultCorners}
+      cornersStorageKey={masitasConfig.ui.cornersStorageKey}
       customTheme={rootCustomTheme}
     >
       <ToastProvider>

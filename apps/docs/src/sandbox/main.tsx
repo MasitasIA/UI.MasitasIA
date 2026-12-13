@@ -23,6 +23,7 @@ interface RenderPayload {
   js: string;
   css: string;
   theme: 'light' | 'dark' | 'system';
+  corners?: 'sharp' | 'pixel' | 'pixel-lg';
   pxScale: string;
 }
 
@@ -126,6 +127,11 @@ if (typeof MutationObserver !== 'undefined') {
 function renderCompiled(payload: RenderPayload) {
   currentRunId = payload.runId;
   document.documentElement.setAttribute('data-theme', payload.theme);
+  if (payload.corners && payload.corners !== 'sharp') {
+    document.documentElement.setAttribute('data-corners', payload.corners);
+  } else {
+    document.documentElement.removeAttribute('data-corners');
+  }
   if (payload.pxScale) {
     document.documentElement.style.setProperty('--ms-px', payload.pxScale);
   }

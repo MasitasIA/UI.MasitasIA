@@ -1,0 +1,157 @@
+@layer masitas {
+  .ms-inv {
+    width: 100%;
+    max-width: 360px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-md);
+    font-family: var(--ms-font-body);
+  }
+
+  .ms-inv__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-bg-subtle);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-inv__count {
+    font-family: var(--ms-font-mono);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-inv__grid {
+    display: grid;
+    gap: var(--ms-space-2);
+    padding: var(--ms-space-3);
+  }
+
+  .ms-inv__slot {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface-sunken);
+    color: var(--ms-color-text);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .ms-inv__slot--empty {
+    border-style: dashed;
+    border-color: var(--ms-color-border-muted);
+  }
+
+  .ms-inv__slot--rare {
+    border-color: var(--ms-color-info);
+    background-color: var(--ms-color-info-subtle);
+    color: var(--ms-color-info-text);
+  }
+
+  .ms-inv__slot--epic {
+    border-color: var(--ms-color-primary);
+    background-color: var(--ms-color-primary-subtle);
+    color: var(--ms-color-primary-text);
+  }
+
+  .ms-inv__slot--legendary {
+    border-color: var(--ms-color-secondary);
+    background-color: var(--ms-color-secondary-subtle);
+    color: var(--ms-color-secondary-text);
+  }
+
+  .ms-inv__slot--selected {
+    box-shadow: var(--ms-shadow-sm);
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: -2px;
+  }
+
+  .ms-inv__slot:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: 2px;
+  }
+
+  .ms-inv__qty {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    font-family: var(--ms-font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 1px 3px;
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    border: 1px solid var(--ms-color-border);
+  }
+
+  .ms-inv__equipped {
+    position: absolute;
+    left: 3px;
+    top: 2px;
+    font-family: var(--ms-font-display);
+    font-size: 9px;
+    line-height: 1;
+    padding: 1px 3px;
+    background-color: var(--ms-color-accent);
+    color: var(--ms-color-accent-contrast);
+  }
+
+  .ms-inv__inspector {
+    padding: var(--ms-space-3);
+    border-top: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-bg-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-inv__insp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-inv__insp-name {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-inv__rarity {
+    font-family: var(--ms-font-mono);
+    font-size: 10px;
+    padding: 2px 5px;
+    border: 1px solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+  }
+
+  .ms-inv__insp-desc {
+    margin: 0;
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-inv__insp-empty {
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-inv__use-btn {
+    padding: var(--ms-space-1) var(--ms-space-3);
+    font-family: var(--ms-font-display);
+    font-size: 11px;
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    box-shadow: var(--ms-shadow-sm);
+    cursor: pointer;
+  }
+}

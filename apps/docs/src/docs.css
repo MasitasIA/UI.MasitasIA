@@ -525,6 +525,34 @@
     color: var(--ms-color-text-muted);
   }
 
+  .docs-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-4);
+  }
+
+  .docs-footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-display);
+    font-size: 11px;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .docs-footer__link:hover {
+    color: var(--ms-color-primary-text);
+    border-bottom-color: var(--ms-color-primary);
+  }
+
+  .docs-footer__link:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
   .docs-navbar .ms-navbar__burger,
   .docs-navbar .ms-navbar__drawer {
     display: none;

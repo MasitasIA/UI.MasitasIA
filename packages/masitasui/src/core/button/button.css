@@ -173,6 +173,138 @@
     }
   }
 
+  /* Esquinas redondeadas en escalones pixel art (1 paso y 2 pasos) */
+  .ms-btn--corners-pixel,
+  [data-corners='pixel'] .ms-btn:not(.ms-btn--ghost):not(.ms-btn--corners-pixel-lg) {
+    border: none;
+    box-shadow:
+      inset 0 var(--ms-px) 0 0 var(--ms-btn-border),
+      inset 0 calc(var(--ms-px) * -1) 0 0 var(--ms-btn-border),
+      inset var(--ms-px) 0 0 0 var(--ms-btn-border),
+      inset calc(var(--ms-px) * -1) 0 0 0 var(--ms-btn-border),
+      inset 0 calc(var(--ms-px) * 2) 0 0 rgb(255 255 255 / 0.24),
+      inset 0 calc(var(--ms-px) * -2) 0 0 rgb(0 0 0 / 0.16);
+    clip-path: polygon(
+      0 calc(var(--ms-px) * 2),
+      var(--ms-px) calc(var(--ms-px) * 2),
+      var(--ms-px) var(--ms-px),
+      calc(var(--ms-px) * 2) var(--ms-px),
+      calc(var(--ms-px) * 2) 0,
+      calc(100% - var(--ms-px) * 2) 0,
+      calc(100% - var(--ms-px) * 2) var(--ms-px),
+      calc(100% - var(--ms-px)) var(--ms-px),
+      calc(100% - var(--ms-px)) calc(var(--ms-px) * 2),
+      100% calc(var(--ms-px) * 2),
+      100% calc(100% - var(--ms-px) * 2),
+      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 2),
+      calc(100% - var(--ms-px)) calc(100% - var(--ms-px)),
+      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px)),
+      calc(100% - var(--ms-px) * 2) 100%,
+      calc(var(--ms-px) * 2) 100%,
+      calc(var(--ms-px) * 2) calc(100% - var(--ms-px)),
+      var(--ms-px) calc(100% - var(--ms-px)),
+      var(--ms-px) calc(100% - var(--ms-px) * 2),
+      0 calc(100% - var(--ms-px) * 2)
+    );
+  }
+
+  .ms-btn--corners-pixel::after,
+  [data-corners='pixel'] .ms-btn:not(.ms-btn--ghost):not(.ms-btn--corners-pixel-lg)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: var(--ms-px) var(--ms-px);
+    background-image:
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border));
+    background-position:
+      left var(--ms-px) top var(--ms-px),
+      right var(--ms-px) top var(--ms-px),
+      left var(--ms-px) bottom var(--ms-px),
+      right var(--ms-px) bottom var(--ms-px);
+  }
+
+  .ms-btn--corners-pixel-lg,
+  [data-corners='pixel-lg'] .ms-btn:not(.ms-btn--ghost):not(.ms-btn--corners-pixel) {
+    border: none;
+    box-shadow:
+      inset 0 var(--ms-px) 0 0 var(--ms-btn-border),
+      inset 0 calc(var(--ms-px) * -1) 0 0 var(--ms-btn-border),
+      inset var(--ms-px) 0 0 0 var(--ms-btn-border),
+      inset calc(var(--ms-px) * -1) 0 0 0 var(--ms-btn-border),
+      inset 0 calc(var(--ms-px) * 2) 0 0 rgb(255 255 255 / 0.28),
+      inset 0 calc(var(--ms-px) * -2) 0 0 rgb(0 0 0 / 0.16);
+    clip-path: polygon(
+      0 calc(var(--ms-px) * 3),
+      var(--ms-px) calc(var(--ms-px) * 3),
+      var(--ms-px) calc(var(--ms-px) * 2),
+      calc(var(--ms-px) * 2) calc(var(--ms-px) * 2),
+      calc(var(--ms-px) * 2) var(--ms-px),
+      calc(var(--ms-px) * 3) var(--ms-px),
+      calc(var(--ms-px) * 3) 0,
+      calc(100% - var(--ms-px) * 3) 0,
+      calc(100% - var(--ms-px) * 3) var(--ms-px),
+      calc(100% - var(--ms-px) * 2) var(--ms-px),
+      calc(100% - var(--ms-px) * 2) calc(var(--ms-px) * 2),
+      calc(100% - var(--ms-px)) calc(var(--ms-px) * 2),
+      calc(100% - var(--ms-px)) calc(var(--ms-px) * 3),
+      100% calc(var(--ms-px) * 3),
+      100% calc(100% - var(--ms-px) * 3),
+      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 3),
+      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 2),
+      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px) * 2),
+      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px)),
+      calc(100% - var(--ms-px) * 3) calc(100% - var(--ms-px)),
+      calc(100% - var(--ms-px) * 3) 100%,
+      calc(var(--ms-px) * 3) 100%,
+      calc(var(--ms-px) * 3) calc(100% - var(--ms-px)),
+      calc(var(--ms-px) * 2) calc(100% - var(--ms-px)),
+      calc(var(--ms-px) * 2) calc(100% - var(--ms-px) * 2),
+      var(--ms-px) calc(100% - var(--ms-px) * 2),
+      var(--ms-px) calc(100% - var(--ms-px) * 3),
+      0 calc(100% - var(--ms-px) * 3)
+    );
+  }
+
+  .ms-btn--corners-pixel-lg::after,
+  [data-corners='pixel-lg'] .ms-btn:not(.ms-btn--ghost):not(.ms-btn--corners-pixel)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: var(--ms-px) var(--ms-px);
+    background-image:
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border)),
+      linear-gradient(var(--ms-btn-border), var(--ms-btn-border));
+    background-position:
+      left var(--ms-px) top calc(var(--ms-px) * 2),
+      left calc(var(--ms-px) * 2) top var(--ms-px),
+      right var(--ms-px) top calc(var(--ms-px) * 2),
+      right calc(var(--ms-px) * 2) top var(--ms-px),
+      left var(--ms-px) bottom calc(var(--ms-px) * 2),
+      left calc(var(--ms-px) * 2) bottom var(--ms-px),
+      right var(--ms-px) bottom calc(var(--ms-px) * 2),
+      right calc(var(--ms-px) * 2) bottom var(--ms-px);
+  }
+
+  .ms-btn--corners-pixel:active:not(:disabled),
+  .ms-btn--corners-pixel-lg:active:not(:disabled),
+  [data-corners='pixel'] .ms-btn:not(.ms-btn--ghost):active:not(:disabled),
+  [data-corners='pixel-lg'] .ms-btn:not(.ms-btn--ghost):active:not(:disabled) {
+    transform: translateY(var(--ms-px));
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ms-btn {
       transition: none;

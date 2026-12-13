@@ -58,7 +58,7 @@ export function LiveEditor({
   initialOverride?: string | null;
 }) {
   const { toast } = useToast();
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme, corners } = useTheme();
   const rawId = useId().replace(/:/g, '');
   const scopeId = `ms-live-${rawId}`;
 
@@ -125,7 +125,7 @@ export function LiveEditor({
   }, [code, compilerError, transformFn]);
 
   const effectiveTheme = previewTheme === 'inherit' ? resolvedTheme : previewTheme;
-  const renderKey = `${sandboxEpoch}:${effectiveTheme}:${code}:${cssCode}`;
+  const renderKey = `${sandboxEpoch}:${effectiveTheme}:${corners}:${code}:${cssCode}`;
   const renderKeyRef = useRef(renderKey);
 
   useEffect(() => {
@@ -198,6 +198,7 @@ export function LiveEditor({
         js: compiled.js,
         css: cssCode,
         theme: effectiveTheme,
+        corners,
         pxScale,
       },
       '*',
@@ -219,7 +220,7 @@ export function LiveEditor({
         timeoutRef.current = null;
       }
     };
-  }, [channelId, compiled.error, compiled.js, cssCode, effectiveTheme, renderKey, sandboxReady]);
+  }, [channelId, compiled.error, compiled.js, corners, cssCode, effectiveTheme, renderKey, sandboxReady]);
 
   const activeError =
     compiled.error ?? (runtimeError?.key === renderKey ? runtimeError.message : null);

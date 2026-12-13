@@ -25,6 +25,12 @@ export default defineItem({
           description: 'Altura, relleno y escala tipográfica.',
         },
         {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg'",
+          default: "'sharp'",
+          description: 'Esquinas rectas clásicas o redondeadas en escalones pixel art.',
+        },
+        {
           name: 'loading',
           type: 'boolean',
           default: 'false',
@@ -65,6 +71,7 @@ export default defineItem({
         options: ['primary', 'secondary', 'accent', 'outline', 'ghost', 'danger'],
       },
       size: { type: 'select', options: ['sm', 'md', 'lg'] },
+      corners: { type: 'select', options: ['sharp', 'pixel', 'pixel-lg'] },
       loading: { type: 'boolean' },
       disabled: { type: 'boolean' },
       fullWidth: { type: 'boolean' },
@@ -73,6 +80,7 @@ export default defineItem({
       children: 'Iniciar partida',
       variant: 'primary',
       size: 'md',
+      corners: 'sharp',
       loading: false,
       disabled: false,
       fullWidth: false,

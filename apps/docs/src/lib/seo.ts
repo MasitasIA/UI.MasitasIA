@@ -76,6 +76,33 @@ function resolveRouteSeo(pathname: string): RouteSeo {
     };
   }
 
+  if (clean === '/changelog') {
+    return {
+      title: `Changelog y versiones — ${masitasConfig.name}`,
+      description:
+        'Historial de lanzamientos, nuevos componentes y mejoras por versión en MasitasUI (@masitasia/ui).',
+      canonicalPath: '/changelog',
+    };
+  }
+
+  if (clean === '/licencia') {
+    return {
+      title: `Licencia ${masitasConfig.license} — ${masitasConfig.name}`,
+      description:
+        'Licencia MIT open source de MasitasUI y atribución SIL OFL 1.1 de la tipografía Silkscreen.',
+      canonicalPath: '/licencia',
+    };
+  }
+
+  if (clean === '/bordes') {
+    return {
+      title: `Bordes redondeados Pixel Art — ${masitasConfig.name}`,
+      description:
+        'Laboratorio interactivo para probar bordes escalonados pixel art (sharp, pixel y pixel-lg) en botones, tarjetas, formularios y paneles.',
+      canonicalPath: '/bordes',
+    };
+  }
+
   if (clean.startsWith('/componentes/')) {
     const slug = decodeURIComponent(clean.slice('/componentes/'.length));
     const item = CATALOG_BY_NAME[slug];

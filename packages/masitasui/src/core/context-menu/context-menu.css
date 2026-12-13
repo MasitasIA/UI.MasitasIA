@@ -1,0 +1,86 @@
+@layer masitas {
+  .ms-context-target {
+    display: block;
+  }
+
+  .ms-context-target:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-context-menu {
+    position: fixed;
+    z-index: var(--ms-z-dropdown);
+    min-width: 196px;
+    padding: var(--ms-space-1);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-md);
+    font-family: var(--ms-font-body);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ms-context-menu__sep {
+    height: var(--ms-border-width);
+    margin: var(--ms-space-1) 0;
+    background-color: var(--ms-color-border-muted);
+  }
+
+  .ms-context-menu__item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-3);
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border: var(--ms-border-width) solid transparent;
+    background: transparent;
+    color: var(--ms-color-text);
+    font-family: inherit;
+    font-size: var(--ms-text-sm);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ms-context-menu__item:hover:not(:disabled),
+  .ms-context-menu__item:focus-visible {
+    background-color: var(--ms-color-bg-subtle);
+    border-color: var(--ms-color-border);
+    outline: none;
+  }
+
+  .ms-context-menu__item--danger {
+    color: var(--ms-color-danger-text);
+  }
+
+  .ms-context-menu__item--danger:hover:not(:disabled),
+  .ms-context-menu__item--danger:focus-visible {
+    background-color: var(--ms-color-danger-subtle);
+    border-color: var(--ms-color-danger);
+  }
+
+  .ms-context-menu__item--disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ms-context-menu__left {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-context-menu__icon {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ms-context-menu__kbd {
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+    color: var(--ms-color-text-muted);
+  }
+}

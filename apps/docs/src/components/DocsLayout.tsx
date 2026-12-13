@@ -30,12 +30,19 @@ export function DocsLayout({
   pxScale: string;
   onPxScaleChange: (val: string) => void;
 }) {
-  const { resolvedTheme, toggleTheme } = useTheme();
+  const { resolvedTheme, toggleTheme, corners, setCorners } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const [filter, setFilter] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  const cycleCorners = () => {
+    setCorners(corners === 'sharp' ? 'pixel' : corners === 'pixel' ? 'pixel-lg' : 'sharp');
+  };
+
+  const cornersLabel =
+    corners === 'sharp' ? 'Borde: Recto' : corners === 'pixel' ? 'Borde: Pixel' : 'Borde: Pixel+';
 
   const isHome = location.pathname === '/';
 
@@ -114,12 +121,35 @@ export function DocsLayout({
           Sistema de Temas
         </SidebarItem>
         <SidebarItem
+          active={location.pathname === '/bordes'}
+          icon={<PixelIcon name="sparkles" size={14} />}
+          badge={<span className="docs-sidebar-ver docs-sidebar-ver--current">Nuevo</span>}
+          onClick={() => goTo('/bordes')}
+        >
+          Bordes Pixel Art
+        </SidebarItem>
+        <SidebarItem
           active={location.pathname === '/componentes'}
           icon={<PixelIcon name="sparkles" size={14} />}
           badge={<Badge tone="primary">{CATALOG_ITEMS.length}</Badge>}
           onClick={() => goTo('/componentes')}
         >
           Catálogo completo
+        </SidebarItem>
+        <SidebarItem
+          active={location.pathname === '/changelog'}
+          icon={<PixelIcon name="code" size={14} />}
+          badge={<span className="docs-sidebar-ver docs-sidebar-ver--current">v{CATALOG_VERSION}</span>}
+          onClick={() => goTo('/changelog')}
+        >
+          Changelog
+        </SidebarItem>
+        <SidebarItem
+          active={location.pathname === '/licencia'}
+          icon={<PixelIcon name="info" size={14} />}
+          onClick={() => goTo('/licencia')}
+        >
+          Licencia {masitasConfig.license}
         </SidebarItem>
       </SidebarSection>
 
@@ -208,6 +238,18 @@ export function DocsLayout({
                 options={masitasConfig.ui.pixelScaleOptions}
               />
             </div>
+            <Tooltip content="Alternar esquinas rectas o redondeadas pixel art" placement="bottom">
+              <Button
+                size="sm"
+                variant="outline"
+                corners={corners}
+                onClick={cycleCorners}
+                aria-label={`Cambiar estilo de bordes (${cornersLabel})`}
+              >
+                <span className="docs-navbar-desktop-only">{cornersLabel}</span>
+                <span className="docs-mobile-menu-btn">px</span>
+              </Button>
+            </Tooltip>
             <Tooltip
               content={resolvedTheme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
               placement="bottom"
@@ -286,9 +328,32 @@ export function DocsLayout({
             <span>
               <strong>{masitasConfig.name}</strong> — {masitasConfig.ui.docsFooterTagline}
             </span>
-            <span>
-              Licencia {masitasConfig.license} · {masitasConfig.fontAttribution}
-            </span>
+            <nav aria-label="Enlaces del pie de página" className="docs-footer__links">
+              <Link to="/changelog" className="docs-footer__link">
+                Changelog (v{CATALOG_VERSION})
+              </Link>
+              <Link to="/licencia" className="docs-footer__link">
+                Licencia {masitasConfig.license}
+              </Link>
+              <a
+                href={masitasConfig.urls.portfolio}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="docs-footer__link"
+              >
+                Portafolio {masitasConfig.author}
+                <PixelIcon name="external" size={11} />
+              </a>
+              <a
+                href={masitasConfig.urls.githubWeb}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="docs-footer__link"
+              >
+                GitHub
+                <PixelIcon name="external" size={11} />
+              </a>
+            </nav>
           </Flex>
         </Container>
       </footer>

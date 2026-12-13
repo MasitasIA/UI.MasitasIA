@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 1,
+  "version": "0.2.0",
+  "channel": "0.2.0",
+  "fonts": [
+    "fonts/silkscreen-400.woff2",
+    "fonts/silkscreen-700.woff2",
+    "fonts/OFL.txt"
+  ],
+  "categories": {
+    "core": "Core UI",
+    "layouts": "Layouts",
+    "pixel-art": "Pixel Art",
+    "backgrounds": "Backgrounds",
+    "animations": "Animations",
+    "effects": "Effects",
+    "data-viz": "Data Visualization"
+  },
+  "items": [
+    {
+      "name": "tokens",
+      "title": "Design Tokens",
+      "kind": "style",
+      "category": null,
+      "description": "Variables CSS (--ms-*) y tipografía pixel autoalojada sin estilos globales.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-016f8ac4d4ab65d0"
+    },
+    {
+      "name": "compose-refs",
+      "title": "compose-refs",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (compose-refs).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-e173aba58b7f55e6"
+    },
+    {
+      "name": "create-theme",
+      "title": "create-theme",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (create-theme).",
+      "dependencies": [],
+      "registryDependencies": [
+        "design-tokens"
+      ],
+      "hash": "sha256-d9ccd7d3b389ed7e"
+    },
+    {
+      "name": "cx",
+      "title": "cx",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (cx).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-d69d2a86445ee4b0"
+    },
+    {
+      "name": "design-tokens",
+      "title": "design-tokens",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (design-tokens).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-201e20c8c39c80ef"
+    },
+    {
+      "name": "pixel-matrix",
+      "title": "pixel-matrix",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (pixel-matrix).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-a6ddf43ab19d777d"
+    },
+    {
+      "name": "portal",
+      "title": "portal",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (portal).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-49615d5ce710d338"
+    },
+    {
+      "name": "use-controllable-state",
+      "title": "use-controllable-state",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (use-controllable-state).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-d2f336d61d63b7b5"
+    },
+    {
+      "name": "use-in-view",
+      "title": "use-in-view",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (use-in-view).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-756c708329ecccd1"
+    },
+    {
+      "name": "use-position",
+      "title": "use-position",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (use-position).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-688b2338273ec53e"
+    },
+    {
+      "name": "use-reduced-motion",
+      "title": "use-reduced-motion",
+      "kind": "lib",
+      "category": null,
+      "description": "Utilidad interna compartida (use-reduced-motion).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "hash": "sha256-b9020a5358c6a499"
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "kind": "component",
+      "category": "core",
+      "description": " Secciones desplegables construidas sobre elementos <details>/<summary> nativos con búsqueda en página y modo exclusivo opcional.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-aa642f8ac952daae"
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "kind": "component",
+      "category": "core",
+      "description": "Aviso contextual en bloque con cuatro niveles semánticos, icono automático y botón opcional de cierre.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-e0060f344f9c09d5"
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "kind": "component",
+      "category": "core",
+      "description": "Identificador cuadrado de usuario con iniciales y color deterministas, respaldo automático e indicador de estado.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-7d5b4265748c9ea6"
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "kind": "component",
+      "category": "core",
+      "description": "Etiqueta compacta de estado, categoría o nivel con ocho tonos semánticos y tres variantes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-820f9125b6c52d1b"
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "kind": "component",
+      "category": "core",
+      "description": "Rastro jerárquico semántico sobre <nav> y <ol> con separadores pixelados y aria-current=\"page\".",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-b04e3928c03f6e08"
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "kind": "component",
+      "category": "core",
+      "description": "Botón con sombra dura de bloque, hundimiento mecánico al presionar, estado de carga pixelado y seis variantes visuales.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-f9765cc04076b64d"
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "kind": "component",
+      "category": "core",
+      "description": "Tarjeta de contenido compuesta sobre PixelPanel con cabecera, cuerpo y pie estructurados.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-panel",
+        "tokens"
+      ],
+      "hash": "sha256-08a09f72b4ff6760"
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "kind": "component",
+      "category": "core",
+      "description": "Casilla de verificación sobre <input type=\"checkbox\"> nativo con marca pixelada, estado indeterminado y área táctil amplia.",
+      "dependencies": [],
+      "registryDependencies": [
+        "compose-refs",
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-3cb11c89ff1c6f97"
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "kind": "component",
+      "category": "core",
+      "description": "Selector con autocompletado y búsqueda normalizada (sin acentos ni mayúsculas), soporte ARIA listbox y navegación completa por teclado.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens",
+        "use-controllable-state"
+      ],
+      "hash": "sha256-495df1ad2c2b401a"
+    },
+    {
+      "name": "command-palette",
+      "title": "CommandPalette",
+      "kind": "component",
+      "category": "core",
+      "description": "Paleta de comandos rápida (estilo Ctrl+K / Cmd+K) sobre <dialog>, con búsqueda normalizada sin acentos, grupos y navegación completa por teclado.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "modal",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-14bb5d1fdff5088b"
+    },
+    {
+      "name": "date-picker",
+      "title": "DatePicker",
+      "kind": "component",
+      "category": "core",
+      "description": "Selector de fechas pixel art con calendario mensual en formato ISO (YYYY-MM-DD), límites min/max y navegación por teclado.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens",
+        "use-controllable-state"
+      ],
+      "hash": "sha256-4a2b914e307a734a"
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "kind": "component",
+      "category": "core",
+      "description": "Diálogo de confirmación compuesto sobre Modal, con foco seguro automático en acciones destructivas.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "modal"
+      ],
+      "hash": "sha256-fdef3e656d76e75c"
+    },
+    {
+      "name": "divider",
+      "title": "Divider",
+      "kind": "component",
+      "category": "core",
+      "description": "Separador horizontal o vertical con variantes sólida, punteada o patrón damero pixelado y etiqueta opcional.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-ab1864bb8e7b1a2f"
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "kind": "component",
+      "category": "core",
+      "description": "Panel lateral o inferior deslizable construido sobre <dialog>.showModal() con top-layer, foco contenido y cierre por Escape o backdrop.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-8458355320b0dac9"
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "DropdownMenu",
+      "kind": "component",
+      "category": "core",
+      "description": "Menú desplegable de acciones con patrón WAI-ARIA menu/menuitem, atajos visuales y navegación por flechas.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "portal",
+        "tokens",
+        "use-controllable-state",
+        "use-position"
+      ],
+      "hash": "sha256-8dc9371e7c750946"
+    },
+    {
+      "name": "empty-state",
+      "title": "EmptyState",
+      "kind": "component",
+      "category": "core",
+      "description": "Bloque de estado vacío con marco pixelado para listas sin resultados, bandejas vacías o estados iniciales con acciones claras.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-ab9e47f9f865b720"
+    },
+    {
+      "name": "file-upload",
+      "title": "FileUpload",
+      "kind": "component",
+      "category": "core",
+      "description": "Zona de carga de archivos con drag & drop, validación de extensión, tamaño máximo y lista editable de archivos.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-20a8261f10d4b354"
+    },
+    {
+      "name": "form-field",
+      "title": "FormField",
+      "kind": "component",
+      "category": "core",
+      "description": "Envoltorio accesible que vincula automáticamente label, texto de ayuda, mensaje de error y aria-describedby con cualquier control hijo.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-4f65edfc96fc2f6e"
+    },
+    {
+      "name": "icon-button",
+      "title": "IconButton",
+      "kind": "component",
+      "category": "core",
+      "description": "Botón cuadrado para acciones de solo icono con etiqueta accesible obligatoria y las mismas variantes mecánicas de Button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-f7ffcd464a89b08d"
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "kind": "component",
+      "category": "core",
+      "description": "Campo de texto con bisel interior pixelado, slots laterales de iconos y conexión automática con FormField.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "form-field",
+        "tokens"
+      ],
+      "hash": "sha256-8326ecc94076beb3"
+    },
+    {
+      "name": "modal",
+      "title": "Modal",
+      "kind": "component",
+      "category": "core",
+      "description": "Ventana modal sobre el elemento nativo <dialog> + showModal() con top-layer, foco contenido y bloqueo de scroll por overscroll-behavior.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-ff299e01f24a0f60"
+    },
+    {
+      "name": "navbar",
+      "title": "Navbar",
+      "kind": "component",
+      "category": "core",
+      "description": "Barra superior responsiva con marca, enlaces con aria-current=\"page\", acciones y cajón móvil automático.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-7c585c8b08d5fe1a"
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "kind": "component",
+      "category": "core",
+      "description": "Paginador accesible con truncamiento automático por elipsis, botones anterior/siguiente y aria-current=\"page\".",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-1cece1e984f3dcce"
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "kind": "component",
+      "category": "core",
+      "description": "Panel flotante no modal anclado a un disparador con cierre por clic exterior, tecla Escape y volteo en bordes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "portal",
+        "tokens",
+        "use-controllable-state",
+        "use-position"
+      ],
+      "hash": "sha256-b3bd98973656d0b8"
+    },
+    {
+      "name": "radio",
+      "title": "Radio",
+      "kind": "component",
+      "category": "core",
+      "description": "Grupo semántico <fieldset>/<legend> y botones de opción exclusivos con indicador cuadrado pixelado.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens",
+        "use-controllable-state"
+      ],
+      "hash": "sha256-b74e684e95eea3b9"
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "kind": "component",
+      "category": "core",
+      "description": "Selector desplegable nativo estilizado con chevron pixelado y soporte completo de teclado y dispositivos móviles.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "form-field",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-ebde7d7f1d70c2db"
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "kind": "component",
+      "category": "core",
+      "description": "Panel lateral de navegación por secciones con soporte de iconos, contadores, modo colapsado y aria-current=\"page\".",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-9f414f5a44da9410"
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "kind": "component",
+      "category": "core",
+      "description": "Marcador de posición de carga con barrido escalonado tipo sprite y variantes de línea, bloque y avatar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-ee20046760c69508"
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "kind": "component",
+      "category": "core",
+      "description": "Control deslizante numérico sobre <input type=\"range\"> con pista de relleno y <output> sincronizado.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens",
+        "use-controllable-state"
+      ],
+      "hash": "sha256-186f31b9d2070c2d"
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "kind": "component",
+      "category": "core",
+      "description": "Indicador de actividad de 4 bloques que rotan por pasos discretos con role=\"status\".",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-524fad66fc8cebc5"
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "kind": "component",
+      "category": "core",
+      "description": "Interruptor binario tipo palanca con role=\"switch\" y desplazamiento por pasos discretos.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-dee1a31bace4fc25"
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "kind": "component",
+      "category": "core",
+      "description": "Pestañas WAI-ARIA con roving tabindex y navegación con flechas, Home y End.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens",
+        "use-controllable-state"
+      ],
+      "hash": "sha256-8b52bb4faab350e1"
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "kind": "component",
+      "category": "core",
+      "description": "Área de texto multilínea con tipografía legible, bisel interior pixelado y conexión con FormField.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "form-field",
+        "tokens"
+      ],
+      "hash": "sha256-79dce4a78f9ede2c"
+    },
+    {
+      "name": "theme-provider",
+      "title": "MasitasProvider",
+      "kind": "component",
+      "category": "core",
+      "description": "Proveedor opcional de tema claro, oscuro y sistema con persistencia, sincronización de color-scheme y soporte de temas personalizados.",
+      "dependencies": [],
+      "registryDependencies": [
+        "create-theme"
+      ],
+      "hash": "sha256-a64ef9277bb1152e"
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "kind": "component",
+      "category": "core",
+      "description": "Cola de notificaciones efímeras con región aria-live, autocierre configurable y reutilización visual de Alert.",
+      "dependencies": [],
+      "registryDependencies": [
+        "alert",
+        "cx",
+        "portal",
+        "tokens"
+      ],
+      "hash": "sha256-921e2cb7861f10e0"
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "kind": "component",
+      "category": "core",
+      "description": "Etiqueta flotante informativa activada por cursor o foco, posicionada con volteo automático en bordes del viewport.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "portal",
+        "tokens",
+        "use-position"
+      ],
+      "hash": "sha256-5ffd8873514a4675"
+    },
+    {
+      "name": "bento-grid",
+      "title": "BentoGrid",
+      "kind": "component",
+      "category": "layouts",
+      "description": "Mosaico asimétrico moderno construido sobre PixelPanel para landing pages, portfolios y resúmenes SaaS.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-panel",
+        "tokens"
+      ],
+      "hash": "sha256-809ac4f5bbba272c"
+    },
+    {
+      "name": "container",
+      "title": "Container",
+      "kind": "component",
+      "category": "layouts",
+      "description": "Contenedor centrado con anchos máximos predefinidos y relleno lateral responsivo.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-737509f5b01312a9"
+    },
+    {
+      "name": "flex",
+      "title": "Flex",
+      "kind": "component",
+      "category": "layouts",
+      "description": "Primitiva Flexbox conectada a la escala de espaciado --ms-space-*.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-5a77137820276001"
+    },
+    {
+      "name": "grid",
+      "title": "Grid",
+      "kind": "component",
+      "category": "layouts",
+      "description": "Grilla CSS responsiva por cantidad de columnas o por ancho mínimo auto-fit.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "flex",
+        "tokens"
+      ],
+      "hash": "sha256-d99e62a761e01f01"
+    },
+    {
+      "name": "pixel-panel",
+      "title": "PixelPanel",
+      "kind": "component",
+      "category": "layouts",
+      "description": "Superficie base de MasitasUI con sombras de bloque, opción de esquinas escalonadas (box-shadow) y remaches.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-fa3a42cfca46fd4c"
+    },
+    {
+      "name": "pixel-window",
+      "title": "PixelWindow",
+      "kind": "component",
+      "category": "layouts",
+      "description": "Ventana estilo sistema operativo retro construida sobre PixelPanel, con barra de título, LEDs y plegado funcional.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "pixel-panel",
+        "tokens"
+      ],
+      "hash": "sha256-e9e97d326f26287c"
+    },
+    {
+      "name": "stack",
+      "title": "Stack",
+      "kind": "component",
+      "category": "layouts",
+      "description": "Apilamiento vertical u horizontal construido sobre Flex sin duplicar lógica de layout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "flex"
+      ],
+      "hash": "sha256-4c2e4265ebe6ebc1"
+    },
+    {
+      "name": "health-bar",
+      "title": "HealthBar",
+      "kind": "component",
+      "category": "pixel-art",
+      "description": "Medidor discreto de corazones o bloques con role=\"meter\" para cuotas, vidas o niveles.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-b8e399aed4673df9"
+    },
+    {
+      "name": "pixel-avatar",
+      "title": "PixelAvatar",
+      "kind": "component",
+      "category": "pixel-art",
+      "description": "Identicon simétrico 7×7 generado por código a partir de cualquier texto semilla, sin imágenes externas.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-matrix",
+        "tokens"
+      ],
+      "hash": "sha256-d8310c8cf78565e3"
+    },
+    {
+      "name": "pixel-card",
+      "title": "PixelCard",
+      "kind": "component",
+      "category": "pixel-art",
+      "description": "Tarjeta coleccionable con marco escalonado, franja de rareza y foco de luz interactivo que sigue el cursor.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-e54aab463b0da9a6"
+    },
+    {
+      "name": "pixel-icon",
+      "title": "PixelIcon",
+      "kind": "component",
+      "category": "pixel-art",
+      "description": "Iconos pixel art generados como SVG inline nítido desde matrices de texto, con 32 iconos incluidos y fábrica createPixelIcon().",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-matrix",
+        "tokens"
+      ],
+      "hash": "sha256-e450ee245ac90216"
+    },
+    {
+      "name": "pixel-sprite",
+      "title": "PixelSprite",
+      "kind": "component",
+      "category": "pixel-art",
+      "description": "Renderizador multicapa y multifotograma de sprites definidos como matrices de texto, con pausa automática fuera del viewport.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-matrix",
+        "use-in-view",
+        "use-reduced-motion"
+      ],
+      "hash": "sha256-3dfca5d1959d5307"
+    },
+    {
+      "name": "dither-gradient",
+      "title": "DitherGradient",
+      "kind": "component",
+      "category": "backgrounds",
+      "description": "Degradado con tramado ordenado Bayer 4×4 generado programáticamente en patrones SVG nítidos.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-d9ba4329aae9e430"
+    },
+    {
+      "name": "pixel-background",
+      "title": "PixelBackground",
+      "kind": "component",
+      "category": "backgrounds",
+      "description": "Fondo geométrico configurable en CSS puro (grilla, puntos cuadrados, damero o cruces) con máscara radial y desplazamiento opcional.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-afa9b75df577064a"
+    },
+    {
+      "name": "starfield",
+      "title": "Starfield",
+      "kind": "component",
+      "category": "backgrounds",
+      "description": "Campo de estrellas parallax de 3 capas sobre <canvas> con pixeles nítidos, pausa fuera del viewport y modo estático con reduced-motion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens",
+        "use-in-view",
+        "use-reduced-motion"
+      ],
+      "hash": "sha256-e8f371cde5229753"
+    },
+    {
+      "name": "count-up",
+      "title": "CountUp",
+      "kind": "component",
+      "category": "animations",
+      "description": "Contador numérico escalonado estilo marcador arcade para KPIs y puntuaciones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens",
+        "use-in-view",
+        "use-reduced-motion"
+      ],
+      "hash": "sha256-16ecd5b61c05aaee"
+    },
+    {
+      "name": "pixel-reveal",
+      "title": "PixelReveal",
+      "kind": "component",
+      "category": "animations",
+      "description": "Aparición por pasos discretos al entrar en el viewport mediante IntersectionObserver.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens",
+        "use-in-view",
+        "use-reduced-motion"
+      ],
+      "hash": "sha256-281750681a99611d"
+    },
+    {
+      "name": "typewriter",
+      "title": "Typewriter",
+      "kind": "component",
+      "category": "animations",
+      "description": "Escritura progresiva estilo diálogo RPG con cursor de bloque parpadeante, clic para completar e instantáneo en reduced-motion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens",
+        "use-reduced-motion"
+      ],
+      "hash": "sha256-1c8c0aaa2268910d"
+    },
+    {
+      "name": "click-particles",
+      "title": "ClickParticles",
+      "kind": "component",
+      "category": "effects",
+      "description": "Explosión radial de partículas cuadradas al hacer clic sobre cualquier botón o elemento interactivo.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens",
+        "use-reduced-motion"
+      ],
+      "hash": "sha256-fe876b68aec3cb6f"
+    },
+    {
+      "name": "crt-scanlines",
+      "title": "CRTScanlines",
+      "kind": "component",
+      "category": "effects",
+      "description": "Superposición sutil de líneas de barrido de monitor CRT y viñeta sin bloquear eventos de puntero.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-b82ee7652a78c6b0"
+    },
+    {
+      "name": "glitch-text",
+      "title": "GlitchText",
+      "kind": "component",
+      "category": "effects",
+      "description": "Desfase cromático pixelado de doble canal activado al pasar el cursor o en bucle continuo.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-822216bed0929526"
+    },
+    {
+      "name": "sparkles",
+      "title": "Sparkles",
+      "kind": "component",
+      "category": "effects",
+      "description": "Destellos pixelados orbitando alrededor de títulos, insignias o precios destacados.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "tokens"
+      ],
+      "hash": "sha256-cc1afedd048e8562"
+    },
+    {
+      "name": "charts-container",
+      "title": "ChartsContainer",
+      "kind": "component",
+      "category": "data-viz",
+      "description": "Contenedor de visualización con leyenda, barra de herramientas y estados de carga/vacío, más gráficos SVG pixelados propios (PixelBarChart, PixelLineChart y PixelSparkline).",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-panel",
+        "spinner",
+        "tokens"
+      ],
+      "hash": "sha256-5befc3f59b5d28d3"
+    },
+    {
+      "name": "data-table",
+      "title": "DataTable",
+      "kind": "component",
+      "category": "data-viz",
+      "description": "Tabla interactiva construida sobre Table, Pagination, Input y Checkbox con ordenamiento accesible (aria-sort), filtro y selección.",
+      "dependencies": [],
+      "registryDependencies": [
+        "checkbox",
+        "cx",
+        "input",
+        "pagination",
+        "pixel-icon",
+        "table",
+        "tokens"
+      ],
+      "hash": "sha256-09414ef38ee2f0f4"
+    },
+    {
+      "name": "heatmap-grid",
+      "title": "HeatmapGrid",
+      "kind": "component",
+      "category": "data-viz",
+      "description": "Matriz de intensidad por bloques para contribuciones, frecuencia de uso o disponibilidad.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-102968507a686b37"
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "kind": "component",
+      "category": "data-viz",
+      "description": "Barra de progreso segmentada estilo 8-bit con role=\"progressbar\", seis tonos y modo indeterminado.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-e0609193423f13de"
+    },
+    {
+      "name": "stat-card",
+      "title": "StatCard",
+      "kind": "component",
+      "category": "data-viz",
+      "description": "Tarjeta de métrica KPI para dashboards SaaS con cifra principal en fuente pixel, indicador de tendencia e icono.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "pixel-icon",
+        "pixel-panel",
+        "tokens"
+      ],
+      "hash": "sha256-f0430a698d30c3c5"
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "kind": "component",
+      "category": "data-viz",
+      "description": "Tabla semántica responsiva envuelta en región desplazable por teclado con soporte de filas cebreadas y modo compacto.",
+      "dependencies": [],
+      "registryDependencies": [
+        "cx",
+        "tokens"
+      ],
+      "hash": "sha256-f2d2cbe7e2d1c165"
+    }
+  ]
+}
