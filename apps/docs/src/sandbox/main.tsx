@@ -2,6 +2,7 @@ import React, { Component, type ComponentType, type ErrorInfo, type ReactNode } 
 import { createRoot } from 'react-dom/client';
 import '@masitasui/src/styles/tokens.css';
 import * as MasitasUI from 'masitasui';
+import { transformLiveCss } from './transform-live-css';
 
 const params = new URLSearchParams(window.location.search);
 const CHANNEL = params.get('channel') ?? '';
@@ -23,7 +24,15 @@ interface RenderPayload {
   js: string;
   css: string;
   theme: 'light' | 'dark' | 'system';
-  corners?: 'sharp' | 'pixel' | 'pixel-lg';
+  corners?: MasitasUI.CornerStyle;
+  cornersScope?: MasitasUI.CornersScope;
+  pxScale: string;
+}
+
+interface CssPayload {
+  type: 'css';
+  channel: string;
+  css: string;
   pxScale: string;
 }
 
@@ -86,9 +95,21 @@ window.addEventListener('unhandledrejection', (event) => {
 const rootEl = document.getElementById('sandbox-root')!;
 const root = createRoot(rootEl);
 
+const baseStyleEl = document.createElement('style');
+baseStyleEl.id = 'masitas-sandbox-base';
+document.head.appendChild(baseStyleEl);
+
 const styleEl = document.createElement('style');
 styleEl.id = 'masitas-sandbox-css';
 document.head.appendChild(styleEl);
+
+function applyBasePxScale(pxScale: string) {
+  baseStyleEl.textContent = pxScale ? `:root { --ms-px: ${pxScale}; }` : '';
+}
+
+function applyUserCss(css: string) {
+  styleEl.textContent = transformLiveCss(css);
+}
 
 const FLOATING_SELECTOR =
   '[role="listbox"], [role="menu"], [role="dialog"]:not(dialog), .ms-combobox__listbox, .ms-datepicker__popover, .ms-popover__content, .ms-dropdown__menu';
@@ -132,10 +153,13 @@ function renderCompiled(payload: RenderPayload) {
   } else {
     document.documentElement.removeAttribute('data-corners');
   }
-  if (payload.pxScale) {
-    document.documentElement.style.setProperty('--ms-px', payload.pxScale);
+  if (payload.cornersScope === 'all') {
+    document.documentElement.setAttribute('data-corners-scope', 'all');
+  } else {
+    document.documentElement.removeAttribute('data-corners-scope');
   }
-  styleEl.textContent = payload.css.replace(/\.live-scope\b/g, '#sandbox-root');
+  applyBasePxScale(payload.pxScale);
+  applyUserCss(payload.css);
 
   try {
     const scopeKeys = [...Object.keys(REACT_HOOKS), ...Object.keys(MasitasUI)];
@@ -187,10 +211,22 @@ function renderCompiled(payload: RenderPayload) {
 
 window.addEventListener('message', (event) => {
   if (event.source !== window.parent) return;
-  const data = event.data as Partial<RenderPayload> | { type?: string; channel?: string } | null;
+  const data = event.data as
+    | Partial<RenderPayload>
+    | Partial<CssPayload>
+    | { type?: string; channel?: string }
+    | null;
   if (!data || typeof data !== 'object' || data.channel !== CHANNEL) return;
   if (data.type === 'ping') {
     postToParent({ type: 'ready' });
+    return;
+  }
+  if (data.type === 'css' && 'css' in data && typeof data.css === 'string') {
+    if ('pxScale' in data && typeof data.pxScale === 'string') {
+      applyBasePxScale(data.pxScale);
+    }
+    applyUserCss(data.css);
+    scheduleResizeMeasure();
     return;
   }
   if (data.type === 'render' && 'js' in data && typeof data.js === 'string') {

@@ -22,10 +22,24 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '0.7.0',
+    version: '0.7.1',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Corrección integral del editor CSS en vivo del sandbox en todos los componentes + ajustes visuales de círculos pixel art, paddings reactivos en --ms-px altos, sombra continua en <PixelFrame> y estilos bevel/double.',
+    highlights: [
+      'Editor CSS en vivo reparado para los 78 componentes: transformLiveCss propaga automáticamente las custom properties declaradas en .live-scope (--ms-btn-bg, --ms-badge-bg, --ms-px, --ms-color-*, etc.) sobre :root, los componentes .ms-* internos y portales sin que @layer masitas ni el estilo inline de --ms-px las pisen.',
+      'Actualización instantánea de CSS en vivo mediante mensaje postMessage { type: "css" } sin re-montar React ni perder el estado interactivo del preview.',
+      'Círculos pixel art sin franja subpixel de color interno (el borde ::after cubre 100% del bounding box y el clip-path del padre recorta ambos en una sola pasada) y padding/altura mínima reactivos a --ms-px para evitar que pixel-xl o pill muerdan el texto en 3px/4px.',
+      'Sombra continua de 3 pasos en <PixelFrame> (sin separación diagonal) y estilos bevel 3D + doble anillo RPG concéntrico (--ms-corner-double-ring) visibles en todas las geometrías.',
+    ],
+  },
+  {
+    version: '0.7.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Expansión integral del sistema de bordes redondeados Pixel Art (6 geometrías incluyendo cápsulas y círculos Bresenham 16×16, 5 estilos de borde, 27 componentes con props nativas y nuevo componente <PixelFrame>, llegando a 78 componentes).',
     highlights: [

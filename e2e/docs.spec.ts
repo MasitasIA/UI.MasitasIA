@@ -56,4 +56,46 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
     await expect(page.getByRole('heading', { name: 'PixelFrame' })).toBeVisible();
     await expect(page.locator('.ms-frame').first()).toBeVisible();
   });
+
+  test('aplica CSS en vivo en el sandbox de LiveEditor (variables de componente y --ms-px)', async ({
+    page,
+  }) => {
+    await page.goto('/componentes/button');
+    await expect(page.locator('.docs-live__bar .ms-badge').first()).toHaveText(/SANDBOX ACTIVO/i, {
+      timeout: 10000,
+    });
+
+    const frame = page.frameLocator('iframe.docs-live__iframe').first();
+    const firstBtn = frame.locator('button.ms-btn').first();
+    await expect(firstBtn).toBeVisible();
+
+    await page.getByRole('button', { name: 'CSS en vivo', exact: true }).click();
+    await page
+      .locator('.docs-live__textarea')
+      .fill('.live-scope {\n  --ms-btn-bg: rgb(0, 128, 0);\n  --ms-px: 4px;\n}');
+
+    await expect
+      .poll(() => firstBtn.evaluate((el) => getComputedStyle(el).backgroundColor))
+      .toBe('rgb(0, 128, 0)');
+
+    await expect
+      .poll(() => firstBtn.evaluate((el) => getComputedStyle(el).getPropertyValue('--ms-px').trim()))
+      .toBe('4px');
+
+    // Verificar también en Avatar (componente sin cssVars propias) usando los botones rápidos
+    await page.goto('/componentes/avatar');
+    await expect(page.locator('.docs-live__bar .ms-badge').first()).toHaveText(/SANDBOX ACTIVO/i, {
+      timeout: 10000,
+    });
+    const avatarFrame = page.frameLocator('iframe.docs-live__iframe').first();
+    const firstAvatar = avatarFrame.locator('.ms-avatar').first();
+    await expect(firstAvatar).toBeVisible();
+
+    await page.getByRole('button', { name: 'CSS en vivo', exact: true }).click();
+    await page.getByRole('button', { name: 'Paleta violeta', exact: true }).click();
+
+    await expect
+      .poll(() => firstAvatar.evaluate((el) => getComputedStyle(el).borderTopColor))
+      .toBe('rgb(76, 29, 149)');
+  });
 });

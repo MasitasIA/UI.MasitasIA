@@ -331,8 +331,26 @@
 
   .docs-live__editor-pane {
     display: flex;
+    flex-direction: column;
     min-width: 0;
     background-color: var(--ms-color-surface-sunken);
+  }
+
+  .docs-live__css-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-1);
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-surface);
+  }
+
+  .docs-live__css-tools-label {
+    font-family: var(--ms-font-display);
+    font-size: 0.7rem;
+    color: var(--ms-color-text-muted);
+    margin-right: var(--ms-space-1);
   }
 
   .docs-live__textarea {

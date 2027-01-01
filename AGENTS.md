@@ -1,6 +1,6 @@
 # AGENTS.md — Guía de ingeniería para MasitasUI (`@masitasia/ui`)
 
-Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA** (estado actual: **v0.7.0**, **78 componentes** + **4 blocks CLI**).
+Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA** (estado actual: **v0.7.1**, **78 componentes** + **4 blocks CLI**).
 
 ---
 
@@ -21,7 +21,7 @@ masitasui/
 ├─ masitas.config.ts              # Configuración única centralizada
 ├─ playwright.config.ts           # Pruebas E2E en navegador real (Chromium por defecto)
 ├─ wrangler.jsonc                 # Deploy en Cloudflare Workers (Static Assets)
-├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (0.1.0 – 0.6.0)
+├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (0.1.0 – 0.7.0)
 ├─ e2e/                           # Suite Playwright E2E sobre la web de docs
 ├─ packages/masitasui/
 │  ├─ src/

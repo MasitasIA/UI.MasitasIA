@@ -35,11 +35,35 @@ function prepareSource(raw: string): string {
 }
 
 function buildInitialCss(item: DocsCatalogItem): string {
-  const varHints =
+  const varList =
     item.cssVars.length > 0
-      ? item.cssVars.map((v) => `  /* ${v.name}: ...;  ${v.description} */`).join('\n')
-      : '  /* --ms-px: 3px; */\n  /* --ms-color-primary: #6f3bbf; */';
-  return `/* Editá estilos o variables CSS en tiempo real para este preview */\n.live-scope {\n${varHints}\n}\n`;
+      ? `\n/* Variables propias de ${item.title}: ${item.cssVars.map((v) => v.name).join(', ')} */\n`
+      : '';
+  return `/* Editá cualquier valor para ver el cambio al instante */${varList}.live-scope {
+  --ms-px: 2px;
+}
+`;
+}
+
+function defaultValueForCssVar(varName: string): string {
+  if (/(depth|width|size|radius|px|gap|pad)/.test(varName)) return '4px';
+  if (/(fg|text|contrast)/.test(varName)) return '#ffffff';
+  if (/(border)/.test(varName)) return '#6f3bbf';
+  return '#6f3bbf';
+}
+
+function upsertScopedDecl(currentCss: string, prop: string, value: string): string {
+  const declLine = `  ${prop}: ${value};`;
+  const existingRe = new RegExp(`(^|\\n)\\s*${prop.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*:[^;\\n]*;?`);
+  if (existingRe.test(currentCss)) {
+    return currentCss.replace(existingRe, `$1${declLine}`);
+  }
+  const scopeMatch = currentCss.match(/\.live-scope\s*\{/);
+  if (scopeMatch && scopeMatch.index !== undefined) {
+    const insertAt = scopeMatch.index + scopeMatch[0].length;
+    return `${currentCss.slice(0, insertAt)}\n${declLine}${currentCss.slice(insertAt)}`;
+  }
+  return `${currentCss.trimEnd()}\n\n.live-scope {\n${declLine}\n}\n`;
 }
 
 function createChannelId(baseId: string): string {
@@ -58,7 +82,7 @@ export function LiveEditor({
   initialOverride?: string | null;
 }) {
   const { toast } = useToast();
-  const { resolvedTheme, corners } = useTheme();
+  const { resolvedTheme, corners, cornersScope } = useTheme();
   const rawId = useId().replace(/:/g, '');
   const scopeId = `ms-live-${rawId}`;
 
@@ -125,12 +149,17 @@ export function LiveEditor({
   }, [code, compilerError, transformFn]);
 
   const effectiveTheme = previewTheme === 'inherit' ? resolvedTheme : previewTheme;
-  const renderKey = `${sandboxEpoch}:${effectiveTheme}:${corners}:${code}:${cssCode}`;
+  const renderKey = `${sandboxEpoch}:${effectiveTheme}:${corners}:${cornersScope}:${code}`;
   const renderKeyRef = useRef(renderKey);
+  const cssCodeRef = useRef(cssCode);
 
   useEffect(() => {
     renderKeyRef.current = renderKey;
   }, [renderKey]);
+
+  useEffect(() => {
+    cssCodeRef.current = cssCode;
+  }, [cssCode]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -196,9 +225,10 @@ export function LiveEditor({
         channel: channelId,
         runId: nextRunId,
         js: compiled.js,
-        css: cssCode,
+        css: cssCodeRef.current,
         theme: effectiveTheme,
         corners,
+        cornersScope,
         pxScale,
       },
       '*',
@@ -220,7 +250,23 @@ export function LiveEditor({
         timeoutRef.current = null;
       }
     };
-  }, [channelId, compiled.error, compiled.js, corners, cssCode, effectiveTheme, renderKey, sandboxReady]);
+  }, [channelId, compiled.error, compiled.js, corners, cornersScope, effectiveTheme, renderKey, sandboxReady]);
+
+  // Actualización instantánea de CSS en vivo sin re-montar el árbol React del sandbox
+  useEffect(() => {
+    if (!sandboxReady || !iframeRef.current?.contentWindow) return;
+    const pxScale =
+      getComputedStyle(document.documentElement).getPropertyValue('--ms-px').trim() || '2px';
+    iframeRef.current.contentWindow.postMessage(
+      {
+        type: 'css',
+        channel: channelId,
+        css: cssCode,
+        pxScale,
+      },
+      '*',
+    );
+  }, [channelId, cssCode, sandboxReady]);
 
   const activeError =
     compiled.error ?? (runtimeError?.key === renderKey ? runtimeError.message : null);
@@ -383,6 +429,56 @@ export function LiveEditor({
         </div>
 
         <div className="docs-live__editor-pane">
+          {activeTab === 'css' && (
+            <div className="docs-live__css-tools">
+              <span className="docs-live__css-tools-label">Probar rápido:</span>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setCssCode((prev) => upsertScopedDecl(prev, '--ms-px', '4px'))}
+              >
+                Píxel 4px
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  setCssCode((prev) => {
+                    let next = upsertScopedDecl(prev, '--ms-color-primary', '#6f3bbf');
+                    next = upsertScopedDecl(next, '--ms-color-primary-subtle', '#ede9fe');
+                    next = upsertScopedDecl(next, '--ms-color-primary-text', '#4c1d95');
+                    next = upsertScopedDecl(next, '--ms-color-border', '#4c1d95');
+                    return next;
+                  })
+                }
+              >
+                Paleta violeta
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  setCssCode((prev) => upsertScopedDecl(prev, 'background', '#1e1b2e'))
+                }
+              >
+                Fondo oscuro
+              </Button>
+              {item.cssVars.slice(0, 3).map((v) => (
+                <Button
+                  key={v.name}
+                  size="sm"
+                  variant="ghost"
+                  onClick={() =>
+                    setCssCode((prev) =>
+                      upsertScopedDecl(prev, v.name, defaultValueForCssVar(v.name)),
+                    )
+                  }
+                >
+                  + {v.name}
+                </Button>
+              ))}
+            </div>
+          )}
           <label htmlFor={`${scopeId}-editor`} className="docs-live__sr">
             {activeTab === 'tsx'
               ? 'Editor de código TSX en tiempo real'
