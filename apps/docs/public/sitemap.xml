@@ -356,6 +356,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-dissolve</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-glitch-transition</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-shatter</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-wipe</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ui.masitasia.com.ar/componentes/click-particles</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>

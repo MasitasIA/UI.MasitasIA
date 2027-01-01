@@ -12,6 +12,7 @@ export { useControllableState } from './lib/use-controllable-state';
 export { useInView } from './lib/use-in-view';
 export { usePosition, type Placement, type PositionResult } from './lib/use-position';
 export { useReducedMotion } from './lib/use-reduced-motion';
+export { useScrollProgress, resolveCanvasColor, detectSiblingBgColor, type ScrollProgressStrategy } from './lib/use-scroll-progress';
 export { Accordion, AccordionItem, type AccordionProps, type AccordionItemProps } from './core/accordion/accordion';
 export { Alert, type AlertTone, type AlertProps } from './core/alert/alert';
 export { Avatar, type AvatarSize, type AvatarStatus, type AvatarProps } from './core/avatar/avatar';
@@ -74,6 +75,10 @@ export { Starfield, type StarfieldProps } from './backgrounds/starfield/starfiel
 export { CountUp, type CountUpProps } from './animations/count-up/count-up';
 export { PixelReveal, type PixelRevealProps } from './animations/pixel-reveal/pixel-reveal';
 export { Typewriter, type TypewriterProps } from './animations/typewriter/typewriter';
+export { PixelDissolve, type BayerMatrixSize, type PixelDissolveMode, type PixelDissolveProps } from './transitions/pixel-dissolve/pixel-dissolve';
+export { PixelGlitchTransition, type GlitchTransitionIntensity, type PixelGlitchTransitionMode, type PixelGlitchTransitionProps } from './transitions/pixel-glitch-transition/pixel-glitch-transition';
+export { PixelShatter, type PixelShatterMode, type PixelShatterBlockSize, type PixelShatterPhysics, type PixelShatterProps } from './transitions/pixel-shatter/pixel-shatter';
+export { PixelWipe, type PixelWipeDirection, type PixelWipeMode, type PixelWipeProps } from './transitions/pixel-wipe/pixel-wipe';
 export { ClickParticles, type ClickParticlesProps } from './effects/click-particles/click-particles';
 export { CRTScanlines, type CRTScanlinesProps } from './effects/crt-scanlines/crt-scanlines';
 export { GlitchText, type GlitchTextProps } from './effects/glitch-text/glitch-text';

@@ -1,0 +1,76 @@
+@layer masitas {
+  .ms-shatter {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+  }
+
+  .ms-shatter--clickable {
+    cursor: pointer;
+  }
+
+  .ms-shatter__back,
+  .ms-shatter__front {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .ms-shatter__front {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ms-shatter__front--hidden {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ms-shatter__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    image-rendering: pixelated;
+  }
+
+  /* Modo scroll-driven: track alto con viewport sticky que fractura Sección 1 -> Sección 2 */
+  .ms-shatter-scroll {
+    position: relative;
+    width: 100%;
+  }
+
+  .ms-shatter-scroll__stage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ms-shatter-scroll__back,
+  .ms-shatter-scroll__front {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ms-shatter-scroll__back {
+    z-index: 1;
+  }
+
+  .ms-shatter-scroll__front {
+    z-index: 2;
+    will-change: clip-path;
+  }
+
+  /* Modo separador full-width entre Hero y contenido SaaS */
+  .ms-shatter-divider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: block;
+  }
+}

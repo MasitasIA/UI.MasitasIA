@@ -18,6 +18,7 @@ import {
   PixelBarChart,
   PixelCard,
   PixelIcon,
+  PixelShatter,
   PixelWindow,
   Sparkles,
   Stack,
@@ -38,7 +39,7 @@ const demoBars = [
   { label: 'DataViz', value: countByCategory(['data-viz']), color: 'var(--ms-color-chart-3)' },
   {
     label: 'Creativo',
-    value: countByCategory(['pixel-art', 'backgrounds', 'animations', 'effects']),
+    value: countByCategory(['pixel-art', 'backgrounds', 'animations', 'transitions', 'effects']),
     color: 'var(--ms-color-chart-4)',
   },
 ];
@@ -48,7 +49,12 @@ export function HomePage() {
 
   return (
     <div>
-      <PixelBackground variant="grid" animated cellSize={28}>
+      <PixelBackground
+        variant="grid"
+        animated
+        cellSize={28}
+        style={{ backgroundColor: 'var(--ms-color-bg)' }}
+      >
         <Container size="lg" className="docs-hero-inner">
           <Stack gap={6} align="center" style={{ textAlign: 'center' }}>
             <img
@@ -113,7 +119,17 @@ export function HomePage() {
         </Container>
       </PixelBackground>
 
-      <Container size="lg" className="docs-below-fold" style={{ paddingBlock: 'var(--ms-space-9)' }}>
+      <PixelShatter
+        mode="divider"
+        height={84}
+        pixelSize={14}
+        borderWidth={2}
+        scrollSpeed={1.8}
+        borderColor="var(--ms-color-border-muted)"
+      />
+
+      <div style={{ backgroundColor: 'var(--ms-color-bg-subtle)' }}>
+        <Container size="lg" className="docs-below-fold" style={{ paddingBlock: 'var(--ms-space-9)' }}>
         <Stack gap={8}>
           <Stack gap={2}>
             <Badge tone="secondary">DEMOSTRACIÓN EN VIVO</Badge>
@@ -127,7 +143,7 @@ export function HomePage() {
             <StatCard
               label="COMPONENTES LISTOS"
               value={<CountUp to={CATALOG_ITEMS.length} />}
-              delta="7 categorías"
+              delta={`${CATEGORIES.length} categorías`}
               trend="up"
               hint="TS + JS + CSS puro"
               icon={<PixelIcon name="code" size={18} />}
@@ -226,6 +242,7 @@ export function HomePage() {
           </Stack>
         </Stack>
       </Container>
+      </div>
     </div>
   );
 }

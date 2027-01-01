@@ -1,0 +1,54 @@
+@layer masitas {
+  .ms-dissolve {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+  }
+
+  .ms-dissolve__layer {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .ms-dissolve__layer--hidden {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ms-dissolve__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    image-rendering: pixelated;
+  }
+
+  .ms-dissolve-scroll {
+    position: relative;
+    width: 100%;
+  }
+
+  .ms-dissolve-scroll__stage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ms-dissolve-scroll__layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ms-dissolve-divider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: block;
+  }
+}

@@ -25,6 +25,7 @@ function resolveManualChunk(id: string): string | undefined {
     if (
       normalized.includes('/backgrounds/') ||
       normalized.includes('/animations/') ||
+      normalized.includes('/transitions/') ||
       normalized.includes('/effects/')
     ) {
       return 'masitas-creative';

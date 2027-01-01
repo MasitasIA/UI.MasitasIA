@@ -117,8 +117,13 @@ const V100_RELEASE_GOALS: RoadmapItem[] = [
 
 const COMPLETED_MILESTONES = [
   {
-    version: 'v0.8.0',
+    version: 'v0.9.0',
     components: String(CATALOG_ITEMS.length),
+    focus: 'Nueva categoría Transitions (8 categorías, 82 componentes): PixelShatter (agrietamiento y desintegración en bloques 2×2/4×4/8×8 con gravedad/dispersión), PixelDissolve (Bayer 4×4/8×8), PixelWipe (6 modos incluyendo iris circular) y PixelGlitchTransition (scanlines + RGB).',
+  },
+  {
+    version: 'v0.8.0',
+    components: '78',
     focus: 'Gran Auditoría Integral pre-1.0: directivas "use client" en los 78 componentes, 25 .meta.ts sincronizados (API Freeze), @media (forced-colors: active) completo, prefers-reduced-motion al 100%, guía Tailwind v4, script verify:pack (tarball .tgz real) y Playwright E2E móvil + escritorio.',
   },
   {

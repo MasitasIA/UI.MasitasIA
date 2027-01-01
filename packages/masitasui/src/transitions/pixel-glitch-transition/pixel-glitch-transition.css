@@ -1,0 +1,76 @@
+@layer masitas {
+  .ms-glitch-tr {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+  }
+
+  .ms-glitch-tr__layer {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .ms-glitch-tr__layer--hidden {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ms-glitch-tr--active .ms-glitch-tr__layer {
+    animation: ms-glitch-tr-jitter 160ms steps(2, end) infinite;
+  }
+
+  .ms-glitch-tr__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    image-rendering: pixelated;
+  }
+
+  .ms-glitch-tr-scroll {
+    position: relative;
+    width: 100%;
+  }
+
+  .ms-glitch-tr-scroll__stage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ms-glitch-tr-scroll__layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ms-glitch-tr-divider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: block;
+  }
+
+  @keyframes ms-glitch-tr-jitter {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(calc(var(--ms-px) * -1));
+    }
+    100% {
+      transform: translateX(var(--ms-px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-glitch-tr--active .ms-glitch-tr__layer {
+      animation: none;
+    }
+  }
+}

@@ -25,6 +25,7 @@ const CATEGORIES = [
   'pixel-art',
   'backgrounds',
   'animations',
+  'transitions',
   'effects',
   'data-viz',
 ] as const;
@@ -103,7 +104,7 @@ describe('v0.8.0 — Gran Auditoría Integral (guardias de los 78 componentes)',
       }
     }
 
-    expect(componentCount).toBe(78);
+    expect(componentCount).toBe(82);
     expect(missingDocs).toEqual([]);
   });
 

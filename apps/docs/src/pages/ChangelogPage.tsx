@@ -22,10 +22,31 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '0.8.0',
+    version: '0.9.0',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Nueva categoría dedicada Transitions (82 componentes en 8 categorías): 4 componentes de transición Pixel Art en modo dual (revelar/ocultar o escena A → escena B) con física de bloques, tramado Bayer, barrido/iris y glitch.',
+    highlights: [
+      'PixelShatter: simulación de agrietamiento escalonado seguido de ruptura física en bloques cuadrangulares de 2×2, 4×4 y 8×8 (o mezcla progresiva desde el epicentro) con gravedad, dispersión radial y explosión en Canvas 2D.',
+      'PixelDissolve: transición retro mediante matrices ordenadas de Bayer (4×4 y 8×8) en pasos discretos sin desenfoque.',
+      'PixelWipe: barrido escalonado Pixel Art en 6 patrones (izquierda, derecha, arriba, abajo, diagonal escalonada e iris circular Bresenham).',
+      'PixelGlitchTransition: cambio de escena con cortes de scanlines horizontales, jitter escalonado y desplazamiento cromático RGB pixelado.',
+      'Todos los componentes soportan modo dual (front/back o children), callbacks onTransitionStart/onTransitionEnd, prefers-reduced-motion, props nativas corners/borderStyle y controles interactivos en vivo.',
+    ],
+    newComponents: [
+      { name: 'pixel-shatter', label: 'PixelShatter' },
+      { name: 'pixel-dissolve', label: 'PixelDissolve' },
+      { name: 'pixel-wipe', label: 'PixelWipe' },
+      { name: 'pixel-glitch-transition', label: 'PixelGlitchTransition' },
+    ],
+  },
+  {
+    version: '0.8.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Gran Auditoría Integral pre-1.0 sobre los 78 componentes: directivas SSR/App Router al 100%, API Freeze en .meta.ts, soporte completo de Alto Contraste (forced-colors), limpieza de warnings act(), verificación real de npm pack, guía Tailwind CSS v4 y E2E móvil.',
     highlights: [

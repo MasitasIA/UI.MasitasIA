@@ -10,6 +10,7 @@ export const CATEGORIES = [
   'pixel-art',
   'backgrounds',
   'animations',
+  'transitions',
   'effects',
   'data-viz',
 ] as const;
@@ -22,6 +23,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   'pixel-art': 'Pixel Art',
   backgrounds: 'Backgrounds',
   animations: 'Animations',
+  transitions: 'Transitions',
   effects: 'Effects',
   'data-viz': 'Data Visualization',
 };

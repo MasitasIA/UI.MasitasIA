@@ -7,6 +7,7 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
 
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('.ms-shatter-divider').first()).toBeVisible();
 
     const toggleBtn = page.getByRole('button', { name: /Alternar tema claro u oscuro/i });
     await toggleBtn.click();
@@ -55,6 +56,10 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
     await page.goto('/componentes/pixel-frame');
     await expect(page.getByRole('heading', { name: 'PixelFrame' })).toBeVisible();
     await expect(page.locator('.ms-frame').first()).toBeVisible();
+
+    await page.goto('/componentes/pixel-shatter');
+    await expect(page.getByRole('heading', { name: 'PixelShatter' })).toBeVisible();
+    await expect(page.locator('.ms-shatter-divider').first()).toBeVisible();
   });
 
   test('aplica CSS en vivo en el sandbox de LiveEditor (variables de componente y --ms-px)', async ({
@@ -107,6 +112,7 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
 
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('.ms-shatter-divider').first()).toBeVisible();
 
     // Verificar ausencia de overflow horizontal en viewport móvil
     const hasOverflow = await page.evaluate(

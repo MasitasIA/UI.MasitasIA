@@ -1,6 +1,6 @@
 {
   "name": "@masitasia/ui",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Componentes React con identidad pixel art. Instalalos de a uno con el CLI o usalos como paquete npm.",
   "license": "MIT",
   "type": "module",
@@ -287,6 +287,22 @@
     "./typewriter": {
       "types": "./dist/animations/typewriter/typewriter.d.ts",
       "import": "./dist/animations/typewriter/typewriter.js"
+    },
+    "./pixel-dissolve": {
+      "types": "./dist/transitions/pixel-dissolve/pixel-dissolve.d.ts",
+      "import": "./dist/transitions/pixel-dissolve/pixel-dissolve.js"
+    },
+    "./pixel-glitch-transition": {
+      "types": "./dist/transitions/pixel-glitch-transition/pixel-glitch-transition.d.ts",
+      "import": "./dist/transitions/pixel-glitch-transition/pixel-glitch-transition.js"
+    },
+    "./pixel-shatter": {
+      "types": "./dist/transitions/pixel-shatter/pixel-shatter.d.ts",
+      "import": "./dist/transitions/pixel-shatter/pixel-shatter.js"
+    },
+    "./pixel-wipe": {
+      "types": "./dist/transitions/pixel-wipe/pixel-wipe.d.ts",
+      "import": "./dist/transitions/pixel-wipe/pixel-wipe.js"
     },
     "./click-particles": {
       "types": "./dist/effects/click-particles/click-particles.d.ts",
