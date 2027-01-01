@@ -1,3 +1,5 @@
+'use client';
+
 import { forwardRef, useId, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx';
 import './progress.css';

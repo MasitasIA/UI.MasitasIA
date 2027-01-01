@@ -117,6 +117,16 @@ const V100_RELEASE_GOALS: RoadmapItem[] = [
 
 const COMPLETED_MILESTONES = [
   {
+    version: 'v0.8.0',
+    components: String(CATALOG_ITEMS.length),
+    focus: 'Gran Auditoría Integral pre-1.0: directivas "use client" en los 78 componentes, 25 .meta.ts sincronizados (API Freeze), @media (forced-colors: active) completo, prefers-reduced-motion al 100%, guía Tailwind v4, script verify:pack (tarball .tgz real) y Playwright E2E móvil + escritorio.',
+  },
+  {
+    version: 'v0.7.1',
+    components: String(CATALOG_ITEMS.length),
+    focus: 'Reparación completa del editor CSS en vivo del sandbox, eliminación de franja subpixel en círculos, paddings reactivos a --ms-px, sombra continua en <PixelFrame> y estilos bevel/double.',
+  },
+  {
     version: 'v0.7.0',
     components: String(CATALOG_ITEMS.length),
     focus: 'Motor CSS matemático de 6 formas pixel art (incluyendo pixel-xl, pill y círculos Bresenham 16×16), 5 estilos de borde (solid/bevel/double/dashed/none), cornersScope="all", props nativas en 27 componentes y nuevo <PixelFrame>.',
@@ -191,43 +201,43 @@ export function RoadmapPage() {
         <Flex gap={2} align="center" wrap="wrap">
           <Badge tone="primary">ROADMAP PÚBLICO</Badge>
           <Badge tone="secondary">ACTUAL: v{CATALOG_VERSION}</Badge>
-          <Badge tone="info">PRÓXIMA: v0.8.0 (AUDITORÍA)</Badge>
+          <Badge tone="info">PRÓXIMA: v1.0.0</Badge>
         </Flex>
         <h1 className="docs-h1">Roadmap y pendientes</h1>
         <p className="docs-lead">
-          Con <strong>v{CATALOG_VERSION}</strong> quedó completada la expansión del sistema de
-          bordes redondeados, estilos de contorno y círculos Pixel Art (<strong>{CATALOG_ITEMS.length} componentes</strong>).
-          La versión <strong>v0.8.0</strong> será una{' '}
-          <strong>gran auditoría integral para corregir errores, pulir accesibilidad y congelar la API</strong>{' '}
-          antes de publicar <strong>MasitasUI v1.0.0</strong>.
+          Con <strong>v{CATALOG_VERSION}</strong> quedó completada la{' '}
+          <strong>Gran Auditoría Integral</strong> sobre los{' '}
+          <strong>{CATALOG_ITEMS.length} componentes</strong>, accesibilidad WCAG 2.2 AA +{' '}
+          <code>forced-colors</code>, congelamiento de API y verificación de empaquetado npm. El
+          próximo hito es el lanzamiento oficial de <strong>MasitasUI v1.0.0</strong>.
         </p>
       </Stack>
 
       <Grid columns={3} gap={4}>
         <StatCard
           corners="pixel"
-          label="COMPONENTES PUBLICADOS"
+          label="COMPONENTES AUDITADOS"
           value={String(CATALOG_ITEMS.length)}
-          delta={`v${CATALOG_VERSION} estable`}
+          delta={`v${CATALOG_VERSION} verificado`}
           trend="up"
           hint="7 categorías + 4 blocks CLI"
           icon={<PixelIcon name="check" size={18} />}
         />
         <StatCard
           corners="pixel"
-          label="FOCO PRINCIPAL v0.8.0"
-          value={String(V080_AUDIT_FOCUS.length)}
-          delta="Gran Auditoría"
+          label="AUDITORÍA v0.8.0"
+          value={`${V080_AUDIT_FOCUS.length}/${V080_AUDIT_FOCUS.length}`}
+          delta="Completada"
           trend="up"
-          hint="Bugs, API Freeze, A11y y Empaquetado"
+          hint="Bugs, API Freeze, A11y y npm pack"
           icon={<PixelIcon name="sparkles" size={18} />}
         />
         <StatCard
           corners="pixel"
-          label="META SIGUIENTE"
+          label="PRÓXIMO LANZAMIENTO"
           value="v1.0.0"
           delta={`${completedCount} versiones previas`}
-          hint="Primer lanzamiento estable público"
+          hint="Primera versión estable en npm"
           icon={<PixelIcon name="star" size={18} />}
         />
       </Grid>
@@ -236,24 +246,24 @@ export function RoadmapPage() {
         <Stack gap={3}>
           <Progress
             value={completedCount}
-            max={completedCount + 2}
-            label={`Avance rumbo a v1.0.0 (${completedCount} de ${completedCount + 2} hitos completados)`}
+            max={completedCount + 1}
+            label={`Avance rumbo a v1.0.0 (${completedCount} de ${completedCount + 1} hitos completados)`}
             showValue
             segmented
             tone="primary"
           />
-          <Alert corners="pixel" tone="info" title="Próximo paso: v0.8.0 — Gran Auditoría Integral">
-            Antes de publicar <code>1.0.0</code>, todo el esfuerzo de <code>v0.8.0</code> estará
-            concentrado en detectar y corregir errores reales, eliminar warnings, validar el
-            empaquetado npm/CLI y asegurar la consistencia total de la API.
+          <Alert corners="pixel" tone="success" title="Auditoría v0.8.0 completada — listo para v1.0.0">
+            Los 78 componentes, el empaquetado <code>npm pack</code>, el soporte{' '}
+            <code>forced-colors</code>, el editor CSS en vivo y la suite Playwright (escritorio +
+            móvil) quedaron verificados para dar el salto a <code>v1.0.0</code>.
           </Alert>
         </Stack>
       </PixelPanel>
 
-      <Tabs defaultValue="v080">
+      <Tabs defaultValue="v100">
         <TabList aria-label="Etapas del roadmap">
-          <Tab value="v080">v0.8.0 · Gran Auditoría ({V080_AUDIT_FOCUS.length})</Tab>
           <Tab value="v100">v1.0.0 · Lanzamiento ({V100_RELEASE_GOALS.length})</Tab>
+          <Tab value="v080">v0.8.0 · Auditoría completada ({V080_AUDIT_FOCUS.length})</Tab>
           <Tab value="done">Hitos entregados ({COMPLETED_MILESTONES.length})</Tab>
         </TabList>
 

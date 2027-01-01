@@ -15,6 +15,16 @@ export default defineItem({
         { name: 'invalid', type: 'boolean', default: 'false', description: 'Estado visual y semántico de error.' },
         { name: 'leftAddon', type: 'ReactNode', description: 'Icono o prefijo dentro del campo.' },
         { name: 'rightAddon', type: 'ReactNode', description: 'Icono o sufijo dentro del campo.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

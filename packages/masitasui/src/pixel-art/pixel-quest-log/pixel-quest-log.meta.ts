@@ -19,6 +19,16 @@ export default defineItem({
         { name: 'onSelectQuest', type: '(quest: PixelQuest) => void', description: 'Se dispara al cambiar de misión.' },
         { name: 'onToggleObjective', type: '(questId: string, objectiveId: string, nextCompleted: boolean) => void', description: 'Permite marcar/desmarcar objetivos en misiones activas.' },
         { name: 'showFilters', type: 'boolean', default: 'true', description: 'Muestra filtros rápidos por estado.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

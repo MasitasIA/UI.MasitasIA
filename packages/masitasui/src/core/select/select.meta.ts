@@ -15,6 +15,16 @@ export default defineItem({
         { name: 'placeholder', type: 'string', description: 'Opción inicial deshabilitada.' },
         { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Altura del control.' },
         { name: 'invalid', type: 'boolean', default: 'false', description: 'Estado de error.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

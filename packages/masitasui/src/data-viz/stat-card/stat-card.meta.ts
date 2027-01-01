@@ -16,6 +16,16 @@ export default defineItem({
         { name: 'delta', type: 'string', description: 'Variación porcentual o numérica.' },
         { name: 'trend', type: "'up' | 'down' | 'neutral'", default: "'neutral'", description: 'Dirección de la tendencia.' },
         { name: 'hint', type: 'ReactNode', description: 'Periodo o aclaración.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

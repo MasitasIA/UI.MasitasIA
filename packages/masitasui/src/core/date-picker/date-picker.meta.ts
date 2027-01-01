@@ -24,6 +24,16 @@ export default defineItem({
         { name: 'locale', type: 'string', default: "'es-ES'", description: 'Idioma regional para nombres de meses, días y primer día de la semana.' },
         { name: 'firstDayOfWeek', type: '0 | 1', description: 'Sobrescribe el primer día de la semana (0 = domingo, 1 = lunes).' },
         { name: 'onInvalid', type: '(reason: string) => void', description: 'Notifica props con fechas inexistentes o rangos invertidos.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

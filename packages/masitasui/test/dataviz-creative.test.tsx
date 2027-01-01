@@ -74,9 +74,9 @@ describe('Data Viz & Creative Catalog', () => {
         <PixelBackground variant="grid">Fondo</PixelBackground>
         <Starfield>Estrellas</Starfield>
         <DitherGradient>Tramado</DitherGradient>
-        <Typewriter text="Hola mundo" />
+        <Typewriter text="Hola mundo" speed={0} />
         <PixelReveal>Revelado</PixelReveal>
-        <CountUp to={100} />
+        <CountUp to={100} duration={0} />
         <CRTScanlines>CRT</CRTScanlines>
         <GlitchText text="Glitch" />
         <ClickParticles>

@@ -15,6 +15,16 @@ export default defineItem({
         { name: 'src', type: 'string', description: 'URL de imagen opcional con fallback a iniciales.' },
         { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: 'Tamaño del marco.' },
         { name: 'status', type: "'online' | 'busy' | 'away' | 'offline'", description: 'Indicador de presencia.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

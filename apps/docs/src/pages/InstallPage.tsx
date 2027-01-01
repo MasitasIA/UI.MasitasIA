@@ -289,6 +289,31 @@ import { Starfield } from '${masitasConfig.packageName}/starfield';`}
         </Table>
       </Stack>
 
+      <Divider variant="dashed" label="CONVIVENCIA CON TAILWIND CSS V4" />
+
+      <Stack gap={3}>
+        <p className="docs-lead">
+          MasitasUI encapsula todos sus estilos en <code>@layer masitas</code>. Si usás{' '}
+          <strong>Tailwind CSS v4</strong>, solo tenés que declarar el orden de capas al inicio de
+          tu hoja global para que las utilidades de Tailwind (<code>p-4</code>,{' '}
+          <code>w-full</code>, <code>mt-6</code>) siempre ganen sin conflictos ni{' '}
+          <code>!important</code>:
+        </p>
+        <CodeBlock
+          label="APP.CSS (TAILWIND V4 + MASITASUI)"
+          code={`/* 1. Declarar el orden de capas: theme/base -> masitas -> components -> utilities */
+@layer theme, base, masitas, components, utilities;
+
+/* 2. Importar Tailwind v4 y los tokens de MasitasUI */
+@import "tailwindcss";
+@import "@masitasia/ui/tokens.css";
+/* Si usás el CLI: @import "./styles/masitas/tokens.css"; */
+
+/* 3. Tus overrides opcionales (de /temas o CLI masitasui theme) */
+/* @import "./styles/masitas/tokens.override.css"; */`}
+        />
+      </Stack>
+
       <Divider variant="dashed" label="CONFIGURACIÓN MASITAS.JSON" />
 
       <CodeBlock

@@ -29,8 +29,8 @@ describe('v0.5.0 — Bloque A (TreeView, Stepper, PixelQuestLog, PixelCraftingGr
       />,
     );
 
-    const firstItem = screen.getByRole('treeitem', { name: /Carpeta Lazy/i });
-    firstItem.focus();
+    await user.tab();
+    expect(screen.getByRole('treeitem', { name: /Carpeta Lazy/i })).toHaveFocus();
     await user.keyboard('{ArrowRight}');
     await waitFor(() => expect(onLoad).toHaveBeenCalledTimes(1));
     expect(await screen.findByRole('treeitem', { name: /archivo-lazy\.tsx/i })).toBeVisible();

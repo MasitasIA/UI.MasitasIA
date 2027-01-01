@@ -18,6 +18,7 @@
     "test:watch": "vitest",
     "test:e2e": "tsx scripts/e2e-install.ts",
     "test:browser": "playwright test --project=chromium",
+    "verify:pack": "tsx scripts/verify-pack.ts",
     "typecheck": "tsc -p packages/masitasui/tsconfig.json --noEmit && tsc -p packages/masitasui/cli/tsconfig.json --noEmit && tsc -p apps/docs/tsconfig.json --noEmit && tsc -p scripts/tsconfig.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",

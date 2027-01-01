@@ -1,3 +1,5 @@
+'use client';
+
 import { useId, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx';
 import './dither-gradient.css';

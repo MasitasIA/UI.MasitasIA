@@ -25,4 +25,11 @@
       transform: translate(var(--ms-part-dx), var(--ms-part-dy)) scale(0.5);
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-particles__dot {
+      animation: none;
+      opacity: 0;
+    }
+  }
 }

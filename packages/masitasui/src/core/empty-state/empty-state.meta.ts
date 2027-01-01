@@ -20,6 +20,16 @@ export default defineItem({
         { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Espaciado interno.' },
         { name: 'tone', type: "'neutral' | 'primary' | 'info'", default: "'neutral'", description: 'Tono visual del icono.' },
         { name: 'dashed', type: 'boolean', default: 'true', description: 'Usa borde pixelado discontinuo.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

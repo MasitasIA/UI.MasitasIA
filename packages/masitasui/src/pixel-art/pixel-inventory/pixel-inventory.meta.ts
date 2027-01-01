@@ -26,6 +26,16 @@ export default defineItem({
         { name: 'onMoveItem', type: '(from, to, nextItems) => void', description: 'Evento al mover o apilar entre casillas.' },
         { name: 'onUseItem', type: '(item, slotIndex) => void', description: 'Evento al usar el objeto activo.' },
         { name: 'onRemoveItem', type: '(item, slotIndex) => void', description: 'Evento al eliminar un objeto.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

@@ -26,4 +26,5 @@ walk(srcRoot);
 const rootLicense = resolve(process.cwd(), '../../LICENSE');
 if (existsSync(rootLicense)) {
   copyFileSync(rootLicense, join(distRoot, 'LICENSE'));
+  copyFileSync(rootLicense, resolve(process.cwd(), 'LICENSE'));
 }

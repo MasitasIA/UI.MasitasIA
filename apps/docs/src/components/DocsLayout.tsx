@@ -159,7 +159,7 @@ export function DocsLayout({
         <SidebarItem
           active={location.pathname === '/roadmap'}
           icon={<PixelIcon name="arrow-right" size={14} />}
-          badge={<span className="docs-sidebar-ver">v0.8.0</span>}
+          badge={<span className="docs-sidebar-ver">v1.0.0</span>}
           onClick={() => goTo('/roadmap')}
         >
           Roadmap

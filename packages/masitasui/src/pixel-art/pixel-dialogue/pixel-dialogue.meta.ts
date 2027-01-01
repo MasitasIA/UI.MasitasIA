@@ -31,6 +31,16 @@ export default defineItem({
         { name: 'showPauseButton', type: 'boolean', default: 'false', description: 'Muestra botón accesible para pausar o reanudar.' },
         { name: 'onPauseChange', type: '(paused: boolean) => void', description: 'Callback al cambiar el estado de pausa.' },
         { name: 'onNext', type: '() => void', description: 'Callback al pulsar Continuar.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

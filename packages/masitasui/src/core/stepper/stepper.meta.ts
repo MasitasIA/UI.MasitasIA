@@ -20,6 +20,16 @@ export default defineItem({
         { name: 'linear', type: 'boolean', default: 'false', description: 'Impide saltar hacia adelante más allá del paso inmediato siguiente.' },
         { name: 'clickable', type: 'boolean', default: 'true', description: 'Permite hacer clic en los pasos habilitados.' },
         { name: 'label', type: 'string', default: "'Progreso de pasos'", description: 'Etiqueta accesible del contenedor nav.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

@@ -939,8 +939,8 @@
 
   /* 1. Bevel 3D retro (luz arriba/izquierda + sombra abajo/derecha estilo 16-bit) */
   .ms-border-bevel.ms-border-bevel.ms-border-bevel {
-    border-top-color: color-mix(in srgb, var(--ms-corner-border, var(--ms-color-border)) 55%, white);
-    border-left-color: color-mix(in srgb, var(--ms-corner-border, var(--ms-color-border)) 55%, white);
+    border-top-color: color-mix(in oklab, var(--ms-corner-border, var(--ms-color-border)) 55%, white);
+    border-left-color: color-mix(in oklab, var(--ms-corner-border, var(--ms-color-border)) 55%, white);
     box-shadow:
       inset calc(var(--ms-px) * 2) calc(var(--ms-px) * 2) 0 0 rgb(255 255 255 / 0.55),
       inset calc(var(--ms-px) * -2) calc(var(--ms-px) * -2) 0 0 rgb(0 0 0 / 0.34),
@@ -962,7 +962,7 @@
     background-color: transparent;
     background-image: linear-gradient(
       135deg,
-      color-mix(in srgb, var(--ms-corner-border, var(--ms-color-border)) 48%, white) 0% 49.5%,
+      color-mix(in oklab, var(--ms-corner-border, var(--ms-color-border)) 48%, white) 0% 49.5%,
       var(--ms-corner-border, var(--ms-color-border)) 50.5% 100%
     );
   }
@@ -1018,5 +1018,74 @@
   .ms-upload.ms-border-none > .ms-upload__zone::after,
   [data-corners]:not([data-corners='sharp']) .ms-border-none.ms-border-none:not(.ms-corners-sharp)::after {
     display: none;
+  }
+
+  /* =========================================================================
+     Modo Alto Contraste del sistema (Windows High Contrast / forced-colors)
+     Mapea tokens a system colors, restaura bordes nativos sobre clip-path,
+     preserva indicadores de foco Highlight y garantiza contraste en SVG.
+     ========================================================================= */
+  @media (forced-colors: active) {
+    :root,
+    [data-theme] {
+      --ms-color-bg: Canvas;
+      --ms-color-bg-subtle: Canvas;
+      --ms-color-surface: Canvas;
+      --ms-color-surface-elevated: Canvas;
+      --ms-color-surface-sunken: Canvas;
+      --ms-color-text: CanvasText;
+      --ms-color-text-muted: GrayText;
+      --ms-color-text-subtle: GrayText;
+      --ms-color-border: CanvasText;
+      --ms-color-border-muted: GrayText;
+      --ms-color-shadow: CanvasText;
+      --ms-color-focus: Highlight;
+      --ms-color-primary: Highlight;
+      --ms-color-primary-hover: Highlight;
+      --ms-color-primary-active: Highlight;
+      --ms-color-primary-contrast: HighlightText;
+      --ms-color-primary-subtle: Canvas;
+      --ms-color-primary-text: LinkText;
+      --ms-color-secondary: ButtonFace;
+      --ms-color-secondary-contrast: ButtonText;
+      --ms-color-accent: Highlight;
+      --ms-color-accent-contrast: HighlightText;
+      --ms-color-neutral: ButtonFace;
+      --ms-color-neutral-contrast: ButtonText;
+      --ms-color-danger: Mark;
+      --ms-color-danger-contrast: MarkText;
+    }
+
+    :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle),
+    [data-corners]:not([data-corners='sharp']) :is(.ms-btn, .ms-icon-btn):not(.ms-corners-sharp),
+    [data-corners-scope='all'][data-corners]:not([data-corners='sharp']) [class*='ms-']:not(.ms-corners-sharp) {
+      clip-path: none;
+      border: var(--ms-border-width) solid ButtonText;
+    }
+
+    :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle)::after,
+    [data-corners]:not([data-corners='sharp']) :is(.ms-btn, .ms-icon-btn):not(.ms-corners-sharp)::after,
+    [data-corners-scope='all'][data-corners]:not([data-corners='sharp']) [class*='ms-']:not(.ms-corners-sharp)::after {
+      display: none;
+    }
+
+    :is(.ms-btn, .ms-icon-btn, .ms-input-wrap, .ms-select-wrap, .ms-textarea-wrap, .ms-badge, .ms-card, .ms-panel, .ms-frame, .ms-modal, .ms-drawer) {
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    :is(.ms-progress__fill, .ms-switch__thumb, .ms-checkbox__box[data-checked='true'], .ms-radio__dot) {
+      background-color: Highlight;
+      border: 1px solid ButtonText;
+    }
+
+    :is(.ms-chart-svg, .ms-donut__svg, .ms-pie__svg, .ms-gauge__svg, .ms-area__svg, .ms-funnel__svg, .ms-radar__svg) :is(path, rect, circle, polygon, line) {
+      stroke: CanvasText;
+    }
   }
 }

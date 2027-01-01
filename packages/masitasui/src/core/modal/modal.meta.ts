@@ -17,6 +17,16 @@ export default defineItem({
         { name: 'description', type: 'ReactNode', description: 'Subtítulo enlazado con aria-describedby.' },
         { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Ancho máximo del diálogo.' },
         { name: 'closeOnBackdrop', type: 'boolean', default: 'true', description: 'Habilita cierre al pulsar fuera del cuadro.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

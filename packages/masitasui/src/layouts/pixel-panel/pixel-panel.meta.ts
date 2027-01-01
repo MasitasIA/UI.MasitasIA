@@ -16,6 +16,16 @@ export default defineItem({
         { name: 'shadow', type: "'none' | 'sm' | 'md' | 'lg'", default: "'md'", description: 'Profundidad de sombra dura.' },
         { name: 'notched', type: 'boolean', default: 'false', description: 'Esquinas escalonadas mediante box-shadow multicapa.' },
         { name: 'rivets', type: 'boolean', default: 'false', description: 'Remaches pixelados en las cuatro esquinas.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

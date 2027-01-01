@@ -1,6 +1,6 @@
 # AGENTS.md — Guía de ingeniería para MasitasUI (`@masitasia/ui`)
 
-Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA** (estado actual: **v0.7.1**, **78 componentes** + **4 blocks CLI**).
+Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA** (estado actual: **v0.8.0**, **78 componentes** + **4 blocks CLI**).
 
 ---
 
@@ -21,7 +21,7 @@ masitasui/
 ├─ masitas.config.ts              # Configuración única centralizada
 ├─ playwright.config.ts           # Pruebas E2E en navegador real (Chromium por defecto)
 ├─ wrangler.jsonc                 # Deploy en Cloudflare Workers (Static Assets)
-├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (0.1.0 – 0.7.0)
+├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (0.1.0 – 0.7.1)
 ├─ e2e/                           # Suite Playwright E2E sobre la web de docs
 ├─ packages/masitasui/
 │  ├─ src/
@@ -134,8 +134,9 @@ npm run validate    # Verifica grafo del registry sin ciclos ni barrels
 npm run typecheck   # Verifica los 4 tsconfig (lib, cli, docs, scripts)
 npm run lint        # ESLint estricto (incluye reglas de React Hooks v7)
 npm test            # Vitest: unitarios, integración CLI, seguridad, a11y axe, teclado y SSR
-npm run test:e2e    # Instalación real CLI (TS con tsc --noEmit + JS con CSS concentrado)
-npm run test:browser # Playwright E2E en navegador real (Chromium)
+npm run test:e2e     # Instalación real CLI (TS con tsc --noEmit + JS con CSS concentrado)
+npm run test:browser # Playwright E2E en navegador real (Chromium escritorio + móvil)
+npm run verify:pack  # Smoke test del tarball real `npm pack` de @masitasia/ui + CLI
 ```
 
 - **Producción**: desplegado en **Cloudflare Workers** (`ui-masitasia`, dominio `https://ui.masitasia.com.ar/`), conectado automáticamente a la rama `main` de `MasitasIA/UI.MasitasIA` (`npm run build:docs` → `npx wrangler deploy`).

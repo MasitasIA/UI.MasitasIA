@@ -22,10 +22,24 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '0.7.1',
+    version: '0.8.0',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Gran Auditoría Integral pre-1.0 sobre los 78 componentes: directivas SSR/App Router al 100%, API Freeze en .meta.ts, soporte completo de Alto Contraste (forced-colors), limpieza de warnings act(), verificación real de npm pack, guía Tailwind CSS v4 y E2E móvil.',
+    highlights: [
+      'Auditoría estática y SSR de los 78 componentes: se agregó directiva "use client" faltante en DitherGradient, Progress y Table, se añadió prefers-reduced-motion en ClickParticles y se eliminaron warnings act() en las suites Vitest.',
+      'Congelamiento de API (API Freeze): se sincronizaron las props corners y borderStyle en los 25 archivos .meta.ts restantes y se incorporó la suite v080-audit.test.tsx como guardia anti-regresión.',
+      'Accesibilidad WCAG 2.2 AA + modo Alto Contraste completo (@media (forced-colors: active)) en tokens.css con system colors (Canvas, CanvasText, ButtonText, Highlight), fallback de bordes nativos sobre clip-path, contornos SVG visibles y color-mix(in oklab, ...) en bevel.',
+      'Empaquetado npm y ecosistema: LICENSE incluido en la raíz del paquete, nuevo script `npm run verify:pack` (valida el tarball .tgz real y el binario CLI), guía de convivencia con Tailwind CSS v4 en /instalacion y nueva prueba Playwright E2E móvil (390×844).',
+    ],
+  },
+  {
+    version: '0.7.1',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Corrección integral del editor CSS en vivo del sandbox en todos los componentes + ajustes visuales de círculos pixel art, paddings reactivos en --ms-px altos, sombra continua en <PixelFrame> y estilos bevel/double.',
     highlights: [

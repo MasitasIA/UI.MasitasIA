@@ -5,6 +5,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmdirSync,
   unlinkSync,
   writeFileSync,
@@ -317,7 +318,7 @@ Uso:
   npx @masitasia/ui add --block <bloque>
   npx @masitasia/ui block list [--json]
   npx @masitasia/ui block add <bloque...> [opciones]
-  npx @masitasia/ui theme [--preset <id>] [--px <2|3|4>] [--corners <sharp|pixel|pixel-lg>]
+  npx @masitasia/ui theme [--preset <id>] [--px <2|3|4>] [--corners <sharp|pixel|pixel-lg|pixel-xl|pill|circle>]
   npx @masitasia/ui theme --list
   npx @masitasia/ui update <componente...> | --all [opciones]
   npx @masitasia/ui remove <componente...> [--force] [--dry-run]
@@ -1255,9 +1256,12 @@ export async function runCli(argv = process.argv.slice(2), io: CliIo = defaultIo
 
 const invokedDirectly = (() => {
   try {
-    const self = resolve(fileURLToPath(import.meta.url));
-    const entry = process.argv[1] ? resolve(process.argv[1]) : '';
-    return self === entry;
+    if (!process.argv[1]) return false;
+    const normalize = (p: string) => {
+      const real = existsSync(p) ? realpathSync(p) : resolve(p);
+      return process.platform === 'win32' ? real.toLowerCase() : real;
+    };
+    return normalize(fileURLToPath(import.meta.url)) === normalize(process.argv[1]);
   } catch {
     return false;
   }

@@ -14,6 +14,16 @@ export default defineItem({
         { name: 'tone', type: "'info' | 'success' | 'warning' | 'danger'", default: "'info'", description: 'Severidad del aviso.' },
         { name: 'title', type: 'ReactNode', description: 'Encabezado en fuente pixel.' },
         { name: 'onDismiss', type: '() => void', description: 'Muestra botón de cierre accesible.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

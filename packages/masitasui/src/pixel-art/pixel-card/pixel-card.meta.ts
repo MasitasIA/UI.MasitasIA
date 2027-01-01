@@ -16,6 +16,16 @@ export default defineItem({
         { name: 'rarity', type: "'common' | 'rare' | 'epic' | 'legendary'", default: "'rare'", description: 'Define el color de acento superior e insignia.' },
         { name: 'spotlight', type: 'boolean', default: 'true', description: 'Activa el resplandor interactivo bajo el cursor.' },
         { name: 'artwork', type: 'ReactNode', description: 'Área central para sprite o icono.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

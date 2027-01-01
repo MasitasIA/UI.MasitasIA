@@ -16,6 +16,16 @@ export default defineItem({
         { name: 'legend', type: 'readonly ChartLegendItem[]', description: 'Ítems { label, color } en el pie.' },
         { name: 'loading', type: 'boolean', default: 'false', description: 'Muestra Spinner centrado.' },
         { name: 'empty', type: 'boolean', default: 'false', description: 'Muestra estado sin datos.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
     {

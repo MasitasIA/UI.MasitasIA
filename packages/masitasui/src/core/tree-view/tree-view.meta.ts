@@ -22,6 +22,16 @@ export default defineItem({
         { name: 'onExpandedIdsChange', type: '(ids: string[]) => void', description: 'Callback al expandir o colapsar.' },
         { name: 'onLoadChildren', type: '(node: TreeNode) => Promise<readonly TreeNode[]>', description: 'Cargador asíncrono bajo demanda para nodos con hasChildren.' },
         { name: 'label', type: 'string', default: "'Árbol de elementos'", description: 'Etiqueta accesible del árbol.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

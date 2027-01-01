@@ -20,6 +20,16 @@ export default defineItem({
         { name: 'description', type: 'ReactNode', description: 'Descripción opcional enlazada con aria-describedby.' },
         { name: 'footer', type: 'ReactNode', description: 'Pie fijo para acciones.' },
         { name: 'closeOnBackdrop', type: 'boolean', default: 'true', description: 'Permite cerrar pulsando fuera.' },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Geometría pixel art de las esquinas.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
+        },
       ],
     },
   ],

@@ -45,12 +45,12 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
     await expect(page.getByText('MODO OSCURO', { exact: true })).toBeVisible();
   });
 
-  test('muestra el roadmap con foco v0.8.0 y carga componentes como PixelFrame', async ({
+  test('muestra el roadmap con foco v1.0.0 y carga componentes como PixelFrame', async ({
     page,
   }) => {
     await page.goto('/roadmap');
     await expect(page.getByRole('heading', { name: /Roadmap y pendientes/i })).toBeVisible();
-    await expect(page.locator('main').getByText('PRÓXIMA: v0.8.0 (AUDITORÍA)')).toBeVisible();
+    await expect(page.locator('main').getByText('PRÓXIMA: v1.0.0')).toBeVisible();
 
     await page.goto('/componentes/pixel-frame');
     await expect(page.getByRole('heading', { name: 'PixelFrame' })).toBeVisible();
@@ -97,5 +97,30 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
     await expect
       .poll(() => firstAvatar.evaluate((el) => getComputedStyle(el).borderTopColor))
       .toBe('rgb(76, 29, 149)');
+  });
+
+  test('móvil (390x844): menú hamburguesa único, Drawer funcional y sin overflow horizontal', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    // Verificar ausencia de overflow horizontal en viewport móvil
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(hasOverflow).toBe(false);
+
+    // Un único botón de menú móvil visible que abre el Drawer de navegación
+    const menuBtn = page.getByRole('button', { name: /Abrir menú lateral/i });
+    await expect(menuBtn).toBeVisible();
+    await menuBtn.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    await context.close();
   });
 });
