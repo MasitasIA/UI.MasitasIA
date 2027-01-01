@@ -117,8 +117,13 @@ const V100_RELEASE_GOALS: RoadmapItem[] = [
 
 const COMPLETED_MILESTONES = [
   {
-    version: 'v0.9.0',
+    version: 'v1.0.0',
     components: String(CATALOG_ITEMS.length),
+    focus: 'Lanzamiento oficial estable en npm (@masitasia/ui) con garantía SemVer 1.x, 82 componentes en 8 categorías, 4 blocks CLI, 91 rutas SEO y suite completa Vitest + Playwright.',
+  },
+  {
+    version: 'v0.9.0',
+    components: '82',
     focus: 'Nueva categoría Transitions (8 categorías, 82 componentes): PixelShatter (agrietamiento y desintegración en bloques 2×2/4×4/8×8 con gravedad/dispersión), PixelDissolve (Bayer 4×4/8×8), PixelWipe (6 modos incluyendo iris circular) y PixelGlitchTransition (scanlines + RGB).',
   },
   {
@@ -206,31 +211,30 @@ export function RoadmapPage() {
         <Flex gap={2} align="center" wrap="wrap">
           <Badge tone="primary">ROADMAP PÚBLICO</Badge>
           <Badge tone="secondary">ACTUAL: v{CATALOG_VERSION}</Badge>
-          <Badge tone="info">PRÓXIMA: v1.0.0</Badge>
+          <Badge tone="info">ESTABLE · SERIE 1.x</Badge>
         </Flex>
         <h1 className="docs-h1">Roadmap y pendientes</h1>
         <p className="docs-lead">
-          Con <strong>v{CATALOG_VERSION}</strong> quedó completada la{' '}
-          <strong>Gran Auditoría Integral</strong> sobre los{' '}
-          <strong>{CATALOG_ITEMS.length} componentes</strong>, accesibilidad WCAG 2.2 AA +{' '}
-          <code>forced-colors</code>, congelamiento de API y verificación de empaquetado npm. El
-          próximo hito es el lanzamiento oficial de <strong>MasitasUI v1.0.0</strong>.
+          <strong>MasitasUI v{CATALOG_VERSION}</strong> ya es una versión estable pública con{' '}
+          <strong>{CATALOG_ITEMS.length} componentes</strong> en 8 categorías, garantía SemVer 1.x,
+          accesibilidad WCAG 2.2 AA + <code>forced-colors</code>, CLI completo y empaquetado npm
+          verificado.
         </p>
       </Stack>
 
       <Grid columns={3} gap={4}>
         <StatCard
           corners="pixel"
-          label="COMPONENTES AUDITADOS"
+          label="COMPONENTES ESTABLES"
           value={String(CATALOG_ITEMS.length)}
-          delta={`v${CATALOG_VERSION} verificado`}
+          delta={`v${CATALOG_VERSION} SemVer`}
           trend="up"
-          hint="7 categorías + 4 blocks CLI"
+          hint="8 categorías + 4 blocks CLI"
           icon={<PixelIcon name="check" size={18} />}
         />
         <StatCard
           corners="pixel"
-          label="AUDITORÍA v0.8.0"
+          label="AUDITORÍA PRE-1.0"
           value={`${V080_AUDIT_FOCUS.length}/${V080_AUDIT_FOCUS.length}`}
           delta="Completada"
           trend="up"
@@ -239,37 +243,37 @@ export function RoadmapPage() {
         />
         <StatCard
           corners="pixel"
-          label="PRÓXIMO LANZAMIENTO"
-          value="v1.0.0"
-          delta={`${completedCount} versiones previas`}
-          hint="Primera versión estable en npm"
+          label="VERSIÓN ACTUAL"
+          value={`v${CATALOG_VERSION}`}
+          delta={`${completedCount} hitos entregados`}
+          hint="Lanzamiento oficial en npm"
           icon={<PixelIcon name="star" size={18} />}
         />
       </Grid>
 
-      <PixelPanel corners="pixel" title="PROGRESO RUMBO A v1.0.0">
+      <PixelPanel corners="pixel" title="ESTADO DE LA SERIE 1.x">
         <Stack gap={3}>
           <Progress
             value={completedCount}
-            max={completedCount + 1}
-            label={`Avance rumbo a v1.0.0 (${completedCount} de ${completedCount + 1} hitos completados)`}
+            max={completedCount}
+            label={`Hoja de ruta hacia v1.0.0 completada (${completedCount} de ${completedCount} hitos)`}
             showValue
             segmented
             tone="primary"
           />
-          <Alert corners="pixel" tone="success" title="Auditoría v0.8.0 completada — listo para v1.0.0">
-            Los 78 componentes, el empaquetado <code>npm pack</code>, el soporte{' '}
+          <Alert corners="pixel" tone="success" title="MasitasUI v1.0.0 lanzada">
+            Los {CATALOG_ITEMS.length} componentes, el empaquetado <code>npm pack</code>, el soporte{' '}
             <code>forced-colors</code>, el editor CSS en vivo y la suite Playwright (escritorio +
-            móvil) quedaron verificados para dar el salto a <code>v1.0.0</code>.
+            móvil) están verificados bajo garantía SemVer 1.x.
           </Alert>
         </Stack>
       </PixelPanel>
 
-      <Tabs defaultValue="v100">
+      <Tabs defaultValue="done">
         <TabList aria-label="Etapas del roadmap">
+          <Tab value="done">Hitos entregados ({COMPLETED_MILESTONES.length})</Tab>
           <Tab value="v100">v1.0.0 · Lanzamiento ({V100_RELEASE_GOALS.length})</Tab>
           <Tab value="v080">v0.8.0 · Auditoría completada ({V080_AUDIT_FOCUS.length})</Tab>
-          <Tab value="done">Hitos entregados ({COMPLETED_MILESTONES.length})</Tab>
         </TabList>
 
         <TabPanel value="v080">

@@ -22,10 +22,24 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '0.9.0',
+    version: '1.0.0',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Lanzamiento oficial estable de MasitasUI (@masitasia/ui v1.0.0): 82 componentes en 8 categorías, 4 blocks CLI, garantía de estabilidad SemVer 1.x, cero dependencias de runtime y documentación interactiva en producción.',
+    highlights: [
+      'API estable congelada (SemVer 1.x) sobre 82 componentes en 8 categorías (Core UI, Layouts, Pixel Art, Backgrounds, Animations, Transitions, Effects y Data Visualization) + 4 blocks CLI.',
+      'Distribución dual verificada: CLI `npx @masitasia/ui` (init, add, block, theme, update, remove, doctor, list, diff) apuntando al registry público inmutable + paquete npm `@masitasia/ui` con exports individuales y tree-shaking.',
+      'Sistema de diseño 100% CSS puro en `@layer masitas` (compatible con Tailwind CSS v4), modo claro/oscuro automático, soporte completo `@media (forced-colors: active)`, 6 geometrías pixel art (incluyendo cápsulas y círculos) y 5 estilos de borde.',
+      'Accesibilidad WCAG 2.2 AA verificada con vitest-axe, navegación por teclado WAI-ARIA, SSR/Next.js App Router (`"use client"` en todos los componentes interactivos), 117 tests Vitest y E2E en Chromium (escritorio + móvil).',
+    ],
+  },
+  {
+    version: '0.9.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Nueva categoría dedicada Transitions (82 componentes en 8 categorías): 4 componentes de transición Pixel Art en modo dual (revelar/ocultar o escena A → escena B) con física de bloques, tramado Bayer, barrido/iris y glitch.',
     highlights: [

@@ -46,12 +46,12 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
     await expect(page.getByText('MODO OSCURO', { exact: true })).toBeVisible();
   });
 
-  test('muestra el roadmap con foco v1.0.0 y carga componentes como PixelFrame', async ({
+  test('muestra el roadmap con v1.0.0 estable y carga componentes como PixelFrame', async ({
     page,
   }) => {
     await page.goto('/roadmap');
     await expect(page.getByRole('heading', { name: /Roadmap y pendientes/i })).toBeVisible();
-    await expect(page.locator('main').getByText('PRÓXIMA: v1.0.0')).toBeVisible();
+    await expect(page.locator('main').getByText('ESTABLE · SERIE 1.x')).toBeVisible();
 
     await page.goto('/componentes/pixel-frame');
     await expect(page.getByRole('heading', { name: 'PixelFrame' })).toBeVisible();
