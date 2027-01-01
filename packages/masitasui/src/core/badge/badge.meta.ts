@@ -52,5 +52,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Tonos y variantes' }],
+  a11y: [
+    "Combina color, borde e icono/texto con contraste WCAG AA sin depender únicamente del matiz.",
+    "Al usarse como contador dinámico, podés asociarlo con aria-describedby al elemento principal.",
+  ],
   keywords: ['tag', 'chip', 'status', 'pill'],
 });

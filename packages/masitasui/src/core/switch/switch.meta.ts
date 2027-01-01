@@ -32,5 +32,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Interruptores de configuración' }],
+  a11y: [
+    "Implementa <input type=\"checkbox\" role=\"switch\"> nativo operable con Espacio y clic sobre su etiqueta.",
+    "Comunica el cambio de estado visualmente por posición y relleno, no únicamente por color.",
+  ],
   keywords: ['toggle', 'lever', 'on-off'],
 });

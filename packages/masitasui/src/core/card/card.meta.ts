@@ -48,5 +48,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Tarjeta completa con acciones' }],
+  a11y: [
+    "Usa estructura semántica clara y preserva el orden lógico de encabezados dentro de CardHeader.",
+    "Si la tarjeta completa contiene acciones, preferí botones o enlaces explícitos en CardFooter.",
+  ],
   keywords: ['panel', 'box', 'container'],
 });

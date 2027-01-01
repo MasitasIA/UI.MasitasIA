@@ -28,5 +28,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Texto con efecto glitch al pasar el cursor' }],
+  a11y: [
+    "Las capas cromáticas desfasadas usan aria-hidden=\"true\" para que los lectores lean el texto una sola vez.",
+    "Desactiva el parpadeo y desplazamiento bajo prefers-reduced-motion según WCAG 2.3.3.",
+  ],
   keywords: ['chromatic', 'glitch', 'title', 'display'],
 });

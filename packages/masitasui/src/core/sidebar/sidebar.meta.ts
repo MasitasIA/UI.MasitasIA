@@ -36,5 +36,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Navegación lateral por secciones' }],
+  a11y: [
+    "Renderiza región de navegación lateral con soporte para aria-current=\"page\" en el ítem activo.",
+    "Los grupos y enlaces mantienen foco visible claro y contraste WCAG AA en ambos temas.",
+  ],
   keywords: ['aside', 'drawer', 'rail', 'nav'],
 });

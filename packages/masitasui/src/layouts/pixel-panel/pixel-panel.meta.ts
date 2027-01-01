@@ -40,5 +40,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Variantes de superficie' }],
+  a11y: [
+    "Proporciona contraste nítido entre borde, superficie y texto tanto en modo claro como oscuro.",
+    "Sus esquinas escalonadas son decorativas y no recortan anillos focus-visible de controles hijos.",
+  ],
   keywords: ['panel', 'surface', 'box', 'frame'],
 });

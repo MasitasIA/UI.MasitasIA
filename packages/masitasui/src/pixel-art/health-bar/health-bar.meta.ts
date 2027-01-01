@@ -31,5 +31,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Corazones y segmentos de energía' }],
+  a11y: [
+    "Expone role=\"meter\" / role=\"progressbar\" con valores numéricos actuales y máximos legibles por tecnologías asistivas.",
+    "Muestra relación numérica opcional (HP actual / máximo) para no depender únicamente del color de la barra.",
+  ],
   keywords: ['hp', 'lives', 'meter', 'quota'],
 });

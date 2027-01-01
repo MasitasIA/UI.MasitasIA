@@ -41,5 +41,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Selección de plan' }],
+  a11y: [
+    "Utiliza <input type=\"radio\"> nativo agrupado por name para navegación estándar con teclas de flecha.",
+    "Recomendado envolver grupos de opciones en <fieldset> con <legend> descriptivo o FormField.",
+  ],
   keywords: ['radiogroup', 'choice', 'option'],
 });

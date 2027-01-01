@@ -35,5 +35,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Mosaico Bento de tres columnas' }],
+  a11y: [
+    "Mantiene el orden del DOM coincidente con el orden visual de lectura para navegación coherente con Tab.",
+    "Colapsa automáticamente a una sola columna en pantallas estrechas evitando desbordes horizontales.",
+  ],
   keywords: ['bento', 'showcase', 'landing', 'mosaic'],
 });

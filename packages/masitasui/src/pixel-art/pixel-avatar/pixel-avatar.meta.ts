@@ -29,5 +29,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Galería determinista por semilla' }],
+  a11y: [
+    "Renderiza SVG determinista con role=\"img\" y aria-label configurable (u oculto si acompaña al nombre visible).",
+    "Garantiza contraste distinguible entre figura y fondo en todas las semillas generadas.",
+  ],
   keywords: ['identicon', 'generative', 'avatar', '8bit'],
 });

@@ -34,5 +34,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Selector de región' }],
+  a11y: [
+    "Construido sobre <select> nativo para garantizar máxima compatibilidad móvil, teclado y lectores de pantalla.",
+    "Se integra con FormField heredando id, aria-invalid y mensajes de ayuda o error.",
+  ],
   keywords: ['dropdown', 'picker', 'options'],
 });

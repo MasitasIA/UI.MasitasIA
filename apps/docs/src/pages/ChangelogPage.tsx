@@ -22,10 +22,30 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '0.3.0',
+    version: '0.4.0',
     date: '2026-12',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Madurez funcional, validaciones estrictas, expansión de Data Visualization (72 componentes), sincronización centralizada de documentación y prerenderizado SEO estático por ruta.',
+    highlights: [
+      'Nuevos componentes de Data Visualization: AreaChart (multi-serie, áreas apiladas y manejo de datos faltantes), PieChart (motor polar compartido con porcentajes) y FunnelChart (embudo vertical/horizontal con tasas de conversión).',
+      'Correcciones críticas de validación: DatePicker (fechas reales de calendario, años bisiestos, locales Intl, selección de rangos y fechas deshabilitadas), DonutChart y GaugeChart (validación Number.isFinite, rangos negativos, alertas role="alert" y callbacks onInvalid sin enmascarar errores).',
+      'Mejoras profundas en PixelInventory (drag & drop, movimiento por teclado, apilamiento maxStack, slots de equipamiento y bloqueos), PixelDialogue (árboles multi-personaje, pausa y auto-avance), Combobox (selección múltiple con chips, creación de opciones y búsqueda asíncrona), FileUpload (vistas previas, progreso externo y cancelación) y CommandPalette (historial reciente, grupos ordenables y registro dinámico con CommandPaletteProvider / useRegisterCommands).',
+      'Sincronización automática de conteos, categorías y tablas en README.md, paquete npm y web de docs, documentación completa de comandos CLI (update, remove, doctor) y recomendaciones WCAG 2.2 AA en los 72 componentes.',
+      'Prerenderizado post-build de HTML estático por ruta con metadatos reales (title, description, canonical, Open Graph y Twitter Cards) para indexación inmediata y vistas previas sociales.',
+    ],
+    newComponents: [
+      { name: 'area-chart', label: 'AreaChart' },
+      { name: 'pie-chart', label: 'PieChart' },
+      { name: 'funnel-chart', label: 'FunnelChart' },
+    ],
+  },
+  {
+    version: '0.3.0',
+    date: '2026-12',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Segunda tanda de expansión del catálogo (69 componentes totales) con foco en Pixel Art RPG, Data Visualization y menú contextual nativo.',
     highlights: [

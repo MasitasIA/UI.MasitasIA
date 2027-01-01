@@ -12,7 +12,7 @@
     "registry": "tsx scripts/build-registry.ts",
     "validate": "tsx scripts/validate-registry.ts",
     "build:lib": "npm run generate && npm run build -w @masitasia/ui",
-    "build:docs": "npm run registry && npm run build -w @masitasui/docs",
+    "build:docs": "npm run registry && npm run build -w @masitasui/docs && tsx scripts/prerender-docs.ts",
     "build": "npm run build:lib && npm run build:docs",
     "test": "vitest run",
     "test:watch": "vitest",

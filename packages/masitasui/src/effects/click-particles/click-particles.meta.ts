@@ -25,5 +25,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Botón con recompensa visual al pulsar' }],
+  a11y: [
+    "Se desactiva automáticamente cuando el usuario prefiere movimiento reducido (prefers-reduced-motion).",
+    "Las partículas son puramente decorativas (aria-hidden=\"true\") y no interfieren con clics ni foco.",
+  ],
   keywords: ['confetti', 'burst', 'click', 'juice'],
 });

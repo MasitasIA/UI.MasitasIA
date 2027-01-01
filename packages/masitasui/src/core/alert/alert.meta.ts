@@ -32,5 +32,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Cuatro niveles de severidad' }],
+  a11y: [
+    "Usa role=\"alert\" para tonos críticos (danger/warning) y role=\"status\" para avisos informativos.",
+    "El botón opcional de cierre incluye aria-label descriptivo y anillo focus-visible de alto contraste.",
+  ],
   keywords: ['callout', 'banner', 'notice', 'feedback'],
 });

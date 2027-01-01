@@ -36,5 +36,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Barras segmentadas y continuas' }],
+  a11y: [
+    "Implementa role=\"progressbar\" con aria-valuenow, aria-valuemin, aria-valuemax y enlace opcional aria-labelledby.",
+    "Omite aria-valuenow en modo indeterminate conforme a la especificación WAI-ARIA.",
+  ],
   keywords: ['meter', 'bar', 'xp', 'loading'],
 });

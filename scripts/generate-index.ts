@@ -1,11 +1,14 @@
 /**
- * Genera packages/masitasui/src/index.ts, sincroniza packages/masitasui/cli/defaults.ts
- * y actualiza metadatos + mapa `exports` de packages/masitasui/package.json desde masitas.config.ts.
+ * Genera packages/masitasui/src/index.ts, sincroniza packages/masitasui/cli/defaults.ts,
+ * actualiza metadatos + mapa `exports` de packages/masitasui/package.json desde masitas.config.ts
+ * y sincroniza automáticamente el conteo/listado de componentes en README.md, packages/masitasui/README.md
+ * y apps/docs/index.html.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import masitasConfig from '../masitas.config';
-import { PKG, SRC } from './lib/paths';
+import { CATEGORIES, CATEGORY_LABELS } from '../packages/masitasui/meta';
+import { DOCS, PKG, ROOT, SRC } from './lib/paths';
 import { scanRegistry } from './lib/registry-scanner';
 
 async function main() {
@@ -72,9 +75,56 @@ export const DEFAULT_PATHS = ${JSON.stringify(masitasConfig.cli.defaultPaths, nu
   pkgJson.exports = exportsMap;
   writeFileSync(pkgPath, `${JSON.stringify(pkgJson, null, 2)}\n`);
 
-  const componentCount = items.filter((i) => i.kind === 'component').length;
+  const components = items.filter((i) => i.kind === 'component');
+  const componentCount = components.length;
+
+  // Sincronizar automáticamente README.md y packages/masitasui/README.md
+  const rootReadmePath = join(ROOT, 'README.md');
+  if (existsSync(rootReadmePath)) {
+    const categoryParts = CATEGORIES.map((cat) => {
+      const count = components.filter((c) => c.category === cat).length;
+      return `${CATEGORY_LABELS[cat]} (${count})`;
+    });
+    const lastPart = categoryParts.pop()!;
+    const summaryBlock = `<!-- AUTO-CATALOG-SUMMARY:START -->\n- **${componentCount} componentes** en ${CATEGORIES.length} categorías: *${categoryParts.join(', ')} y ${lastPart}*.\n<!-- AUTO-CATALOG-SUMMARY:END -->`;
+
+    const tableRows = CATEGORIES.map((cat) => {
+      const list = components
+        .filter((c) => c.category === cat)
+        .map((c) => `\`${c.title}\``);
+      return `| **${CATEGORY_LABELS[cat]}** | ${list.length} | ${list.join(', ')} |`;
+    });
+    const tableBlock = [
+      '<!-- AUTO-CATALOG-TABLE:START -->',
+      '| Categoría | Cantidad | Componentes |',
+      '| --- | :---: | --- |',
+      ...tableRows,
+      '<!-- AUTO-CATALOG-TABLE:END -->',
+    ].join('\n');
+
+    let readme = readFileSync(rootReadmePath, 'utf8');
+    readme = readme.replace(
+      /<!-- AUTO-CATALOG-SUMMARY:START -->[\s\S]*?<!-- AUTO-CATALOG-SUMMARY:END -->/,
+      summaryBlock,
+    );
+    readme = readme.replace(
+      /<!-- AUTO-CATALOG-TABLE:START -->[\s\S]*?<!-- AUTO-CATALOG-TABLE:END -->/,
+      tableBlock,
+    );
+    writeFileSync(rootReadmePath, readme);
+    copyFileSync(rootReadmePath, join(PKG, 'README.md'));
+  }
+
+  // Sincronizar conteo base en apps/docs/index.html para evitar números obsoletos
+  const docsHtmlPath = join(DOCS, 'index.html');
+  if (existsSync(docsHtmlPath)) {
+    let html = readFileSync(docsHtmlPath, 'utf8');
+    html = html.replace(/\b\d+\s+componentes\b/g, `${componentCount} componentes`);
+    writeFileSync(docsHtmlPath, html);
+  }
+
   console.log(
-    `index.ts, cli/defaults.ts y package.json sincronizados (${componentCount} componentes, ${items.length} items totales).`,
+    `index.ts, cli/defaults.ts, package.json, README.md y docs/index.html sincronizados (${componentCount} componentes, ${items.length} items totales).`,
   );
 }
 

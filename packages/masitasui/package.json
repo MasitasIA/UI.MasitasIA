@@ -1,6 +1,6 @@
 {
   "name": "@masitasia/ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Componentes React con identidad pixel art. Instalalos de a uno con el CLI o usalos como paquete npm.",
   "license": "MIT",
   "type": "module",
@@ -283,6 +283,10 @@
       "types": "./dist/effects/sparkles/sparkles.d.ts",
       "import": "./dist/effects/sparkles/sparkles.js"
     },
+    "./area-chart": {
+      "types": "./dist/data-viz/area-chart/area-chart.d.ts",
+      "import": "./dist/data-viz/area-chart/area-chart.js"
+    },
     "./charts-container": {
       "types": "./dist/data-viz/charts-container/charts-container.d.ts",
       "import": "./dist/data-viz/charts-container/charts-container.js"
@@ -295,6 +299,10 @@
       "types": "./dist/data-viz/donut-chart/donut-chart.d.ts",
       "import": "./dist/data-viz/donut-chart/donut-chart.js"
     },
+    "./funnel-chart": {
+      "types": "./dist/data-viz/funnel-chart/funnel-chart.d.ts",
+      "import": "./dist/data-viz/funnel-chart/funnel-chart.js"
+    },
     "./gauge-chart": {
       "types": "./dist/data-viz/gauge-chart/gauge-chart.d.ts",
       "import": "./dist/data-viz/gauge-chart/gauge-chart.js"
@@ -302,6 +310,10 @@
     "./heatmap-grid": {
       "types": "./dist/data-viz/heatmap-grid/heatmap-grid.d.ts",
       "import": "./dist/data-viz/heatmap-grid/heatmap-grid.js"
+    },
+    "./pie-chart": {
+      "types": "./dist/data-viz/pie-chart/pie-chart.d.ts",
+      "import": "./dist/data-viz/pie-chart/pie-chart.js"
     },
     "./progress": {
       "types": "./dist/data-viz/progress/progress.d.ts",

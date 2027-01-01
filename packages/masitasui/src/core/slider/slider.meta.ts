@@ -37,5 +37,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Control de volumen con pasos de 5%' }],
+  a11y: [
+    "Basado en <input type=\"range\"> nativo: soporta flechas, RePág/AvPág, Inicio y Fin sin JavaScript extra.",
+    "Asegurate de proporcionar aria-label o asociarlo mediante FormField / <label htmlFor>.",
+  ],
   keywords: ['range', 'volume', 'number'],
 });

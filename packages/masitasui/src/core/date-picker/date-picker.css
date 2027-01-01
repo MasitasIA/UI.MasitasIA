@@ -1,9 +1,11 @@
 @layer masitas {
   .ms-datepicker {
     position: relative;
-    display: inline-block;
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
     width: 100%;
-    max-width: 280px;
+    max-width: 300px;
     font-family: var(--ms-font-body);
   }
 
@@ -48,6 +50,11 @@
     cursor: not-allowed;
   }
 
+  .ms-datepicker__error {
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-danger-text);
+  }
+
   .ms-datepicker__trigger:focus-visible,
   .ms-datepicker__nav:focus-visible,
   .ms-datepicker__day:focus-visible,
@@ -65,7 +72,7 @@
     top: calc(100% + var(--ms-space-2));
     left: 0;
     z-index: var(--ms-z-dropdown);
-    width: 272px;
+    width: 288px;
     padding: var(--ms-space-3);
     border: var(--ms-border-width) solid var(--ms-color-border);
     background-color: var(--ms-color-surface);
@@ -79,25 +86,34 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--ms-space-2);
+    gap: var(--ms-space-1);
+  }
+
+  .ms-datepicker__nav-group {
+    display: inline-flex;
+    gap: 2px;
   }
 
   .ms-datepicker__month {
     font-family: var(--ms-font-display);
-    font-size: var(--ms-text-xs);
+    font-size: 11px;
     text-transform: capitalize;
+    text-align: center;
   }
 
   .ms-datepicker__nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border: var(--ms-border-width) solid var(--ms-color-border);
     background-color: var(--ms-color-bg-subtle);
     color: var(--ms-color-text);
+    font-family: var(--ms-font-mono);
+    font-size: 12px;
     cursor: pointer;
+    padding: 0;
   }
 
   .ms-datepicker__weekdays,
@@ -114,6 +130,7 @@
     color: var(--ms-color-text-muted);
     padding-bottom: var(--ms-space-1);
     border-bottom: var(--ms-border-width) solid var(--ms-color-border-muted);
+    text-transform: capitalize;
   }
 
   .ms-datepicker__day {
@@ -129,6 +146,11 @@
   .ms-datepicker__day:hover:not(:disabled) {
     background-color: var(--ms-color-bg-subtle);
     border-color: var(--ms-color-border);
+  }
+
+  .ms-datepicker__day--in-range {
+    background-color: var(--ms-color-primary-subtle);
+    color: var(--ms-color-primary-text);
   }
 
   .ms-datepicker__day--today {
@@ -163,5 +185,10 @@
     font-family: var(--ms-font-display);
     font-size: 11px;
     cursor: pointer;
+  }
+
+  .ms-datepicker__action:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 }

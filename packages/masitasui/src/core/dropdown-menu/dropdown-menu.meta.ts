@@ -39,5 +39,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Menú de acciones contextuales' }],
+  a11y: [
+    "Gestiona apertura con teclado, navegación con flechas (ArrowUp/ArrowDown), cierre con Escape y retorno de foco al disparador.",
+    "Cada acción deshabilitada conserva estado semántico y no se ejecuta accidentalmente con Enter.",
+  ],
   keywords: ['menu', 'context-menu', 'actions'],
 });

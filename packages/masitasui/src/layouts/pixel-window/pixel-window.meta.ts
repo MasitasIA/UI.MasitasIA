@@ -37,5 +37,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Ventana interactiva minimizable' }],
+  a11y: [
+    "Renderiza barra de título semántica; si los botones de ventana son interactivos, exponen etiquetas accesibles claras.",
+    "Preserva desplazamiento y lectura completa del contenido al hacer zoom del 200%.",
+  ],
   keywords: ['window', 'os', 'terminal', 'frame'],
 });

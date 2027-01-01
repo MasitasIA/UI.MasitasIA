@@ -49,5 +49,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Barras y serie escalonada en vivo' }],
+  a11y: [
+    "Agrupa título, herramientas, lienzo SVG con role=\"img\" y leyenda textual para no depender solo del color.",
+    "Comunica estados de carga y ausencia de datos de forma textual y accesible.",
+  ],
   keywords: ['chart', 'bar-chart', 'line-chart', 'sparkline', 'svg'],
 });

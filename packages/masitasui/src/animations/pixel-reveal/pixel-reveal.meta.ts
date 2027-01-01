@@ -31,5 +31,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Entrada escalonada de tres tarjetas' }],
+  a11y: [
+    "Desactiva el barrido de bloques cuando prefers-reduced-motion está activo y muestra el contenido directo.",
+    "Marca la cuadrícula de transición con aria-hidden=\"true\" para no interferir con lectores de pantalla.",
+  ],
   keywords: ['scroll', 'entrance', 'reveal'],
 });

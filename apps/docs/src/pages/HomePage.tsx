@@ -29,11 +29,18 @@ import masitasConfig from '@masitasui/config';
 import { CATALOG_ITEMS } from '../generated/catalog';
 import { CodeBlock } from '../components/CodeBlock';
 
+const countByCategory = (cats: readonly string[]) =>
+  CATALOG_ITEMS.filter((item) => cats.includes(item.category)).length;
+
 const demoBars = [
-  { label: 'Core', value: 31, color: 'var(--ms-color-chart-1)' },
-  { label: 'Layouts', value: 7, color: 'var(--ms-color-chart-2)' },
-  { label: 'DataViz', value: 8, color: 'var(--ms-color-chart-3)' },
-  { label: 'Creativo', value: 23, color: 'var(--ms-color-chart-4)' },
+  { label: 'Core', value: countByCategory(['core']), color: 'var(--ms-color-chart-1)' },
+  { label: 'Layouts', value: countByCategory(['layouts']), color: 'var(--ms-color-chart-2)' },
+  { label: 'DataViz', value: countByCategory(['data-viz']), color: 'var(--ms-color-chart-3)' },
+  {
+    label: 'Creativo',
+    value: countByCategory(['pixel-art', 'backgrounds', 'animations', 'effects']),
+    color: 'var(--ms-color-chart-4)',
+  },
 ];
 
 export function HomePage() {

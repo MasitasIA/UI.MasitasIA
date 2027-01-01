@@ -24,5 +24,9 @@ export default defineItem({
     },
   ],
   examples: [{ name: 'basic', title: 'Jerarquía de tres niveles' }],
+  a11y: [
+    "Renderiza <nav aria-label=\"Ruta de navegación\"> con lista ordenada <ol> semántica.",
+    "Marca la página activa con aria-current=\"page\" para orientar a lectores de pantalla.",
+  ],
   keywords: ['navigation', 'path', 'trail'],
 });

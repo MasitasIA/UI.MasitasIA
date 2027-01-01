@@ -37,5 +37,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Métricas de panel de control' }],
+  a11y: [
+    "Presenta métrica, etiqueta y variación con texto real seleccionable e iconos decorativos ocultos a ARIA.",
+    "Expresa tendencias positivas o negativas mediante signo/símbolo además del color semántico.",
+  ],
   keywords: ['kpi', 'metric', 'dashboard', 'analytics'],
 });

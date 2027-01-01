@@ -37,5 +37,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Cuatro texturas de fondo' }],
+  a11y: [
+    "Renderiza la trama de fondo como capa decorativa sin interceptar foco ni eventos de teclado.",
+    "Conserva contraste suficiente con las superficies principales en temas claros y oscuros.",
+  ],
   keywords: ['pattern', 'hero', 'grid', 'backdrop'],
 });

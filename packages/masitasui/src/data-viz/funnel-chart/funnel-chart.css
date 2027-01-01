@@ -1,0 +1,165 @@
+@layer masitas {
+  .ms-funnel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-3);
+    width: 100%;
+    font-family: var(--ms-font-body);
+    color: var(--ms-color-text);
+  }
+
+  .ms-funnel__alert {
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-danger);
+    background-color: var(--ms-color-danger-subtle);
+    color: var(--ms-color-danger-text);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-funnel__empty {
+    padding: var(--ms-space-5);
+    border: var(--ms-border-width) dashed var(--ms-color-border-muted);
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text-muted);
+    font-family: var(--ms-font-mono);
+    font-size: var(--ms-text-xs);
+    text-align: center;
+  }
+
+  .ms-funnel__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-funnel--horizontal .ms-funnel__list {
+    flex-direction: row;
+    align-items: stretch;
+    overflow-x: auto;
+    padding-bottom: var(--ms-space-1);
+  }
+
+  .ms-funnel__entry {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ms-funnel--horizontal .ms-funnel__entry {
+    flex: 1 1 130px;
+    min-width: 125px;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-funnel__conversion {
+    align-self: center;
+    padding: 1px 6px;
+    border: 1px solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text-muted);
+    font-family: var(--ms-font-mono);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .ms-funnel__stage-btn {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ms-funnel__stage-btn--active,
+  .ms-funnel__stage-btn:hover,
+  .ms-funnel__stage-btn:focus-visible {
+    border-color: var(--ms-color-primary);
+    background-color: var(--ms-color-bg-subtle);
+    box-shadow: var(--ms-shadow-sm);
+    outline: none;
+  }
+
+  .ms-funnel__track {
+    width: 100%;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ms-color-bg-subtle);
+    border: 1px dashed var(--ms-color-border-muted);
+  }
+
+  .ms-funnel--horizontal .ms-funnel__track {
+    height: 112px;
+  }
+
+  .ms-funnel__bar {
+    height: 100%;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    box-shadow: 2px 2px 0 var(--ms-color-shadow);
+    transition: width var(--ms-duration-fast) var(--ms-ease-out),
+      height var(--ms-duration-fast) var(--ms-ease-out);
+  }
+
+  .ms-funnel--horizontal .ms-funnel__bar {
+    width: 72%;
+  }
+
+  .ms-funnel__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-funnel--horizontal .ms-funnel__meta {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+  }
+
+  .ms-funnel__stage-name {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-funnel__stage-val {
+    font-family: var(--ms-font-mono);
+    font-size: 12px;
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-funnel__stage-val strong {
+    color: var(--ms-color-text);
+  }
+
+  .ms-funnel__tooltip {
+    align-self: flex-start;
+    padding: var(--ms-space-1) var(--ms-space-2);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface-raised);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-sm);
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-funnel__bar {
+      transition: none;
+    }
+  }
+}

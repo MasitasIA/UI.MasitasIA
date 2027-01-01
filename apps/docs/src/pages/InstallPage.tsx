@@ -18,12 +18,16 @@ import {
 } from 'masitasui';
 import masitasConfig from '@masitasui/config';
 import { CodeBlock } from '../components/CodeBlock';
+import { CATALOG_ITEMS, CATALOG_VERSION } from '../generated/catalog';
 
 export function InstallPage() {
   return (
     <Stack gap={6}>
       <Stack gap={2}>
-        <Badge tone="secondary">DISTRIBUCIÓN DUAL · TYPESCRIPT PRIMERO</Badge>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <Badge tone="secondary">DISTRIBUCIÓN DUAL · TYPESCRIPT PRIMERO</Badge>
+          <Badge tone="primary">v{CATALOG_VERSION} · {CATALOG_ITEMS.length} COMPONENTES</Badge>
+        </div>
         <h1 className="docs-h1">Guía de instalación, CLI y compatibilidad</h1>
         <p className="docs-lead">
           MasitasUI está pensada primero para <strong>TypeScript</strong> con el modelo{' '}
@@ -62,12 +66,55 @@ export function InstallPage() {
             <CodeBlock
               label="COMANDOS DEL CLI"
               code={`${masitasConfig.cliCommand} add button
-${masitasConfig.cliCommand} add pixel-card pixel-background
+${masitasConfig.cliCommand} add pixel-card area-chart
 ${masitasConfig.cliCommand} list
-${masitasConfig.cliCommand} add --category effects
+${masitasConfig.cliCommand} add --category data-viz
 ${masitasConfig.cliCommand} add --all
-${masitasConfig.cliCommand} diff`}
+${masitasConfig.cliCommand} diff
+${masitasConfig.cliCommand} update button
+${masitasConfig.cliCommand} update --all --dry-run
+${masitasConfig.cliCommand} remove pixel-card
+${masitasConfig.cliCommand} doctor`}
             />
+
+            <Table caption="Referencia rápida de comandos del CLI" hideCaption striped>
+              <TableHead>
+                <TableRow>
+                  <TableHeaderCell>Comando</TableHeaderCell>
+                  <TableHeaderCell>Descripción</TableHeaderCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                <TableRow>
+                  <TableCell><code>init</code></TableCell>
+                  <TableCell>Genera <code>masitas.json</code>, instala <code>tokens.css</code> y descarga la fuente Silkscreen autoalojada.</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell><code>add &lt;items...&gt;</code></TableCell>
+                  <TableCell>Instala uno o varios componentes resolviendo dependencias internas (soporta <code>--category</code> y <code>--all</code>).</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell><code>list</code></TableCell>
+                  <TableCell>Muestra todos los componentes publicados en el registry filtrables por categoría (<code>-c</code>).</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell><code>diff [item]</code></TableCell>
+                  <TableCell>Compara hashes locales frente a la versión instalada y la última versión disponible sin tocar archivos.</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell><code>update &lt;item|--all&gt;</code></TableCell>
+                  <TableCell>Actualiza componentes protegiendo ediciones locales (soporta <code>--dry-run</code>, <code>--strategy</code> y <code>--force</code>).</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell><code>remove &lt;items...&gt;</code></TableCell>
+                  <TableCell>Elimina componentes de forma segura verificando que ningún otro ítem instalado dependa de ellos.</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell><code>doctor</code></TableCell>
+                  <TableCell>Diagnostica <code>masitas.json</code>, conectividad con el registry, fuentes, <code>tokens.css</code> e integridad de archivos.</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
           </Stack>
         </TabPanel>
 
@@ -272,8 +319,10 @@ import { Starfield } from '${masitasConfig.packageName}/starfield';`}
       </Accordion>
 
       <Alert tone="success" title="Versionado inmutable del registry">
-        Podés fijar una versión exacta pasando <code>--version 0.1.0</code> a cualquier comando del
-        CLI para builds 100% reproducibles.
+        Podés fijar cualquier versión histórica publicada (por ejemplo <code>0.1.0</code>,{' '}
+        <code>0.2.0</code>, <code>0.3.0</code> o <code>{CATALOG_VERSION}</code>) pasando{' '}
+        <code>--version {CATALOG_VERSION}</code> a los comandos del CLI para builds 100%
+        reproducibles.
       </Alert>
     </Stack>
   );

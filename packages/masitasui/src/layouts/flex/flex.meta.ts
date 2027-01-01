@@ -37,5 +37,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Fila flexible con separación uniforme' }],
+  a11y: [
+    "Conserva el flujo lógico del DOM; evitá usar row-reverse o column-reverse cuando contenga elementos enfocables.",
+    "Facilita espaciados consistentes mediante tokens --ms-space-* para cumplir áreas táctiles mínimas.",
+  ],
   keywords: ['flexbox', 'row', 'layout'],
 });

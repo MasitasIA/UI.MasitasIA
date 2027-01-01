@@ -40,5 +40,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Marcador de puntuación' }],
+  a11y: [
+    "Respeta prefers-reduced-motion mostrando el número final inmediatamente sin animación intermedia.",
+    "Mantiene el valor formateado accesible sin inundar regiones aria-live en cada fotograma.",
+  ],
   keywords: ['counter', 'score', 'number', 'kpi'],
 });

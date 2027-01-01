@@ -16,5 +16,9 @@ export default defineItem({
     },
   ],
   examples: [{ name: 'basic', title: 'Disparar notificaciones interactivas' }],
+  a11y: [
+    "Publica notificaciones en región viva aria-live=\"polite\" (o \"assertive\" en errores críticos) sin robar el foco activo.",
+    "Ofrece botón de cierre accesible por teclado en cada notificación.",
+  ],
   keywords: ['notification', 'snackbar', 'live-region'],
 });

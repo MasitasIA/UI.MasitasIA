@@ -1,0 +1,114 @@
+@layer masitas {
+  .ms-area-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-3);
+    width: 100%;
+    font-family: var(--ms-font-body);
+    color: var(--ms-color-text);
+  }
+
+  .ms-area-chart__alert {
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-danger);
+    background-color: var(--ms-color-danger-subtle);
+    color: var(--ms-color-danger-text);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-area-chart__empty {
+    padding: var(--ms-space-5);
+    border: var(--ms-border-width) dashed var(--ms-color-border-muted);
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text-muted);
+    font-family: var(--ms-font-mono);
+    font-size: var(--ms-text-xs);
+    text-align: center;
+  }
+
+  .ms-area-chart__stage {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .ms-area-chart__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 320px;
+  }
+
+  .ms-area-chart__axis-label {
+    fill: var(--ms-color-text-muted);
+    font-family: var(--ms-font-mono);
+    font-size: 10px;
+  }
+
+  .ms-area-chart__point {
+    cursor: pointer;
+    transition: transform var(--ms-duration-fast) var(--ms-ease-out);
+  }
+
+  .ms-area-chart__point:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: 2px;
+  }
+
+  .ms-area-chart__tooltip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-top: var(--ms-space-2);
+    padding: var(--ms-space-1) var(--ms-space-2);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface-raised);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-sm);
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+  }
+
+  .ms-area-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-area-chart__legend-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ms-space-2);
+    padding: 4px var(--ms-space-2);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-text-xs);
+    cursor: pointer;
+  }
+
+  .ms-area-chart__legend-btn:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-area-chart__legend-btn--hidden {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+
+  .ms-area-chart__swatch {
+    width: 11px;
+    height: 11px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-area-chart__point {
+      transition: none;
+    }
+  }
+}

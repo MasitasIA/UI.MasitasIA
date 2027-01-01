@@ -32,5 +32,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Tamaños y estados' }],
+  a11y: [
+    "Expone texto alternativo en la imagen o etiqueta accesible sobre las iniciales/fallback pixel art.",
+    "El indicador de estado visual debe acompañarse de texto o aria-label si comunica disponibilidad real.",
+  ],
   keywords: ['user', 'profile', 'initials'],
 });

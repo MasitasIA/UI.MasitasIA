@@ -28,5 +28,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Tamaños de Spinner' }],
+  a11y: [
+    "Expone role=\"status\" con etiqueta oculta visualmente para anunciar cargas activas sin bloquear el foco.",
+    "Reduce o sustituye el giro continuo cuando el sistema solicita prefers-reduced-motion.",
+  ],
   keywords: ['loader', 'busy', 'progress'],
 });

@@ -28,5 +28,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Texto destacado con destellos' }],
+  a11y: [
+    "Oculta los destellos SVG a tecnologías asistivas (aria-hidden=\"true\") preservando intacto el texto envuelto.",
+    "Suspende la animación periódica cuando prefers-reduced-motion está activo.",
+  ],
   keywords: ['stars', 'shine', 'highlight'],
 });

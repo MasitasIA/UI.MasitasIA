@@ -8,6 +8,25 @@
     color: var(--ms-color-text);
   }
 
+  .ms-gauge--invalid {
+    padding: var(--ms-space-3) var(--ms-space-4);
+    border: var(--ms-border-width) solid var(--ms-color-danger);
+    background-color: var(--ms-color-danger-subtle);
+    color: var(--ms-color-danger-text);
+    gap: var(--ms-space-1);
+    max-width: 280px;
+    text-align: center;
+  }
+
+  .ms-gauge__err-title {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-gauge__err-msg {
+    font-size: var(--ms-text-xs);
+  }
+
   .ms-gauge__svg {
     display: block;
     overflow: visible;
@@ -19,6 +38,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    gap: 2px;
   }
 
   .ms-gauge__value {
@@ -32,6 +52,25 @@
     font-size: 11px;
     color: var(--ms-color-text-muted);
     letter-spacing: 0.04em;
+  }
+
+  .ms-gauge__zone {
+    margin-top: 2px;
+    padding: 1px 6px;
+    border: 1px solid var(--ms-color-border);
+    background-color: var(--ms-color-bg-subtle);
+    font-family: var(--ms-font-display);
+    font-size: 10px;
+  }
+
+  .ms-gauge__range-warn {
+    margin-top: 2px;
+    padding: 1px 6px;
+    border: 1px solid var(--ms-color-warning);
+    background-color: var(--ms-color-warning-subtle);
+    color: var(--ms-color-warning-text);
+    font-family: var(--ms-font-mono);
+    font-size: 10px;
   }
 
   .ms-gauge__bounds {

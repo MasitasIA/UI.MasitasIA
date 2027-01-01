@@ -34,5 +34,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Con iconos y tamaños' }],
+  a11y: [
+    "Hereda automáticamente id, aria-describedby y aria-invalid cuando se envuelve dentro de FormField.",
+    "Mantiene contorno focus-visible nítido y área táctil adecuada en los tres tamaños (sm, md, lg).",
+  ],
   keywords: ['textbox', 'search', 'input'],
 });

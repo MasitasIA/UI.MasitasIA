@@ -29,5 +29,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Grilla fluida auto-fit' }],
+  a11y: [
+    "Mantiene correspondencia entre orden visual y orden de foco del teclado.",
+    "Sus columnas responsivas evitan solapamientos al ampliar el zoom del navegador al 200%.",
+  ],
   keywords: ['css-grid', 'columns', 'responsive'],
 });

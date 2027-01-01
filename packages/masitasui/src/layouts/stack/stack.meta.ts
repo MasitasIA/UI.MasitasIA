@@ -31,5 +31,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Columna con espaciado consistente' }],
+  a11y: [
+    "Ordena elementos verticalmente respetando estrictamente la secuencia natural de lectura y tabulación.",
+    "Garantiza separación constante entre controles interactivos para evitar toques accidentales (WCAG 2.5.8).",
+  ],
   keywords: ['vstack', 'hstack', 'column'],
 });

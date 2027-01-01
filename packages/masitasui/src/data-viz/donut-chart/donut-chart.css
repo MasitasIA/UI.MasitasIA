@@ -1,11 +1,37 @@
 @layer masitas {
   .ms-donut {
     display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-3);
+    font-family: var(--ms-font-body);
+    color: var(--ms-color-text);
+  }
+
+  .ms-donut__body {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--ms-space-5);
-    font-family: var(--ms-font-body);
-    color: var(--ms-color-text);
+  }
+
+  .ms-donut--bottom .ms-donut__body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ms-donut__alert {
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-danger);
+    background-color: var(--ms-color-danger-subtle);
+    color: var(--ms-color-danger-text);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-donut__empty {
+    margin: 0;
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+    font-family: var(--ms-font-mono);
   }
 
   .ms-donut__chart {
@@ -15,7 +41,12 @@
 
   .ms-donut__slice {
     cursor: pointer;
-    transition: stroke-width var(--ms-duration-fast) var(--ms-ease-out);
+    transition: opacity var(--ms-duration-fast) var(--ms-ease-out);
+  }
+
+  .ms-donut__slice:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: 2px;
   }
 
   .ms-donut__center {
@@ -40,10 +71,27 @@
     font-family: var(--ms-font-mono);
     font-size: 11px;
     color: var(--ms-color-text-muted);
-    max-width: 10ch;
+    max-width: 11ch;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .ms-donut__tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    transform: translate(-50%, 100%);
+    z-index: var(--ms-z-tooltip);
+    white-space: nowrap;
+    padding: var(--ms-space-1) var(--ms-space-2);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface-raised);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-sm);
+    font-size: 11px;
+    font-family: var(--ms-font-mono);
+    pointer-events: none;
   }
 
   .ms-donut__legend {
@@ -96,5 +144,11 @@
   .ms-donut__legend-val {
     font-family: var(--ms-font-mono);
     color: var(--ms-color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-donut__slice {
+      transition: none;
+    }
   }
 }

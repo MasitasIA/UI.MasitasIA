@@ -35,5 +35,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Nota multilínea' }],
+  a11y: [
+    "Conserva redimensionamiento vertical accesible y se enlaza automáticamente con FormField (aria-invalid / aria-describedby).",
+    "Respeta estados disabled y readOnly nativos con contraste legible.",
+  ],
   keywords: ['multiline', 'notes', 'comment'],
 });

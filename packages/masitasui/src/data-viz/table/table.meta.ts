@@ -34,5 +34,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Tabla de puntuaciones' }],
+  a11y: [
+    "Usa elementos nativos <table>, <thead>, <tbody>, <th scope=\"col\"> y <caption> para navegación por celdas en lectores de pantalla.",
+    "Permite desplazamiento horizontal en pantallas pequeñas sin truncar datos críticos.",
+  ],
   keywords: ['grid', 'rows', 'tabular'],
 });

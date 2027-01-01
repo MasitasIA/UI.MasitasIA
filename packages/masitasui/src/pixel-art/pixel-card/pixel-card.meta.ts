@@ -35,5 +35,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Tarjetas coleccionables por rareza' }],
+  a11y: [
+    "Construida sobre <article> semántico con jerarquía clara para título, subtítulo e insignia de rareza.",
+    "El efecto spotlight sigue al puntero de forma decorativa y se atenúa con prefers-reduced-motion.",
+  ],
   keywords: ['collectible', 'spotlight', 'showcase', 'rpg'],
 });

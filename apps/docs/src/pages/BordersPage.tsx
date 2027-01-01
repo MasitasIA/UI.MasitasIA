@@ -29,6 +29,7 @@ import {
   type ButtonCorners,
 } from 'masitasui';
 import { CodeBlock } from '../components/CodeBlock';
+import { CATALOG_ITEMS } from '../generated/catalog';
 
 const CORNER_OPTIONS: Array<{ value: ButtonCorners; label: string; desc: string }> = [
   {
@@ -218,7 +219,7 @@ export function BordersPage() {
               <StatCard
                 className={cornerClass}
                 label="COMPONENTES"
-                value="69"
+                value={String(CATALOG_ITEMS.length)}
                 delta="CSS puro"
                 trend="up"
                 icon={<PixelIcon name="sparkles" size={18} />}

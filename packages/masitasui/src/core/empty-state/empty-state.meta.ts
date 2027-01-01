@@ -41,5 +41,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Estado vacío con acciones' }],
+  a11y: [
+    "Estructura el título y la descripción con jerarquía clara para explicar por qué no hay datos y cómo continuar.",
+    "Las ilustraciones decorativas se aíslan de lectores de pantalla mientras las acciones primarias reciben foco directo.",
+  ],
   keywords: ['empty', 'placeholder', 'no-data', 'zero-state'],
 });

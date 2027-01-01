@@ -26,5 +26,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Actividad de 36 días' }],
+  a11y: [
+    "Cada celda expone etiqueta accesible con coordenadas y valor numérico para lectores de pantalla.",
+    "No depende exclusivamente de la intensidad cromática al acompañarse de leyenda y tooltips textuales.",
+  ],
   keywords: ['contributions', 'calendar', 'matrix'],
 });

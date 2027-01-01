@@ -34,5 +34,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Tramado Bayer 4×4 entre frutilla y dulce de leche' }],
+  a11y: [
+    "Patrón decorativo marcado como no interactivo para no alterar el orden de tabulación ni el árbol ARIA.",
+    "Asegurá contraste WCAG AA (4.5:1) cuando coloques texto encima del degradado tramado.",
+  ],
   keywords: ['bayer', 'dither', 'gradient', 'retro'],
 });

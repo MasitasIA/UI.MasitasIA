@@ -35,5 +35,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Panel rápido de filtros' }],
+  a11y: [
+    "Vincula el botón disparador mediante aria-expanded y cierra el panel flotante al pulsar Escape o hacer clic fuera.",
+    "Mantiene orden de tabulación natural hacia los controles internos del popover.",
+  ],
   keywords: ['flyout', 'overlay', 'floating'],
 });

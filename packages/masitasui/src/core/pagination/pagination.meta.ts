@@ -30,5 +30,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Paginación interactiva de 12 páginas' }],
+  a11y: [
+    "Envuelve los controles en <nav aria-label=\"Paginación\"> e identifica la página actual con aria-current=\"page\".",
+    "Cada botón incluye aria-label explícito (\"Ir a página N\", \"Página anterior\", \"Página siguiente\").",
+  ],
   keywords: ['pager', 'pages', 'table'],
 });

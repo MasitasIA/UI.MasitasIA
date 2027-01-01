@@ -29,5 +29,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Trazos sólido, punteado y pixelado' }],
+  a11y: [
+    "Expone role=\"separator\" y aria-orientation coherente con la disposición horizontal o vertical.",
+    "Si es puramente estético entre bloques ya delimitados, puede marcarse con aria-hidden=\"true\".",
+  ],
   keywords: ['hr', 'separator', 'rule'],
 });

@@ -30,5 +30,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Tarjeta en estado de carga' }],
+  a11y: [
+    "Marcado con aria-hidden=\"true\" por defecto; anunciá el estado de carga en el contenedor padre con aria-busy=\"true\".",
+    "Detiene el destello animado automáticamente cuando prefers-reduced-motion está habilitado.",
+  ],
   keywords: ['loading', 'placeholder', 'shimmer'],
 });

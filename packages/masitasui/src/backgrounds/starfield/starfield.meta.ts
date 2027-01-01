@@ -34,5 +34,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Banner espacial parallax' }],
+  a11y: [
+    "Pausa el movimiento estelar automáticamente cuando el usuario activa prefers-reduced-motion.",
+    "El lienzo Canvas se marca con aria-hidden=\"true\" para omitir ruido visual en tecnologías asistivas.",
+  ],
   keywords: ['space', 'canvas', 'parallax', 'stars'],
 });

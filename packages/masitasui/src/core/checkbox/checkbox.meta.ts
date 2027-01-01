@@ -33,5 +33,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Estados marcado, desmarcado e indeterminado' }],
+  a11y: [
+    "Basado en <input type=\"checkbox\"> nativo con soporte completo de Barra espaciadora y formularios HTML.",
+    "Sincroniza la propiedad nativa indeterminate y conserva anillo focus-visible de alto contraste.",
+  ],
   keywords: ['check', 'boolean', 'selection'],
 });

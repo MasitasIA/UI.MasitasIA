@@ -21,11 +21,40 @@ export interface ComboboxOption {
   disabled?: boolean;
 }
 
+interface InternalEntry extends ComboboxOption {
+  __isCreate?: boolean;
+}
+
 export interface ComboboxProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
   options: readonly ComboboxOption[];
+  /** Valor seleccionado en modo simple (controlado). */
   value?: string;
+  /** Valor inicial en modo simple (no controlado). */
   defaultValue?: string;
+  /** Callback al seleccionar un valor en modo simple. */
   onValueChange?: (value: string) => void;
+  /** Habilita selección múltiple con etiquetas removibles. */
+  multiple?: boolean;
+  /** Lista de valores seleccionados en modo múltiple (controlado). */
+  values?: string[];
+  /** Lista inicial de valores seleccionados en modo múltiple (no controlado). */
+  defaultValues?: string[];
+  /** Callback al cambiar la selección en modo múltiple. */
+  onValuesChange?: (values: string[]) => void;
+  /** Permite crear una opción personalizada a partir del texto escrito. */
+  creatable?: boolean;
+  /** Callback invocado cuando el usuario confirma crear una opción inexistente. */
+  onCreateOption?: (inputValue: string) => void;
+  /** Formatea la etiqueta de la fila de creación. */
+  formatCreateLabel?: (query: string) => string;
+  /** Callback al cambiar el texto de búsqueda (útil para búsqueda asíncrona remota). */
+  onSearchChange?: (query: string) => void;
+  /** Activa el estado visual y accesible de carga asíncrona. */
+  loading?: boolean;
+  /** Mensaje mostrado mientras `loading` está activo. */
+  loadingMessage?: string;
+  /** Permite desactivar el filtrado local cuando los resultados vienen filtrados por API. */
+  filterOptions?: boolean;
   placeholder?: string;
   emptyMessage?: string;
   size?: 'sm' | 'md' | 'lg';
@@ -48,6 +77,17 @@ export function Combobox({
   value,
   defaultValue = '',
   onValueChange,
+  multiple = false,
+  values,
+  defaultValues = [],
+  onValuesChange,
+  creatable = false,
+  onCreateOption,
+  formatCreateLabel = (q) => `Crear "${q}"`,
+  onSearchChange,
+  loading = false,
+  loadingMessage = 'Buscando opciones…',
+  filterOptions = true,
   placeholder = 'Buscar opción…',
   emptyMessage = 'Sin resultados',
   size = 'md',
@@ -64,9 +104,32 @@ export function Combobox({
     onChange: onValueChange,
   });
 
+  const [selectedMulti, setSelectedMulti] = useControllableState<string[]>({
+    value: values,
+    defaultValue: defaultValues,
+    onChange: onValuesChange,
+  });
+
+  const [createdOptions, setCreatedOptions] = useState<ComboboxOption[]>([]);
+
+  const allOptions = useMemo(() => {
+    if (createdOptions.length === 0) return options;
+    const existing = new Set(options.map((o) => o.value));
+    const extras = createdOptions.filter((o) => !existing.has(o.value));
+    return [...options, ...extras];
+  }, [createdOptions, options]);
+
   const selectedOption = useMemo(
-    () => options.find((o) => o.value === selected) ?? null,
-    [options, selected],
+    () => allOptions.find((o) => o.value === selected) ?? null,
+    [allOptions, selected],
+  );
+
+  const selectedMultiOptions = useMemo(
+    () =>
+      selectedMulti.map(
+        (val) => allOptions.find((o) => o.value === val) ?? { value: val, label: val },
+      ),
+    [allOptions, selectedMulti],
   );
 
   const [open, setOpen] = useState(false);
@@ -89,36 +152,105 @@ export function Combobox({
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open]);
 
-  const filtered = useMemo(() => {
-    const q = normalize(query);
-    if (!q) return options;
-    return options.filter(
-      (opt) =>
-        normalize(opt.label).includes(q) ||
-        normalize(opt.value).includes(q) ||
-        (opt.description ? normalize(opt.description).includes(q) : false),
+  const entries: readonly InternalEntry[] = useMemo(() => {
+    const trimmed = query.trim();
+    const q = normalize(trimmed);
+    const base =
+      !filterOptions || !q
+        ? allOptions
+        : allOptions.filter(
+            (opt) =>
+              normalize(opt.label).includes(q) ||
+              normalize(opt.value).includes(q) ||
+              (opt.description ? normalize(opt.description).includes(q) : false),
+          );
+
+    if (!creatable || !trimmed) return base;
+    const exactMatch = allOptions.some(
+      (opt) => normalize(opt.label) === q || normalize(opt.value) === q,
     );
-  }, [options, query]);
+    if (exactMatch) return base;
 
-  const safeIndex = filtered.length === 0 ? -1 : Math.min(activeIndex, filtered.length - 1);
+    const createEntry: InternalEntry = {
+      value: trimmed,
+      label: formatCreateLabel(trimmed),
+      __isCreate: true,
+    };
+    return [...base, createEntry];
+  }, [allOptions, creatable, filterOptions, formatCreateLabel, query]);
 
-  const selectOption = (opt: ComboboxOption) => {
-    if (opt.disabled) return;
-    setSelected(opt.value);
-    setQuery('');
-    setOpen(false);
+  const safeIndex = entries.length === 0 ? -1 : Math.min(activeIndex, entries.length - 1);
+
+  const selectEntry = (entry: InternalEntry) => {
+    if (entry.disabled) return;
+
+    if (entry.__isCreate) {
+      const rawValue = entry.value;
+      setCreatedOptions((prev) =>
+        prev.some((o) => o.value === rawValue)
+          ? prev
+          : [...prev, { value: rawValue, label: rawValue }],
+      );
+      onCreateOption?.(rawValue);
+      if (multiple) {
+        if (!selectedMulti.includes(rawValue)) {
+          setSelectedMulti([...selectedMulti, rawValue]);
+        }
+        setQuery('');
+        onSearchChange?.('');
+        inputRef.current?.focus();
+      } else {
+        setSelected(rawValue);
+        setQuery('');
+        onSearchChange?.('');
+        setOpen(false);
+      }
+      return;
+    }
+
+    if (multiple) {
+      const exists = selectedMulti.includes(entry.value);
+      const next = exists
+        ? selectedMulti.filter((v) => v !== entry.value)
+        : [...selectedMulti, entry.value];
+      setSelectedMulti(next);
+      setQuery('');
+      onSearchChange?.('');
+      inputRef.current?.focus();
+    } else {
+      setSelected(entry.value);
+      setQuery('');
+      onSearchChange?.('');
+      setOpen(false);
+    }
   };
 
-  const moveHighlight = (delta: number) => {
-    if (filtered.length === 0) return;
-    let next = safeIndex;
-    for (let i = 0; i < filtered.length; i++) {
-      next = (next + delta + filtered.length) % filtered.length;
-      if (!filtered[next]?.disabled) {
-        setActiveIndex(next);
-        return;
-      }
+  const removeMultiValue = (val: string) => {
+    if (disabled) return;
+    setSelectedMulti(selectedMulti.filter((v) => v !== val));
+    inputRef.current?.focus();
+  };
+
+  const findEnabledIndex = (start: number, step: 1 | -1): number => {
+    if (entries.length === 0) return -1;
+    let idx = start;
+    for (let i = 0; i < entries.length; i++) {
+      if (!entries[idx]?.disabled) return idx;
+      idx = (idx + step + entries.length) % entries.length;
     }
+    return -1;
+  };
+
+  const moveHighlight = (delta: 1 | -1) => {
+    if (entries.length === 0) return;
+    const start =
+      safeIndex < 0
+        ? delta > 0
+          ? 0
+          : entries.length - 1
+        : (safeIndex + delta + entries.length) % entries.length;
+    const next = findEnabledIndex(start, delta);
+    if (next >= 0) setActiveIndex(next);
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -126,7 +258,8 @@ export function Combobox({
       e.preventDefault();
       if (!open) {
         setOpen(true);
-        setActiveIndex(0);
+        const first = findEnabledIndex(0, 1);
+        setActiveIndex(first >= 0 ? first : 0);
       } else {
         moveHighlight(1);
       }
@@ -134,22 +267,40 @@ export function Combobox({
       e.preventDefault();
       if (!open) {
         setOpen(true);
-        setActiveIndex(Math.max(0, filtered.length - 1));
+        const last = findEnabledIndex(Math.max(0, entries.length - 1), -1);
+        setActiveIndex(last >= 0 ? last : 0);
       } else {
         moveHighlight(-1);
       }
+    } else if (e.key === 'Home' && open) {
+      e.preventDefault();
+      const first = findEnabledIndex(0, 1);
+      if (first >= 0) setActiveIndex(first);
+    } else if (e.key === 'End' && open) {
+      e.preventDefault();
+      const last = findEnabledIndex(Math.max(0, entries.length - 1), -1);
+      if (last >= 0) setActiveIndex(last);
     } else if (e.key === 'Enter' && open) {
       e.preventDefault();
-      const target = filtered[safeIndex];
-      if (target && !target.disabled) selectOption(target);
+      const target = entries[safeIndex];
+      if (target && !target.disabled) selectEntry(target);
     } else if (e.key === 'Escape' && open) {
       e.preventDefault();
       setOpen(false);
       setQuery('');
+    } else if (
+      e.key === 'Backspace' &&
+      multiple &&
+      query.length === 0 &&
+      selectedMulti.length > 0
+    ) {
+      e.preventDefault();
+      setSelectedMulti(selectedMulti.slice(0, -1));
     }
   };
 
-  const displayValue = open ? query : (selectedOption?.label ?? '');
+  const displayValue = multiple ? query : open ? query : (selectedOption?.label ?? '');
+  const hasSelection = multiple ? selectedMulti.length > 0 : Boolean(selected);
   const activeOptionId =
     open && safeIndex >= 0 ? `${listboxId}-opt-${safeIndex}` : undefined;
 
@@ -159,6 +310,7 @@ export function Combobox({
       className={cx(
         'ms-combobox',
         `ms-combobox--${size}`,
+        multiple && 'ms-combobox--multiple',
         invalid && 'ms-combobox--invalid',
         disabled && 'ms-combobox--disabled',
         className,
@@ -166,39 +318,81 @@ export function Combobox({
       {...rest}
     >
       <div className="ms-combobox__control">
-        <input
-          ref={inputRef}
-          type="text"
-          role="combobox"
-          aria-label={label}
-          aria-expanded={open}
-          aria-controls={listboxId}
-          aria-autocomplete="list"
-          aria-activedescendant={activeOptionId}
-          aria-invalid={invalid || undefined}
-          disabled={disabled}
-          value={displayValue}
-          placeholder={selectedOption ? selectedOption.label : placeholder}
-          className="ms-combobox__input"
-          onFocus={() => {
-            if (!disabled) setOpen(true);
-          }}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setActiveIndex(0);
-            if (!open) setOpen(true);
-          }}
-          onKeyDown={handleKeyDown}
-        />
+        <div className="ms-combobox__field">
+          {multiple &&
+            selectedMultiOptions.map((opt) => (
+              <span key={opt.value} className="ms-combobox__chip">
+                <span className="ms-combobox__chip-label">{opt.label}</span>
+                {!disabled && (
+                  <button
+                    type="button"
+                    className="ms-combobox__chip-remove"
+                    aria-label={`Quitar ${opt.label}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      removeMultiValue(opt.value);
+                    }}
+                  >
+                    <PixelIcon name="close" size={10} />
+                  </button>
+                )}
+              </span>
+            ))}
 
-        {clearable && selected && !disabled && (
+          <input
+            ref={inputRef}
+            type="text"
+            role="combobox"
+            aria-label={label}
+            aria-expanded={open}
+            aria-controls={listboxId}
+            aria-autocomplete="list"
+            aria-activedescendant={activeOptionId}
+            aria-invalid={invalid || undefined}
+            aria-busy={loading || undefined}
+            disabled={disabled}
+            value={displayValue}
+            placeholder={
+              multiple
+                ? selectedMulti.length === 0
+                  ? placeholder
+                  : ''
+                : selectedOption
+                  ? selectedOption.label
+                  : placeholder
+            }
+            className="ms-combobox__input"
+            onFocus={() => {
+              if (!disabled) setOpen(true);
+            }}
+            onChange={(e) => {
+              const nextQuery = e.target.value;
+              setQuery(nextQuery);
+              onSearchChange?.(nextQuery);
+              setActiveIndex(0);
+              if (!open) setOpen(true);
+            }}
+            onKeyDown={handleKeyDown}
+          />
+        </div>
+
+        {loading && (
+          <span className="ms-combobox__spinner" role="status" aria-label={loadingMessage} />
+        )}
+
+        {clearable && hasSelection && !disabled && (
           <button
             type="button"
             className="ms-combobox__icon-btn"
             aria-label="Limpiar selección"
             onClick={() => {
-              setSelected('');
+              if (multiple) {
+                setSelectedMulti([]);
+              } else {
+                setSelected('');
+              }
               setQuery('');
+              onSearchChange?.('');
               inputRef.current?.focus();
             }}
           >
@@ -223,16 +417,27 @@ export function Combobox({
       </div>
 
       {open && (
-        <ul id={listboxId} role="listbox" aria-label={label} className="ms-combobox__listbox">
-          {filtered.length === 0 ? (
+        <ul
+          id={listboxId}
+          role="listbox"
+          aria-label={label}
+          aria-multiselectable={multiple || undefined}
+          className="ms-combobox__listbox"
+        >
+          {loading ? (
+            <li className="ms-combobox__status" role="status">
+              {loadingMessage}
+            </li>
+          ) : entries.length === 0 ? (
             <li className="ms-combobox__empty">{emptyMessage}</li>
           ) : (
-            filtered.map((opt, idx) => {
-              const isSelected = opt.value === selected;
+            entries.map((opt, idx) => {
+              const isSelected = !opt.__isCreate &&
+                (multiple ? selectedMulti.includes(opt.value) : opt.value === selected);
               const isActive = idx === safeIndex;
               return (
                 <li
-                  key={opt.value}
+                  key={opt.__isCreate ? `__create__:${opt.value}` : opt.value}
                   id={`${listboxId}-opt-${idx}`}
                   role="option"
                   aria-selected={isSelected}
@@ -241,19 +446,24 @@ export function Combobox({
                     'ms-combobox__option',
                     isActive && 'ms-combobox__option--active',
                     isSelected && 'ms-combobox__option--selected',
+                    opt.__isCreate && 'ms-combobox__option--create',
                     opt.disabled && 'ms-combobox__option--disabled',
                   )}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onMouseDown={(e) => {
                     e.preventDefault();
-                    selectOption(opt);
+                    selectEntry(opt);
                   }}
                 >
                   <div className="ms-combobox__option-text">
                     <span>{opt.label}</span>
                     {opt.description && <small>{opt.description}</small>}
                   </div>
-                  {isSelected && <PixelIcon name="check" size={13} />}
+                  {opt.__isCreate ? (
+                    <PixelIcon name="plus" size={12} />
+                  ) : (
+                    isSelected && <PixelIcon name="check" size={13} />
+                  )}
                 </li>
               );
             })

@@ -1,16 +1,18 @@
 'use client';
 
-import { useState, type HTMLAttributes } from 'react';
+import { useEffect, useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx';
+import {
+  describePolarSector,
+  normalizePolarData,
+  type NormalizedPolarSegment,
+  type PolarChartDatum,
+} from '../../lib/polar-chart';
 import './donut-chart.css';
 
-export interface DonutChartDatum {
-  label: string;
-  value: number;
-  color?: string;
-}
+export type DonutChartDatum = PolarChartDatum;
 
-export interface DonutChartProps extends HTMLAttributes<HTMLDivElement> {
+export interface DonutChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onInvalid'> {
   data: readonly DonutChartDatum[];
   /** Diámetro del gráfico en px (por defecto 180). */
   size?: number;
@@ -18,121 +20,197 @@ export interface DonutChartProps extends HTMLAttributes<HTMLDivElement> {
   thickness?: number;
   /** Texto descriptivo en el centro cuando no hay segmento activo. */
   centerLabel?: string;
+  /** Texto mostrado cuando no hay datos o el total es 0. */
+  emptyMessage?: string;
   showLegend?: boolean;
+  legendPosition?: 'right' | 'bottom';
+  renderLegendLabel?: (segment: NormalizedPolarSegment) => ReactNode;
+  showTooltip?: boolean;
+  formatTooltip?: (segment: NormalizedPolarSegment) => ReactNode;
+  /** Callback notificado cuando se detectan valores inválidos (NaN, Infinity o negativos). */
+  onInvalid?: (reasons: string[]) => void;
   /** Etiqueta accesible para el SVG. */
   label?: string;
 }
-
-const DEFAULT_COLORS = [
-  'var(--ms-color-chart-1)',
-  'var(--ms-color-chart-2)',
-  'var(--ms-color-chart-3)',
-  'var(--ms-color-chart-4)',
-  'var(--ms-color-chart-5)',
-  'var(--ms-color-chart-6)',
-];
 
 export function DonutChart({
   data,
   size = 180,
   thickness = 28,
   centerLabel = 'TOTAL',
+  emptyMessage = 'Sin datos para graficar (total 0)',
   showLegend = true,
+  legendPosition = 'right',
+  renderLegendLabel,
+  showTooltip = true,
+  formatTooltip,
+  onInvalid,
   label = 'Gráfico de dona',
   className,
   ...rest
 }: DonutChartProps) {
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [activeUid, setActiveUid] = useState<string | null>(null);
 
-  const safeData = data.filter((d) => d.value > 0);
-  const total = safeData.reduce((acc, d) => acc + d.value, 0);
-  const radius = Math.max(12, (size - thickness) / 2);
-  const circumference = 2 * Math.PI * radius;
+  const safeSize = Number.isFinite(size) && size >= 64 ? size : 180;
+  const safeThickness =
+    Number.isFinite(thickness) && thickness >= 6
+      ? Math.min(thickness, Math.floor(safeSize / 2) - 4)
+      : 28;
 
-  const segments = safeData.reduce<
-    Array<DonutChartDatum & { color: string; dash: number; offset: number; pct: number }>
-  >((acc, item, idx) => {
-    const prevUsed = acc.reduce((s, x) => s + x.dash, 0);
-    const ratio = total > 0 ? item.value / total : 0;
-    const dash = ratio * circumference;
-    acc.push({
-      ...item,
-      color: item.color ?? DEFAULT_COLORS[idx % DEFAULT_COLORS.length]!,
-      dash,
-      offset: -prevUsed,
-      pct: Math.round(ratio * 100),
-    });
-    return acc;
-  }, []);
+  const normalized = useMemo(() => normalizePolarData(data), [data]);
 
-  const active = activeIdx !== null ? segments[activeIdx] ?? null : null;
+  useEffect(() => {
+    if (normalized.invalidEntries.length > 0) {
+      onInvalid?.(normalized.invalidEntries.map((e) => e.reason));
+    }
+  }, [normalized.invalidEntries, onInvalid]);
+
+  const outerR = safeSize / 2 - 6;
+  const innerR = Math.max(8, outerR - safeThickness);
+  const center = safeSize / 2;
+
+  const active = useMemo(
+    () => normalized.segments.find((s) => s.uid === activeUid) ?? null,
+    [activeUid, normalized.segments],
+  );
 
   return (
-    <div className={cx('ms-donut', className)} {...rest}>
-      <div className="ms-donut__chart" style={{ width: size, height: size }}>
-        <svg
-          width={size}
-          height={size}
-          viewBox={`0 0 ${size} ${size}`}
-          role="img"
-          aria-label={`${label}: total ${total}`}
-        >
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke="var(--ms-color-border-muted)"
-            strokeWidth={thickness}
-          />
-          <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
-            {segments.map((seg, idx) => (
-              <circle
-                key={seg.label}
-                cx={size / 2}
-                cy={size / 2}
-                r={radius}
-                fill="none"
-                stroke={seg.color}
-                strokeWidth={activeIdx === idx ? thickness + 4 : thickness}
-                strokeDasharray={`${Math.max(0, seg.dash - 2)} ${circumference}`}
-                strokeDashoffset={seg.offset}
-                className="ms-donut__slice"
-                onMouseEnter={() => setActiveIdx(idx)}
-                onMouseLeave={() => setActiveIdx(null)}
-              />
-            ))}
-          </g>
-        </svg>
-
-        <div className="ms-donut__center" aria-live="polite">
-          <strong className="ms-donut__value">{active ? `${active.pct}%` : total}</strong>
-          <span className="ms-donut__label">{active ? active.label : centerLabel}</span>
-        </div>
-      </div>
-
-      {showLegend && segments.length > 0 && (
-        <ul className="ms-donut__legend">
-          {segments.map((seg, idx) => (
-            <li key={seg.label}>
-              <button
-                type="button"
-                className={cx('ms-donut__legend-btn', activeIdx === idx && 'ms-donut__legend-btn--active')}
-                onMouseEnter={() => setActiveIdx(idx)}
-                onMouseLeave={() => setActiveIdx(null)}
-                onFocus={() => setActiveIdx(idx)}
-                onBlur={() => setActiveIdx(null)}
-              >
-                <span className="ms-donut__swatch" style={{ backgroundColor: seg.color }} />
-                <span className="ms-donut__legend-name">{seg.label}</span>
-                <span className="ms-donut__legend-val">
-                  {seg.value} ({seg.pct}%)
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+    <div
+      className={cx(
+        'ms-donut',
+        legendPosition === 'bottom' && 'ms-donut--bottom',
+        className,
       )}
+      {...rest}
+    >
+      {normalized.invalidEntries.length > 0 && (
+        <div role="alert" className="ms-donut__alert">
+          Datos inválidos omitidos: {normalized.invalidEntries.map((e) => e.reason).join(' ')}
+        </div>
+      )}
+
+      <div className="ms-donut__body">
+        <div className="ms-donut__chart" style={{ width: safeSize, height: safeSize }}>
+          <svg
+            width={safeSize}
+            height={safeSize}
+            viewBox={`0 0 ${safeSize} ${safeSize}`}
+            role={normalized.isZeroTotal ? 'img' : 'group'}
+            aria-label={
+              normalized.isZeroTotal
+                ? `${label}: ${emptyMessage}`
+                : `${label}: total ${normalized.total}`
+            }
+          >
+            <circle
+              cx={center}
+              cy={center}
+              r={(outerR + innerR) / 2}
+              fill="none"
+              stroke="var(--ms-color-border-muted)"
+              strokeWidth={outerR - innerR}
+            />
+            {!normalized.isZeroTotal &&
+              normalized.segments.map((seg) => {
+                if (seg.value === 0) return null;
+                const isSelected = seg.uid === activeUid;
+                const dPath = describePolarSector(
+                  center,
+                  center,
+                  isSelected ? outerR + 3 : outerR,
+                  innerR,
+                  seg.startAngle,
+                  seg.endAngle,
+                );
+                if (!dPath) return null;
+                return (
+                  <path
+                    key={seg.uid}
+                    d={dPath}
+                    fill={seg.color}
+                    stroke="var(--ms-color-surface)"
+                    strokeWidth={normalized.segments.filter((s) => s.value > 0).length > 1 ? 2 : 0}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`${seg.label}: ${seg.value} (${seg.pct}%)`}
+                    aria-pressed={isSelected}
+                    className={cx('ms-donut__slice', isSelected && 'ms-donut__slice--active')}
+                    onMouseEnter={() => setActiveUid(seg.uid)}
+                    onMouseLeave={() => setActiveUid(null)}
+                    onFocus={() => setActiveUid(seg.uid)}
+                    onBlur={() => setActiveUid(null)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveUid((prev) => (prev === seg.uid ? null : seg.uid));
+                      }
+                    }}
+                  />
+                );
+              })}
+          </svg>
+
+          <div className="ms-donut__center" aria-live="polite">
+            <strong className="ms-donut__value">
+              {active ? `${active.pct}%` : normalized.total}
+            </strong>
+            <span className="ms-donut__label">
+              {active ? active.label : normalized.isZeroTotal ? '0%' : centerLabel}
+            </span>
+          </div>
+
+          {showTooltip && active && (
+            <div role="status" className="ms-donut__tooltip">
+              {formatTooltip ? (
+                formatTooltip(active)
+              ) : (
+                <>
+                  <strong>{active.label}</strong>: {active.value} ({active.pct}%)
+                </>
+              )}
+            </div>
+          )}
+        </div>
+
+        {normalized.isZeroTotal && (
+          <p className="ms-donut__empty" role="status">
+            {emptyMessage}
+          </p>
+        )}
+
+        {showLegend && normalized.segments.length > 0 && (
+          <ul className="ms-donut__legend" aria-label={`Leyenda de ${label}`}>
+            {normalized.segments.map((seg) => {
+              const isSelected = activeUid === seg.uid;
+              return (
+                <li key={seg.uid}>
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    className={cx(
+                      'ms-donut__legend-btn',
+                      isSelected && 'ms-donut__legend-btn--active',
+                    )}
+                    onMouseEnter={() => setActiveUid(seg.uid)}
+                    onMouseLeave={() => setActiveUid(null)}
+                    onFocus={() => setActiveUid(seg.uid)}
+                    onBlur={() => setActiveUid(null)}
+                    onClick={() => setActiveUid((prev) => (prev === seg.uid ? null : seg.uid))}
+                  >
+                    <span className="ms-donut__swatch" style={{ backgroundColor: seg.color }} />
+                    <span className="ms-donut__legend-name">
+                      {renderLegendLabel ? renderLegendLabel(seg) : seg.label}
+                    </span>
+                    <span className="ms-donut__legend-val">
+                      {seg.value} ({seg.pct}%)
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }

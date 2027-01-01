@@ -28,5 +28,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Contenedor centrado' }],
+  a11y: [
+    "Preserva márgenes laterales cómodos en móvil y escritorio para facilitar la lectura de líneas de hasta ~75 caracteres.",
+    "Admite polimorfismo o composición con etiquetas semánticas (<main>, <section>) sin romper estilos.",
+  ],
   keywords: ['layout', 'wrapper', 'width'],
 });

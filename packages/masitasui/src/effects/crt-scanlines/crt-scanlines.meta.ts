@@ -31,5 +31,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Monitor retro con líneas sutiles' }],
+  a11y: [
+    "Aplica pointer-events: none y aria-hidden=\"true\" para no bloquear interacciones del contenido subyacente.",
+    "Detiene el barrido vertical de líneas automáticamente bajo prefers-reduced-motion.",
+  ],
   keywords: ['crt', 'retro', 'monitor', 'overlay'],
 });

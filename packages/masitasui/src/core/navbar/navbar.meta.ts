@@ -37,5 +37,9 @@ export default defineItem({
     },
   },
   examples: [{ name: 'basic', title: 'Barra de aplicación con estado activo' }],
+  a11y: [
+    "Usa <header> y <nav> semánticos con etiqueta diferenciada y enlaces navegables por Tab.",
+    "El menú colapsable móvil expone aria-expanded y permite cerrarse con Escape.",
+  ],
   keywords: ['header', 'topbar', 'navigation'],
 });
