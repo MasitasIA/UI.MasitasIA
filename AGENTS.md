@@ -1,6 +1,6 @@
 # AGENTS.md — Guía de ingeniería para MasitasUI (`@masitasia/ui`)
 
-Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA** (estado actual: **v0.6.0**, **77 componentes** + **4 blocks CLI**).
+Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA** (estado actual: **v0.7.0**, **78 componentes** + **4 blocks CLI**).
 
 ---
 
@@ -14,25 +14,25 @@ Este documento define las reglas de arquitectura, convenciones, restricciones t�
 
 ---
 
-## 2. Estructura del monorepo (v0.6.0 — 77 componentes + 4 blocks CLI)
+## 2. Estructura del monorepo (v0.7.0 — 78 componentes + 4 blocks CLI)
 
 ```text
 masitasui/
 ├─ masitas.config.ts              # Configuración única centralizada
 ├─ playwright.config.ts           # Pruebas E2E en navegador real (Chromium por defecto)
 ├─ wrangler.jsonc                 # Deploy en Cloudflare Workers (Static Assets)
-├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (0.1.0 – 0.5.0)
+├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (0.1.0 – 0.6.0)
 ├─ e2e/                           # Suite Playwright E2E sobre la web de docs
 ├─ packages/masitasui/
 │  ├─ src/
 │  │  ├─ core/                    # Componentes Core UI (39)
 │  │  ├─ layouts/                 # Layouts (7)
-│  │  ├─ pixel-art/               # Componentes Pixel Art (9)
+│  │  ├─ pixel-art/               # Componentes Pixel Art (10, incluye PixelFrame)
 │  │  ├─ backgrounds/             # Fondos (3)
 │  │  ├─ animations/              # Animaciones (3)
 │  │  ├─ effects/                 # Efectos visuales (4)
 │  │  ├─ data-viz/                # Visualización de datos (12)
-│  │  ├─ lib/                     # Utilidades compartidas (cx, tokens, hooks, polar-chart)
+│  │  ├─ lib/                     # Utilidades compartidas (cx, corners, tokens, hooks, polar-chart)
 │  │  └─ styles/                  # tokens.css y fuentes Silkscreen (.woff2)
 │  ├─ cli/                        # CLI (init, add, block, theme, update, remove, doctor, list, diff)
 │  ├─ meta.ts                     # Tipos y categorías del catálogo
@@ -65,7 +65,7 @@ masitasui/
 
 - **Aislamiento por capas**: todos los estilos de la librería viven dentro de `@layer masitas`. Los estilos propios de la documentación viven en `@layer docs` (`apps/docs/src/docs.css`).
 - **Tokens `--ms-*`**: usar exclusivamente variables de `packages/masitasui/src/styles/tokens.css` (generado desde `src/lib/design-tokens.ts`).
-- **Bordes redondeados Pixel Art**: soportados mediante `corners="sharp | pixel | pixel-lg"`, `data-corners` global desde `MasitasProvider` y clases utilitarias `.ms-corners-pixel` / `.ms-corners-pixel-lg`.
+- **Bordes redondeados y círculos Pixel Art (v0.7.0)**: motor CSS generado matemáticamente desde `scripts/generate-tokens.ts` usando `clip-path: polygon(evenodd, ...)` en `::after` con 6 geometrías (`sharp | pixel | pixel-lg | pixel-xl | pill | circle`), 5 estilos de contorno (`solid | bevel | double | dashed | none`), prop nativa `corners` + `borderStyle` en 27 componentes + `<PixelFrame>`, y `cornersScope="buttons | all"` en `MasitasProvider`.
 - **Modo claro / oscuro (`data-theme`)**:
   - `tokens.css` controla `color-scheme` sobre `[data-theme='light']`, `[data-theme='dark']` y `[data-theme='system']` usando `light-dark(...)`.
   - **CRÍTICO**: nunca declarar `color-scheme` en `:root` dentro de `@layer docs` ni fuera de `@layer masitas`, ya que pisaría `[data-theme='light' | 'dark']` y rompería el cambio manual de tema.

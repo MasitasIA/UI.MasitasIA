@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { matrixToPath } from '../../lib/pixel-matrix';
 import './pixel-avatar.css';
@@ -8,6 +9,8 @@ export interface PixelAvatarProps extends Omit<SVGProps<SVGSVGElement>, 'childre
   seed: string;
   size?: number;
   label?: string;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 const PALETTES: ReadonlyArray<readonly [bg: string, fg: string, accent: string]> = [
@@ -60,6 +63,8 @@ export function PixelAvatar({
   seed,
   size = 44,
   label,
+  corners,
+  borderStyle,
   className,
   ...rest
 }: PixelAvatarProps) {
@@ -69,7 +74,7 @@ export function PixelAvatar({
   const d1 = matrixToPath(primary);
   const d2 = matrixToPath(secondary);
 
-  return (
+  const svg = (
     <svg
       viewBox="0 0 9 9"
       width={size}
@@ -77,7 +82,7 @@ export function PixelAvatar({
       shapeRendering="crispEdges"
       role="img"
       aria-label={label ?? `Avatar pixelado de ${seed}`}
-      className={cx('ms-pavatar', className)}
+      className={cx('ms-pavatar', !corners && !borderStyle && className)}
       {...rest}
     >
       <rect width="9" height="9" fill={bg} />
@@ -86,5 +91,16 @@ export function PixelAvatar({
         {d2 && <path d={d2} fill={accent} />}
       </g>
     </svg>
+  );
+
+  if (!corners && !borderStyle) return svg;
+
+  return (
+    <span
+      className={cx('ms-pavatar-wrap', cornerClasses(corners, borderStyle), className)}
+      style={{ display: 'inline-flex', width: size, height: size, overflow: 'hidden' }}
+    >
+      {svg}
+    </span>
   );
 }

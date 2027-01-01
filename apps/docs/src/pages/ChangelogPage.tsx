@@ -22,10 +22,26 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '0.6.0',
+    version: '0.7.0',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Expansión integral del sistema de bordes redondeados Pixel Art (6 geometrías incluyendo cápsulas y círculos Bresenham 16×16, 5 estilos de borde, 27 componentes con props nativas y nuevo componente <PixelFrame>, llegando a 78 componentes).',
+    highlights: [
+      'Motor CSS matemático en tokens.css con polygon(evenodd, ...) para 6 formas pixel art: sharp, pixel (1 paso), pixel-lg (2 pasos), pixel-xl (curva Bresenham 3 pasos), pill (cápsula) y circle (círculo pixel art 16×16 con aspect-ratio: 1).',
+      '5 estilos de contorno compatibles con todas las formas: solid, bevel (bisel 3D 16-bit), double (doble marco RPG), dashed (punteado pixelado) y none (silueta pura), con outline-offset interno para preservar el foco accesible.',
+      'Nuevo componente utilitario <PixelFrame> con sombra dura exterior vía filter: drop-shadow (funciona incluso en círculos y píldoras) + nueva utilidad lib/corners.ts.',
+      'Props nativas corners y borderStyle incorporadas en 27 componentes clave (Button, IconButton, Badge, Avatar, PixelAvatar, Card, PixelPanel, PixelCard, Alert, EmptyState, Modal, Drawer, BentoItem, Input, Textarea, Select, Combobox, DatePicker, FileUpload, Stepper, TreeView, PixelDialogue, PixelInventory, PixelQuestLog, PixelCraftingGrid, StatCard y ChartsContainer/PixelBarChart).',
+      'MasitasProvider suma cornersScope="buttons | all" para aplicar el redondeado pixel art globalmente a botones o a toda la app; CLI `theme` y laboratorio `/bordes` renovados; Roadmap actualizado marcando v0.8.0 como la Gran Auditoría Integral rumbo a 1.0.0.',
+    ],
+    newComponents: [{ name: 'pixel-frame', label: 'PixelFrame' }],
+  },
+  {
+    version: '0.6.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Salto en experiencia de desarrollo (CLI `theme` y `block`), exportador interactivo en /temas, optimización de code-splitting en la documentación y pruebas E2E en navegador real con Playwright.',
     highlights: [

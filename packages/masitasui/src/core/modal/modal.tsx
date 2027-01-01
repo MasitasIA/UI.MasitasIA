@@ -8,6 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
 import './modal.css';
@@ -24,6 +25,8 @@ export interface ModalProps
   closeOnBackdrop?: boolean;
   showCloseButton?: boolean;
   closeLabel?: string;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export function Modal({
@@ -36,6 +39,8 @@ export function Modal({
   closeOnBackdrop = true,
   showCloseButton = true,
   closeLabel = 'Cerrar diálogo',
+  corners,
+  borderStyle,
   className,
   children,
   ...rest
@@ -82,7 +87,7 @@ export function Modal({
         }
         pressedOutsideRef.current = false;
       }}
-      className={cx('ms-modal', `ms-modal--${size}`, className)}
+      className={cx('ms-modal', `ms-modal--${size}`, cornerClasses(corners, borderStyle), className)}
       {...rest}
     >
       {(title || showCloseButton) && (

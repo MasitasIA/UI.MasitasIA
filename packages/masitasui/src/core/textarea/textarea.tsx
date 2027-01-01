@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef, type TextareaHTMLAttributes } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useFormFieldContext } from '../form-field/form-field';
 import './textarea.css';
@@ -8,6 +9,8 @@ import './textarea.css';
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   invalid?: boolean;
   resize?: 'vertical' | 'none' | 'both';
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
@@ -15,6 +18,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
     id,
     invalid,
     resize = 'vertical',
+    corners,
+    borderStyle,
     rows = 4,
     disabled,
     required,
@@ -30,7 +35,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   const isRequired = required ?? field?.required ?? false;
   const describedBy = [ariaDescribedBy, field?.describedBy].filter(Boolean).join(' ') || undefined;
 
-  return (
+  const hasCustomCorners = Boolean(corners || borderStyle);
+  const textareaEl = (
     <textarea
       ref={ref}
       id={id ?? field?.id}
@@ -43,9 +49,24 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         'ms-textarea',
         `ms-textarea--resize-${resize}`,
         isInvalid && 'ms-textarea--invalid',
-        className,
+        hasCustomCorners ? 'ms-textarea--embedded' : className,
       )}
       {...rest}
     />
+  );
+
+  if (!hasCustomCorners) return textareaEl;
+
+  return (
+    <div
+      className={cx(
+        'ms-textarea-wrap',
+        isInvalid && 'ms-textarea-wrap--invalid',
+        cornerClasses(corners, borderStyle),
+        className,
+      )}
+    >
+      {textareaEl}
+    </div>
   );
 });

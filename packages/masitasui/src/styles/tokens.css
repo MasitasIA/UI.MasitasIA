@@ -2,9 +2,8 @@
  * MasitasUI — tokens de diseño.
  * ARCHIVO GENERADO por scripts/generate-tokens.ts desde src/lib/design-tokens.ts. No editar a mano.
  *
- * Solo declara custom properties (--ms-*) y la fuente pixel: no aplica estilos a tu proyecto.
+ * Solo declara custom properties (--ms-*), fuente pixel y utilidades de esquinas pixel art.
  * Modo de color: agregá data-theme="light" | "dark" | "system" en <html> o en cualquier contenedor.
- * Sin data-theme, los componentes se ven en modo claro.
  * Fuente: Silkscreen (SIL Open Font License 1.1, ver fonts/OFL.txt).
  */
 
@@ -248,6 +247,7 @@
     --ms-color-chart-5: var(--ms-chart-5-light);
     --ms-color-chart-6: var(--ms-chart-6-light);
     --ms-border-width: var(--ms-px);
+    --ms-corner-border: var(--ms-color-border);
     --ms-focus-width: calc(var(--ms-px) * 2);
     --ms-focus-offset: calc(var(--ms-px) * 2);
     --ms-shadow-sm: var(--ms-px) var(--ms-px) 0 0 var(--ms-color-shadow);
@@ -464,143 +464,559 @@
   }
 
   /* =========================================================================
-     Esquinas redondeadas pixel art (escalonadas con --ms-px, CSS puro)
-     - data-corners="pixel" | "pixel-lg" en <html> / MasitasProvider aplica
-       esquinas pixel redondeadas automáticamente a botones (.ms-btn y .ms-icon-btn).
-     - Las clases .ms-corners-pixel / .ms-corners-pixel-lg permiten aplicar
-       el mismo borde pixelado opcionalmente en cualquier otro componente.
+     Motor de esquinas redondeadas Pixel Art y estilos de borde (v0.7.0, CSS puro)
+     - Formas: sharp | pixel | pixel-lg | pixel-xl | pill | circle (Bresenham 16×16)
+     - Estilos de borde: solid | bevel | double | dashed | none
+     - Alcance global: data-corners="..." afecta botones por defecto;
+       con data-corners-scope="all" (<MasitasProvider cornersScope="all">) se aplica
+       automáticamente a contenedores, formularios, overlays y Pixel Art compatibles.
      ========================================================================= */
-  .ms-corners-pixel.ms-corners-pixel:not(.ms-combobox):not(.ms-datepicker),
+
+  .ms-corners-pixel.ms-corners-pixel:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload),
   .ms-combobox.ms-corners-pixel > .ms-combobox__control,
   .ms-datepicker.ms-corners-pixel > .ms-datepicker__trigger,
-  [data-corners='pixel'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel-lg) {
+  .ms-upload.ms-corners-pixel > .ms-upload__zone,
+  [data-corners='pixel'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners='pixel'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-combobox__control,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-datepicker__trigger,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) {
     position: relative;
     border: none;
     box-shadow: none;
-    clip-path: polygon(
-      0 calc(var(--ms-px) * 2),
-      var(--ms-px) calc(var(--ms-px) * 2),
-      var(--ms-px) var(--ms-px),
-      calc(var(--ms-px) * 2) var(--ms-px),
-      calc(var(--ms-px) * 2) 0,
-      calc(100% - var(--ms-px) * 2) 0,
-      calc(100% - var(--ms-px) * 2) var(--ms-px),
-      calc(100% - var(--ms-px)) var(--ms-px),
-      calc(100% - var(--ms-px)) calc(var(--ms-px) * 2),
-      100% calc(var(--ms-px) * 2),
-      100% calc(100% - var(--ms-px) * 2),
-      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 2),
-      calc(100% - var(--ms-px)) calc(100% - var(--ms-px)),
-      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px)),
-      calc(100% - var(--ms-px) * 2) 100%,
-      calc(var(--ms-px) * 2) 100%,
-      calc(var(--ms-px) * 2) calc(100% - var(--ms-px)),
-      var(--ms-px) calc(100% - var(--ms-px)),
-      var(--ms-px) calc(100% - var(--ms-px) * 2),
-      0 calc(100% - var(--ms-px) * 2)
-    );
+    --ms-corner-clip: polygon(calc(100% - calc(var(--ms-px) * 2)) 0, calc(100% - calc(var(--ms-px) * 2)) var(--ms-px), calc(100% - var(--ms-px)) var(--ms-px), calc(100% - var(--ms-px)) calc(var(--ms-px) * 2), 100% calc(var(--ms-px) * 2), 100% calc(100% - calc(var(--ms-px) * 2)), calc(100% - var(--ms-px)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - var(--ms-px)) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 2)) 100%, calc(var(--ms-px) * 2) 100%, calc(var(--ms-px) * 2) calc(100% - var(--ms-px)), var(--ms-px) calc(100% - var(--ms-px)), var(--ms-px) calc(100% - calc(var(--ms-px) * 2)), 0 calc(100% - calc(var(--ms-px) * 2)), 0 calc(var(--ms-px) * 2), var(--ms-px) calc(var(--ms-px) * 2), var(--ms-px) var(--ms-px), calc(var(--ms-px) * 2) var(--ms-px), calc(var(--ms-px) * 2) 0);
+    --ms-corner-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ms-px) * 2) var(--ms-px), calc(var(--ms-px) * 2) calc(var(--ms-px) * 2), var(--ms-px) calc(var(--ms-px) * 2), var(--ms-px) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 2) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 2) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - var(--ms-px)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - var(--ms-px)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 2)) var(--ms-px), calc(var(--ms-px) * 2) var(--ms-px));
+    --ms-corner-double-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ms-px) * 2) var(--ms-px), calc(var(--ms-px) * 2) calc(var(--ms-px) * 2), var(--ms-px) calc(var(--ms-px) * 2), var(--ms-px) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 2) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 2) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - var(--ms-px)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - var(--ms-px)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 2)) var(--ms-px), calc(var(--ms-px) * 2) var(--ms-px), 0 0, calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 2)) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 2) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 2) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 2), 0 0, calc(var(--ms-px) * 3) calc(var(--ms-px) * 3), calc(var(--ms-px) * 3) calc(100% - calc(var(--ms-px) * 3)), calc(100% - calc(var(--ms-px) * 3)) calc(100% - calc(var(--ms-px) * 3)), calc(100% - calc(var(--ms-px) * 3)) calc(var(--ms-px) * 3), calc(var(--ms-px) * 3) calc(var(--ms-px) * 3));
+    --ms-corner-pad-x: calc(var(--ms-px) * 2 + 4px);
+    --ms-corner-pad-y: calc(var(--ms-px) * 2);
+    --ms-corner-min-h: calc(var(--ms-px) * 6 + 16px);
+    clip-path: var(--ms-corner-clip);
   }
 
-  .ms-corners-pixel.ms-corners-pixel:not(.ms-combobox):not(.ms-datepicker)::after,
+  .ms-corners-pixel.ms-corners-pixel:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload)::after,
   .ms-combobox.ms-corners-pixel > .ms-combobox__control::after,
   .ms-datepicker.ms-corners-pixel > .ms-datepicker__trigger::after,
-  [data-corners='pixel'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel-lg)::after {
+  .ms-upload.ms-corners-pixel > .ms-upload__zone::after,
+  [data-corners='pixel'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners='pixel'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-combobox__control::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-datepicker__trigger::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    box-shadow:
-      inset 0 var(--ms-px) 0 0 var(--ms-color-border),
-      inset 0 calc(var(--ms-px) * -1) 0 0 var(--ms-color-border),
-      inset var(--ms-px) 0 0 0 var(--ms-color-border),
-      inset calc(var(--ms-px) * -1) 0 0 0 var(--ms-color-border);
-    background-repeat: no-repeat;
-    background-size: var(--ms-px) var(--ms-px);
-    background-image:
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border));
-    background-position:
-      left var(--ms-px) top var(--ms-px),
-      right var(--ms-px) top var(--ms-px),
-      left var(--ms-px) bottom var(--ms-px),
-      right var(--ms-px) bottom var(--ms-px);
+    background-color: var(--ms-corner-border, var(--ms-color-border));
+    clip-path: var(--ms-corner-ring);
   }
 
-  .ms-corners-pixel-lg.ms-corners-pixel-lg:not(.ms-combobox):not(.ms-datepicker),
+  .ms-corners-pixel-lg.ms-corners-pixel-lg:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload),
   .ms-combobox.ms-corners-pixel-lg > .ms-combobox__control,
   .ms-datepicker.ms-corners-pixel-lg > .ms-datepicker__trigger,
-  [data-corners='pixel-lg'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel) {
+  .ms-upload.ms-corners-pixel-lg > .ms-upload__zone,
+  [data-corners='pixel-lg'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners='pixel-lg'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-combobox__control,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-datepicker__trigger,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) {
     position: relative;
     border: none;
     box-shadow: none;
-    clip-path: polygon(
-      0 calc(var(--ms-px) * 3),
-      var(--ms-px) calc(var(--ms-px) * 3),
-      var(--ms-px) calc(var(--ms-px) * 2),
-      calc(var(--ms-px) * 2) calc(var(--ms-px) * 2),
-      calc(var(--ms-px) * 2) var(--ms-px),
-      calc(var(--ms-px) * 3) var(--ms-px),
-      calc(var(--ms-px) * 3) 0,
-      calc(100% - var(--ms-px) * 3) 0,
-      calc(100% - var(--ms-px) * 3) var(--ms-px),
-      calc(100% - var(--ms-px) * 2) var(--ms-px),
-      calc(100% - var(--ms-px) * 2) calc(var(--ms-px) * 2),
-      calc(100% - var(--ms-px)) calc(var(--ms-px) * 2),
-      calc(100% - var(--ms-px)) calc(var(--ms-px) * 3),
-      100% calc(var(--ms-px) * 3),
-      100% calc(100% - var(--ms-px) * 3),
-      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 3),
-      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 2),
-      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px) * 2),
-      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px)),
-      calc(100% - var(--ms-px) * 3) calc(100% - var(--ms-px)),
-      calc(100% - var(--ms-px) * 3) 100%,
-      calc(var(--ms-px) * 3) 100%,
-      calc(var(--ms-px) * 3) calc(100% - var(--ms-px)),
-      calc(var(--ms-px) * 2) calc(100% - var(--ms-px)),
-      calc(var(--ms-px) * 2) calc(100% - var(--ms-px) * 2),
-      var(--ms-px) calc(100% - var(--ms-px) * 2),
-      var(--ms-px) calc(100% - var(--ms-px) * 3),
-      0 calc(100% - var(--ms-px) * 3)
-    );
+    --ms-corner-clip: polygon(calc(100% - calc(var(--ms-px) * 3)) 0, calc(100% - calc(var(--ms-px) * 3)) var(--ms-px), calc(100% - calc(var(--ms-px) * 2)) var(--ms-px), calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 2), calc(100% - var(--ms-px)) calc(var(--ms-px) * 2), calc(100% - var(--ms-px)) calc(var(--ms-px) * 3), 100% calc(var(--ms-px) * 3), 100% calc(100% - calc(var(--ms-px) * 3)), calc(100% - var(--ms-px)) calc(100% - calc(var(--ms-px) * 3)), calc(100% - var(--ms-px)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 3)) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 3)) 100%, calc(var(--ms-px) * 3) 100%, calc(var(--ms-px) * 3) calc(100% - var(--ms-px)), calc(var(--ms-px) * 2) calc(100% - var(--ms-px)), calc(var(--ms-px) * 2) calc(100% - calc(var(--ms-px) * 2)), var(--ms-px) calc(100% - calc(var(--ms-px) * 2)), var(--ms-px) calc(100% - calc(var(--ms-px) * 3)), 0 calc(100% - calc(var(--ms-px) * 3)), 0 calc(var(--ms-px) * 3), var(--ms-px) calc(var(--ms-px) * 3), var(--ms-px) calc(var(--ms-px) * 2), calc(var(--ms-px) * 2) calc(var(--ms-px) * 2), calc(var(--ms-px) * 2) var(--ms-px), calc(var(--ms-px) * 3) var(--ms-px), calc(var(--ms-px) * 3) 0);
+    --ms-corner-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ms-px) * 3) var(--ms-px), calc(var(--ms-px) * 3) calc(var(--ms-px) * 2), calc(var(--ms-px) * 2) calc(var(--ms-px) * 2), calc(var(--ms-px) * 2) calc(var(--ms-px) * 3), var(--ms-px) calc(var(--ms-px) * 3), var(--ms-px) calc(100% - calc(var(--ms-px) * 3)), calc(var(--ms-px) * 2) calc(100% - calc(var(--ms-px) * 3)), calc(var(--ms-px) * 2) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 3) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 3) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 3)) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 3)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - calc(var(--ms-px) * 3)), calc(100% - var(--ms-px)) calc(100% - calc(var(--ms-px) * 3)), calc(100% - var(--ms-px)) calc(var(--ms-px) * 3), calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 3), calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 3)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 3)) var(--ms-px), calc(var(--ms-px) * 3) var(--ms-px));
+    --ms-corner-double-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ms-px) * 3) var(--ms-px), calc(var(--ms-px) * 3) calc(var(--ms-px) * 2), calc(var(--ms-px) * 2) calc(var(--ms-px) * 2), calc(var(--ms-px) * 2) calc(var(--ms-px) * 3), var(--ms-px) calc(var(--ms-px) * 3), var(--ms-px) calc(100% - calc(var(--ms-px) * 3)), calc(var(--ms-px) * 2) calc(100% - calc(var(--ms-px) * 3)), calc(var(--ms-px) * 2) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 3) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 3) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 3)) calc(100% - var(--ms-px)), calc(100% - calc(var(--ms-px) * 3)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - calc(var(--ms-px) * 2)), calc(100% - calc(var(--ms-px) * 2)) calc(100% - calc(var(--ms-px) * 3)), calc(100% - var(--ms-px)) calc(100% - calc(var(--ms-px) * 3)), calc(100% - var(--ms-px)) calc(var(--ms-px) * 3), calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 3), calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 3)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 3)) var(--ms-px), calc(var(--ms-px) * 3) var(--ms-px), 0 0, calc(100% - calc(var(--ms-px) * 3)) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 3)) calc(var(--ms-px) * 3), calc(100% - calc(var(--ms-px) * 2)) calc(var(--ms-px) * 3), calc(100% - calc(var(--ms-px) * 2)) calc(100% - calc(var(--ms-px) * 3)), calc(100% - calc(var(--ms-px) * 3)) calc(100% - calc(var(--ms-px) * 3)), calc(100% - calc(var(--ms-px) * 3)) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 3) calc(100% - calc(var(--ms-px) * 2)), calc(var(--ms-px) * 3) calc(100% - calc(var(--ms-px) * 3)), calc(var(--ms-px) * 2) calc(100% - calc(var(--ms-px) * 3)), calc(var(--ms-px) * 2) calc(var(--ms-px) * 3), calc(var(--ms-px) * 3) calc(var(--ms-px) * 3), calc(var(--ms-px) * 3) calc(var(--ms-px) * 2), calc(100% - calc(var(--ms-px) * 3)) calc(var(--ms-px) * 2), 0 0, calc(var(--ms-px) * 3) calc(var(--ms-px) * 3), calc(var(--ms-px) * 3) calc(100% - calc(var(--ms-px) * 3)), calc(100% - calc(var(--ms-px) * 3)) calc(100% - calc(var(--ms-px) * 3)), calc(100% - calc(var(--ms-px) * 3)) calc(var(--ms-px) * 3), calc(var(--ms-px) * 3) calc(var(--ms-px) * 3));
+    --ms-corner-pad-x: calc(var(--ms-px) * 3 + 4px);
+    --ms-corner-pad-y: calc(var(--ms-px) * 2);
+    --ms-corner-min-h: calc(var(--ms-px) * 7 + 16px);
+    clip-path: var(--ms-corner-clip);
   }
 
-  .ms-corners-pixel-lg.ms-corners-pixel-lg:not(.ms-combobox):not(.ms-datepicker)::after,
+  .ms-corners-pixel-lg.ms-corners-pixel-lg:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload)::after,
   .ms-combobox.ms-corners-pixel-lg > .ms-combobox__control::after,
   .ms-datepicker.ms-corners-pixel-lg > .ms-datepicker__trigger::after,
-  [data-corners='pixel-lg'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel)::after {
+  .ms-upload.ms-corners-pixel-lg > .ms-upload__zone::after,
+  [data-corners='pixel-lg'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners='pixel-lg'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-combobox__control::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-datepicker__trigger::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-lg'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-xl):not(.ms-corners-pill):not(.ms-corners-circle))::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
+    background-color: var(--ms-corner-border, var(--ms-color-border));
+    clip-path: var(--ms-corner-ring);
+  }
+
+  .ms-corners-pixel-xl.ms-corners-pixel-xl:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload),
+  .ms-combobox.ms-corners-pixel-xl > .ms-combobox__control,
+  .ms-datepicker.ms-corners-pixel-xl > .ms-datepicker__trigger,
+  .ms-upload.ms-corners-pixel-xl > .ms-upload__zone,
+  [data-corners='pixel-xl'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners='pixel-xl'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-combobox__control,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-datepicker__trigger,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)) {
+    position: relative;
+    border: none;
+    box-shadow: none;
+    --ms-corner-clip: polygon(calc(100% - min(calc(var(--ms-px) * 5), 50%)) 0, calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(var(--ms-px), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(var(--ms-px), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(var(--ms-px), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(var(--ms-px), 50%)) min(calc(var(--ms-px) * 5), 50%), 100% min(calc(var(--ms-px) * 5), 50%), 100% calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(var(--ms-px), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(var(--ms-px), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) 100%, min(calc(var(--ms-px) * 5), 50%) 100%, min(calc(var(--ms-px) * 5), 50%) calc(100% - min(var(--ms-px), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(var(--ms-px), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(var(--ms-px), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(var(--ms-px), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), 0 calc(100% - min(calc(var(--ms-px) * 5), 50%)), 0 min(calc(var(--ms-px) * 5), 50%), min(var(--ms-px), 50%) min(calc(var(--ms-px) * 5), 50%), min(var(--ms-px), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 3), 50%) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 5), 50%) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 5), 50%) 0);
+    --ms-corner-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, min(calc(var(--ms-px) * 5), 50%) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 5), 50%), min(var(--ms-px), 50%) min(calc(var(--ms-px) * 5), 50%), min(var(--ms-px), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(var(--ms-px), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(var(--ms-px), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 5), 50%) min(var(--ms-px), 50%));
+    --ms-corner-double-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, min(calc(var(--ms-px) * 5), 50%) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 5), 50%), min(var(--ms-px), 50%) min(calc(var(--ms-px) * 5), 50%), min(var(--ms-px), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(var(--ms-px), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(var(--ms-px), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 5), 50%) min(var(--ms-px), 50%), 0 0, calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 5), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 5), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 2), 50%), 0 0, min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 4), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 4), 50%) min(calc(var(--ms-px) * 5), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 5), 50%), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 4), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 4), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 4), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 4), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 4), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 4), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 3), 50%));
+    --ms-corner-pad-x: calc(var(--ms-px) * 5 + 4px);
+    --ms-corner-pad-y: calc(var(--ms-px) * 2 + 2px);
+    --ms-corner-min-h: calc(var(--ms-px) * 10 + 12px);
+    clip-path: var(--ms-corner-clip);
+  }
+
+  .ms-corners-pixel-xl.ms-corners-pixel-xl:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload)::after,
+  .ms-combobox.ms-corners-pixel-xl > .ms-combobox__control::after,
+  .ms-datepicker.ms-corners-pixel-xl > .ms-datepicker__trigger::after,
+  .ms-upload.ms-corners-pixel-xl > .ms-upload__zone::after,
+  [data-corners='pixel-xl'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners='pixel-xl'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-combobox__control::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle)) > .ms-datepicker__trigger::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pixel-xl'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pill):not(.ms-corners-circle))::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-color: var(--ms-corner-border, var(--ms-color-border));
+    clip-path: var(--ms-corner-ring);
+  }
+
+  .ms-corners-pill.ms-corners-pill:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload),
+  .ms-combobox.ms-corners-pill > .ms-combobox__control,
+  .ms-datepicker.ms-corners-pill > .ms-datepicker__trigger,
+  .ms-upload.ms-corners-pill > .ms-upload__zone,
+  [data-corners='pill'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners='pill'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)) > .ms-combobox__control,
+  [data-corners-scope='all'][data-corners='pill'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)) > .ms-datepicker__trigger,
+  [data-corners-scope='all'][data-corners='pill'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)),
+  [data-corners-scope='all'][data-corners='pill'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)) {
+    position: relative;
+    border: none;
+    box-shadow: none;
+    --ms-corner-clip: polygon(calc(100% - min(calc(var(--ms-px) * 7), 50%)) 0, calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(var(--ms-px), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(var(--ms-px), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(var(--ms-px), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(var(--ms-px), 50%)) min(calc(var(--ms-px) * 7), 50%), 100% min(calc(var(--ms-px) * 7), 50%), 100% calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(var(--ms-px), 50%)) calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(var(--ms-px), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) 100%, min(calc(var(--ms-px) * 7), 50%) 100%, min(calc(var(--ms-px) * 7), 50%) calc(100% - min(var(--ms-px), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(var(--ms-px), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(var(--ms-px), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(var(--ms-px), 50%) calc(100% - min(calc(var(--ms-px) * 7), 50%)), 0 calc(100% - min(calc(var(--ms-px) * 7), 50%)), 0 min(calc(var(--ms-px) * 7), 50%), min(var(--ms-px), 50%) min(calc(var(--ms-px) * 7), 50%), min(var(--ms-px), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 5), 50%) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 7), 50%) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 7), 50%) 0);
+    --ms-corner-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, min(calc(var(--ms-px) * 7), 50%) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 7), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 7), 50%), min(var(--ms-px), 50%) min(calc(var(--ms-px) * 7), 50%), min(var(--ms-px), 50%) calc(100% - min(calc(var(--ms-px) * 7), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 7), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 7), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 7), 50%) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(var(--ms-px), 50%)) calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(var(--ms-px), 50%)) min(calc(var(--ms-px) * 7), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 7), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 7), 50%) min(var(--ms-px), 50%));
+    --ms-corner-double-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, min(calc(var(--ms-px) * 7), 50%) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 7), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 2), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 7), 50%), min(var(--ms-px), 50%) min(calc(var(--ms-px) * 7), 50%), min(var(--ms-px), 50%) calc(100% - min(calc(var(--ms-px) * 7), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 7), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 7), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 7), 50%) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) calc(100% - min(var(--ms-px), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(var(--ms-px), 50%)) calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(var(--ms-px), 50%)) min(calc(var(--ms-px) * 7), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 7), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(var(--ms-px), 50%), min(calc(var(--ms-px) * 7), 50%) min(var(--ms-px), 50%), 0 0, calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 3), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 7), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) min(calc(var(--ms-px) * 7), 50%), calc(100% - min(calc(var(--ms-px) * 2), 50%)) calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 7), 50%) calc(100% - min(calc(var(--ms-px) * 2), 50%)), min(calc(var(--ms-px) * 7), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 7), 50%)), min(calc(var(--ms-px) * 2), 50%) calc(100% - min(calc(var(--ms-px) * 7), 50%)), min(calc(var(--ms-px) * 2), 50%) min(calc(var(--ms-px) * 7), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 7), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 7), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 7), 50%) min(calc(var(--ms-px) * 2), 50%), calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(calc(var(--ms-px) * 2), 50%), 0 0, min(calc(var(--ms-px) * 7), 50%) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 7), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 4), 50%), min(calc(var(--ms-px) * 5), 50%) min(calc(var(--ms-px) * 5), 50%), min(calc(var(--ms-px) * 4), 50%) min(calc(var(--ms-px) * 5), 50%), min(calc(var(--ms-px) * 4), 50%) min(calc(var(--ms-px) * 7), 50%), min(calc(var(--ms-px) * 3), 50%) min(calc(var(--ms-px) * 7), 50%), min(calc(var(--ms-px) * 3), 50%) calc(100% - min(calc(var(--ms-px) * 7), 50%)), min(calc(var(--ms-px) * 4), 50%) calc(100% - min(calc(var(--ms-px) * 7), 50%)), min(calc(var(--ms-px) * 4), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 5), 50%)), min(calc(var(--ms-px) * 5), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 7), 50%) calc(100% - min(calc(var(--ms-px) * 4), 50%)), min(calc(var(--ms-px) * 7), 50%) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) calc(100% - min(calc(var(--ms-px) * 3), 50%)), calc(100% - min(calc(var(--ms-px) * 7), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 4), 50%)), calc(100% - min(calc(var(--ms-px) * 5), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(calc(var(--ms-px) * 4), 50%)) calc(100% - min(calc(var(--ms-px) * 5), 50%)), calc(100% - min(calc(var(--ms-px) * 4), 50%)) calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) calc(100% - min(calc(var(--ms-px) * 7), 50%)), calc(100% - min(calc(var(--ms-px) * 3), 50%)) min(calc(var(--ms-px) * 7), 50%), calc(100% - min(calc(var(--ms-px) * 4), 50%)) min(calc(var(--ms-px) * 7), 50%), calc(100% - min(calc(var(--ms-px) * 4), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 5), 50%), calc(100% - min(calc(var(--ms-px) * 5), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(calc(var(--ms-px) * 4), 50%), calc(100% - min(calc(var(--ms-px) * 7), 50%)) min(calc(var(--ms-px) * 3), 50%), min(calc(var(--ms-px) * 7), 50%) min(calc(var(--ms-px) * 3), 50%));
+    --ms-corner-pad-x: calc(var(--ms-px) * 6 + 6px);
+    --ms-corner-pad-y: calc(var(--ms-px) * 2 + 2px);
+    --ms-corner-min-h: calc(var(--ms-px) * 10 + 12px);
+    clip-path: var(--ms-corner-clip);
+  }
+
+  .ms-corners-pill.ms-corners-pill:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload)::after,
+  .ms-combobox.ms-corners-pill > .ms-combobox__control::after,
+  .ms-datepicker.ms-corners-pill > .ms-datepicker__trigger::after,
+  .ms-upload.ms-corners-pill > .ms-upload__zone::after,
+  [data-corners='pill'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners='pill'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)) > .ms-combobox__control::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle)) > .ms-datepicker__trigger::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after,
+  [data-corners-scope='all'][data-corners='pill'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-circle))::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-color: var(--ms-corner-border, var(--ms-color-border));
+    clip-path: var(--ms-corner-ring);
+  }
+
+  .ms-corners-circle.ms-corners-circle:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload),
+  .ms-combobox.ms-corners-circle > .ms-combobox__control,
+  .ms-datepicker.ms-corners-circle > .ms-datepicker__trigger,
+  .ms-upload.ms-corners-circle > .ms-upload__zone,
+  [data-corners='circle'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners='circle'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)) > .ms-combobox__control,
+  [data-corners-scope='all'][data-corners='circle'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)) > .ms-datepicker__trigger,
+  [data-corners-scope='all'][data-corners='circle'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)),
+  [data-corners-scope='all'][data-corners='circle'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)) {
+    position: relative;
+    border: none;
+    box-shadow: none;
+    --ms-corner-clip: polygon(68.75% 0, 68.75% 6.25%, 81.25% 6.25%, 81.25% 12.5%, 87.5% 12.5%, 87.5% 18.75%, 93.75% 18.75%, 93.75% 31.25%, 100% 31.25%, 100% 68.75%, 93.75% 68.75%, 93.75% 81.25%, 87.5% 81.25%, 87.5% 87.5%, 81.25% 87.5%, 81.25% 93.75%, 68.75% 93.75%, 68.75% 100%, 31.25% 100%, 31.25% 93.75%, 18.75% 93.75%, 18.75% 87.5%, 12.5% 87.5%, 12.5% 81.25%, 6.25% 81.25%, 6.25% 68.75%, 0 68.75%, 0 31.25%, 6.25% 31.25%, 6.25% 18.75%, 12.5% 18.75%, 12.5% 12.5%, 18.75% 12.5%, 18.75% 6.25%, 31.25% 6.25%, 31.25% 0);
+    --ms-corner-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 31.25% 6.25%, 31.25% 12.5%, 18.75% 12.5%, 18.75% 18.75%, 12.5% 18.75%, 12.5% 31.25%, 6.25% 31.25%, 6.25% 68.75%, 12.5% 68.75%, 12.5% 81.25%, 18.75% 81.25%, 18.75% 87.5%, 31.25% 87.5%, 31.25% 93.75%, 68.75% 93.75%, 68.75% 87.5%, 81.25% 87.5%, 81.25% 81.25%, 87.5% 81.25%, 87.5% 68.75%, 93.75% 68.75%, 93.75% 31.25%, 87.5% 31.25%, 87.5% 18.75%, 81.25% 18.75%, 81.25% 12.5%, 68.75% 12.5%, 68.75% 6.25%, 31.25% 6.25%);
+    --ms-corner-double-ring: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 31.25% 6.25%, 31.25% 12.5%, 18.75% 12.5%, 18.75% 18.75%, 12.5% 18.75%, 12.5% 31.25%, 6.25% 31.25%, 6.25% 68.75%, 12.5% 68.75%, 12.5% 81.25%, 18.75% 81.25%, 18.75% 87.5%, 31.25% 87.5%, 31.25% 93.75%, 68.75% 93.75%, 68.75% 87.5%, 81.25% 87.5%, 81.25% 81.25%, 87.5% 81.25%, 87.5% 68.75%, 93.75% 68.75%, 93.75% 31.25%, 87.5% 31.25%, 87.5% 18.75%, 81.25% 18.75%, 81.25% 12.5%, 68.75% 12.5%, 68.75% 6.25%, 31.25% 6.25%, 0 0, 68.75% 12.5%, 68.75% 18.75%, 81.25% 18.75%, 81.25% 31.25%, 87.5% 31.25%, 87.5% 68.75%, 81.25% 68.75%, 81.25% 81.25%, 68.75% 81.25%, 68.75% 87.5%, 31.25% 87.5%, 31.25% 81.25%, 18.75% 81.25%, 18.75% 68.75%, 12.5% 68.75%, 12.5% 31.25%, 18.75% 31.25%, 18.75% 18.75%, 31.25% 18.75%, 31.25% 12.5%, 68.75% 12.5%, 0 0, 31.25% 18.75%, 31.25% 25%, 25% 25%, 25% 31.25%, 18.75% 31.25%, 18.75% 68.75%, 25% 68.75%, 25% 75%, 31.25% 75%, 31.25% 81.25%, 68.75% 81.25%, 68.75% 75%, 75% 75%, 75% 68.75%, 81.25% 68.75%, 81.25% 31.25%, 75% 31.25%, 75% 25%, 68.75% 25%, 68.75% 18.75%, 31.25% 18.75%);
+    --ms-corner-pad-x: calc(var(--ms-px) * 3 + 4px);
+    --ms-corner-pad-y: calc(var(--ms-px) * 2 + 2px);
+    --ms-corner-min-h: calc(var(--ms-px) * 8 + 16px);
+    clip-path: var(--ms-corner-clip);
+    aspect-ratio: 1;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .ms-corners-circle.ms-corners-circle:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload)::after,
+  .ms-combobox.ms-corners-circle > .ms-combobox__control::after,
+  .ms-datepicker.ms-corners-circle > .ms-datepicker__trigger::after,
+  .ms-upload.ms-corners-circle > .ms-upload__zone::after,
+  [data-corners='circle'] .ms-icon-btn:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners='circle'] .ms-btn:not(.ms-btn--ghost):where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-combobox:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)) > .ms-combobox__control::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-datepicker:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill)) > .ms-datepicker__trigger::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-card:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-panel:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-pcard:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-alert:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-badge:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-input-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-select-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-textarea-wrap:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-empty:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-stat:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-chart-box:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-dialogue:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-inv:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-quest:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-craft:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-bento__item:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-avatar:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-modal:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-drawer:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-upload__zone:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-tree:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after,
+  [data-corners-scope='all'][data-corners='circle'] .ms-stepper__trigger:where(:not(.ms-corners-sharp):not(.ms-corners-pixel):not(.ms-corners-pixel-lg):not(.ms-corners-pixel-xl):not(.ms-corners-pill))::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-color: var(--ms-corner-border, var(--ms-color-border));
+    clip-path: var(--ms-corner-ring);
+  }
+
+  /* Padding y altura mínima reactivos a --ms-px para formas redondeadas */
+  .ms-btn:not(.ms-icon-btn):is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle),
+  [data-corners]:not([data-corners='sharp']) .ms-btn:not(.ms-icon-btn):not(.ms-btn--ghost):not(.ms-corners-sharp) {
+    min-height: max(38px, var(--ms-corner-min-h, 38px));
+    padding-inline: max(var(--ms-space-4), var(--ms-corner-pad-x, var(--ms-space-4)));
+    padding-block: max(var(--ms-space-2), var(--ms-corner-pad-y, var(--ms-space-2)));
+  }
+
+  .ms-btn--sm:not(.ms-icon-btn):is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle),
+  [data-corners]:not([data-corners='sharp']) .ms-btn--sm:not(.ms-icon-btn):not(.ms-btn--ghost):not(.ms-corners-sharp) {
+    min-height: max(30px, var(--ms-corner-min-h, 30px));
+    padding-inline: max(var(--ms-space-3), var(--ms-corner-pad-x, var(--ms-space-3)));
+  }
+
+  .ms-btn--lg:not(.ms-icon-btn):is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle),
+  [data-corners]:not([data-corners='sharp']) .ms-btn--lg:not(.ms-icon-btn):not(.ms-btn--ghost):not(.ms-corners-sharp) {
+    min-height: max(46px, var(--ms-corner-min-h, 46px));
+    padding-inline: max(var(--ms-space-6), var(--ms-corner-pad-x, var(--ms-space-6)));
+  }
+
+  .ms-badge:is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle),
+  [data-corners-scope='all'][data-corners]:not([data-corners='sharp']) .ms-badge:not(.ms-corners-sharp) {
+    padding-inline: max(var(--ms-space-2), var(--ms-corner-pad-x, var(--ms-space-2)));
+    padding-block: max(calc(var(--ms-px) * 1.5), var(--ms-corner-pad-y, calc(var(--ms-px) * 1.5)));
+  }
+
+  :is(.ms-input-wrap, .ms-select-wrap):is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle),
+  :is(.ms-combobox, .ms-datepicker):is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle) > :is(.ms-combobox__control, .ms-datepicker__trigger),
+  [data-corners-scope='all'][data-corners]:not([data-corners='sharp']) :is(.ms-input-wrap, .ms-select-wrap):not(.ms-corners-sharp),
+  [data-corners-scope='all'][data-corners]:not([data-corners='sharp']) :is(.ms-combobox, .ms-datepicker):not(.ms-corners-sharp) > :is(.ms-combobox__control, .ms-datepicker__trigger) {
+    min-height: max(38px, var(--ms-corner-min-h, 38px));
+    padding-inline: max(var(--ms-space-3), var(--ms-corner-pad-x, var(--ms-space-3)));
+  }
+
+  .ms-textarea-wrap:is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle),
+  [data-corners-scope='all'][data-corners]:not([data-corners='sharp']) .ms-textarea-wrap:not(.ms-corners-sharp) {
+    padding: max(var(--ms-space-2), var(--ms-corner-pad-y, var(--ms-space-2))) max(var(--ms-space-3), var(--ms-corner-pad-x, var(--ms-space-3)));
+  }
+
+  :is(.ms-alert, .ms-stat, .ms-panel--pad-sm, .ms-frame--pad-sm):is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle),
+  [data-corners-scope='all'][data-corners]:not([data-corners='sharp']) :is(.ms-alert, .ms-stat, .ms-panel--pad-sm, .ms-frame--pad-sm):not(.ms-corners-sharp) {
+    padding-inline: max(var(--ms-space-3), var(--ms-corner-pad-x, var(--ms-space-3)));
+    padding-block: max(var(--ms-space-2), var(--ms-corner-pad-y, var(--ms-space-2)));
+  }
+
+  /* Foco accesible interno sobre elementos recortados con clip-path (evita recorte de outline exterior) */
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle):focus-visible,
+  [data-corners]:not([data-corners='sharp']) :is(.ms-btn, .ms-icon-btn):not(.ms-corners-sharp):focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: calc(var(--ms-px) * -2);
+  }
+
+  /* =========================================================================
+     Estilos de borde adicionales (solid | bevel | double | dashed | none)
+     Compatibles tanto con esquinas rectas (sharp) como con las 5 formas pixel.
+     ========================================================================= */
+
+  /* 1. Bevel 3D retro (luz arriba/izquierda + sombra abajo/derecha estilo 16-bit) */
+  .ms-border-bevel.ms-border-bevel.ms-border-bevel {
+    border-top-color: color-mix(in srgb, var(--ms-corner-border, var(--ms-color-border)) 55%, white);
+    border-left-color: color-mix(in srgb, var(--ms-corner-border, var(--ms-color-border)) 55%, white);
     box-shadow:
-      inset 0 var(--ms-px) 0 0 var(--ms-color-border),
-      inset 0 calc(var(--ms-px) * -1) 0 0 var(--ms-color-border),
-      inset var(--ms-px) 0 0 0 var(--ms-color-border),
-      inset calc(var(--ms-px) * -1) 0 0 0 var(--ms-color-border);
-    background-repeat: no-repeat;
-    background-size: var(--ms-px) var(--ms-px);
-    background-image:
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border));
-    background-position:
-      left var(--ms-px) top calc(var(--ms-px) * 2),
-      left calc(var(--ms-px) * 2) top var(--ms-px),
-      right var(--ms-px) top calc(var(--ms-px) * 2),
-      right calc(var(--ms-px) * 2) top var(--ms-px),
-      left var(--ms-px) bottom calc(var(--ms-px) * 2),
-      left calc(var(--ms-px) * 2) bottom var(--ms-px),
-      right var(--ms-px) bottom calc(var(--ms-px) * 2),
-      right calc(var(--ms-px) * 2) bottom var(--ms-px);
+      inset calc(var(--ms-px) * 2) calc(var(--ms-px) * 2) 0 0 rgb(255 255 255 / 0.55),
+      inset calc(var(--ms-px) * -2) calc(var(--ms-px) * -2) 0 0 rgb(0 0 0 / 0.34),
+      var(--ms-shadow-sm);
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-bevel.ms-border-bevel,
+  [data-corners]:not([data-corners='sharp']) .ms-border-bevel.ms-border-bevel:not(.ms-corners-sharp) {
+    box-shadow:
+      inset calc(var(--ms-px) * 3) calc(var(--ms-px) * 3) 0 0 rgb(255 255 255 / 0.58),
+      inset calc(var(--ms-px) * -3) calc(var(--ms-px) * -3) 0 0 rgb(0 0 0 / 0.34);
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-bevel.ms-border-bevel::after,
+  .ms-combobox.ms-border-bevel > .ms-combobox__control::after,
+  .ms-datepicker.ms-border-bevel > .ms-datepicker__trigger::after,
+  .ms-upload.ms-border-bevel > .ms-upload__zone::after,
+  [data-corners]:not([data-corners='sharp']) .ms-border-bevel.ms-border-bevel:not(.ms-corners-sharp)::after {
+    background-color: transparent;
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ms-corner-border, var(--ms-color-border)) 48%, white) 0% 49.5%,
+      var(--ms-corner-border, var(--ms-color-border)) 50.5% 100%
+    );
+  }
+
+  /* 2. Double (doble marco RPG clásico concéntrico, tanto en sharp como en formas pixel/circle) */
+  .ms-border-double.ms-border-double.ms-border-double {
+    box-shadow:
+      inset 0 0 0 calc(var(--ms-px) * 2) var(--ms-color-surface),
+      inset 0 0 0 calc(var(--ms-px) * 3) var(--ms-corner-border, var(--ms-color-border)),
+      var(--ms-shadow-sm);
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-double.ms-border-double,
+  [data-corners]:not([data-corners='sharp']) .ms-border-double.ms-border-double:not(.ms-corners-sharp) {
+    box-shadow: none;
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-double.ms-border-double::after,
+  .ms-combobox.ms-border-double > .ms-combobox__control::after,
+  .ms-datepicker.ms-border-double > .ms-datepicker__trigger::after,
+  .ms-upload.ms-border-double > .ms-upload__zone::after,
+  [data-corners]:not([data-corners='sharp']) .ms-border-double.ms-border-double:not(.ms-corners-sharp)::after {
+    clip-path: var(--ms-corner-double-ring, var(--ms-corner-ring));
+  }
+
+  /* 3. Dashed (punteado pixelado) */
+  .ms-border-dashed.ms-border-dashed.ms-border-dashed {
+    border-style: dashed;
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-dashed.ms-border-dashed::after,
+  .ms-combobox.ms-border-dashed > .ms-combobox__control::after,
+  .ms-datepicker.ms-border-dashed > .ms-datepicker__trigger::after,
+  .ms-upload.ms-border-dashed > .ms-upload__zone::after,
+  [data-corners]:not([data-corners='sharp']) .ms-border-dashed.ms-border-dashed:not(.ms-corners-sharp)::after {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--ms-corner-border, var(--ms-color-border)) 0 calc(var(--ms-px) * 2),
+      transparent calc(var(--ms-px) * 2) calc(var(--ms-px) * 4)
+    );
+  }
+
+  /* 4. None (solo silueta escalonada sin contorno) */
+  .ms-border-none.ms-border-none.ms-border-none {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-none.ms-border-none::after,
+  .ms-combobox.ms-border-none > .ms-combobox__control::after,
+  .ms-datepicker.ms-border-none > .ms-datepicker__trigger::after,
+  .ms-upload.ms-border-none > .ms-upload__zone::after,
+  [data-corners]:not([data-corners='sharp']) .ms-border-none.ms-border-none:not(.ms-corners-sharp)::after {
+    display: none;
   }
 }

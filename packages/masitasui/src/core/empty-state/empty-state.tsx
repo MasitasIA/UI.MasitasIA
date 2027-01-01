@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
 import './empty-state.css';
@@ -18,6 +19,8 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
   tone?: 'neutral' | 'primary' | 'info';
   /** Usa borde discontinuo pixelado en lugar de sólido. */
   dashed?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export function EmptyState({
@@ -29,6 +32,8 @@ export function EmptyState({
   size = 'md',
   tone = 'neutral',
   dashed = true,
+  corners,
+  borderStyle,
   className,
   children,
   ...rest
@@ -40,6 +45,7 @@ export function EmptyState({
         `ms-empty--${size}`,
         `ms-empty--${tone}`,
         dashed && 'ms-empty--dashed',
+        cornerClasses(corners, borderStyle),
         className,
       )}
       {...rest}

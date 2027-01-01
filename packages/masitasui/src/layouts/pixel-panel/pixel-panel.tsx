@@ -1,4 +1,5 @@
 import { forwardRef, type HTMLAttributes } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import './pixel-panel.css';
 
@@ -10,6 +11,10 @@ export interface PixelPanelProps extends HTMLAttributes<HTMLDivElement> {
   tone?: PixelPanelTone;
   padding?: PixelPanelPadding;
   shadow?: PixelPanelShadow;
+  /** Geometría de esquinas Pixel Art (`sharp`, `pixel`, `pixel-lg`, `pixel-xl`, `pill`, `circle`). */
+  corners?: CornerStyle;
+  /** Estilo del contorno (`solid`, `bevel`, `double`, `dashed`, `none`). */
+  borderStyle?: PixelBorderStyle;
   /** Esquinas escalonadas mediante box-shadow multicapa (sin clip-path, preserva anillos de foco). */
   notched?: boolean;
   /** Dibuja 4 remaches pixelados decorativos en las esquinas. */
@@ -21,6 +26,8 @@ export const PixelPanel = forwardRef<HTMLDivElement, PixelPanelProps>(function P
     tone = 'surface',
     padding = 'md',
     shadow = 'md',
+    corners,
+    borderStyle,
     notched = false,
     rivets = false,
     className,
@@ -39,6 +46,7 @@ export const PixelPanel = forwardRef<HTMLDivElement, PixelPanelProps>(function P
         `ms-panel--shadow-${shadow}`,
         notched && 'ms-panel--notched',
         rivets && 'ms-panel--rivets',
+        cornerClasses(corners, borderStyle),
         className,
       )}
       {...rest}

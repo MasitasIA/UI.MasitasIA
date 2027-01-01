@@ -1,4 +1,5 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import type { CornerStyle, PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelPanel } from '../../layouts/pixel-panel/pixel-panel';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
@@ -12,14 +13,35 @@ export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'tit
   hint?: ReactNode;
   icon?: ReactNode;
   footer?: ReactNode;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(function StatCard(
-  { label, value, delta, trend = 'neutral', hint, icon, footer, className, ...rest },
+  {
+    label,
+    value,
+    delta,
+    trend = 'neutral',
+    hint,
+    icon,
+    footer,
+    corners,
+    borderStyle,
+    className,
+    ...rest
+  },
   ref,
 ) {
   return (
-    <PixelPanel ref={ref} rivets className={cx('ms-stat', className)} {...rest}>
+    <PixelPanel
+      ref={ref}
+      rivets
+      corners={corners}
+      borderStyle={borderStyle}
+      className={cx('ms-stat', className)}
+      {...rest}
+    >
       <div className="ms-stat__top">
         <span className="ms-stat__label">{label}</span>
         {icon && <span className="ms-stat__icon">{icon}</span>}

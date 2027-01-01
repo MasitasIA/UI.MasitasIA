@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelIcon, type PixelIconName } from '../../pixel-art/pixel-icon/pixel-icon';
 import './alert.css';
@@ -18,6 +19,8 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   tone?: AlertTone;
   title?: ReactNode;
   icon?: ReactNode;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
   onDismiss?: () => void;
   dismissLabel?: string;
 }
@@ -27,6 +30,8 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     tone = 'info',
     title,
     icon,
+    corners,
+    borderStyle,
     onDismiss,
     dismissLabel = 'Cerrar aviso',
     role,
@@ -42,7 +47,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     <div
       ref={ref}
       role={semanticRole}
-      className={cx('ms-alert', `ms-alert--${tone}`, className)}
+      className={cx('ms-alert', `ms-alert--${tone}`, cornerClasses(corners, borderStyle), className)}
       {...rest}
     >
       <span className="ms-alert__icon" aria-hidden="true">

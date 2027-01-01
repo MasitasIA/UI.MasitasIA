@@ -9,6 +9,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { PixelIcon, type PixelIconName } from '../../pixel-art/pixel-icon/pixel-icon';
@@ -41,6 +42,8 @@ export interface TreeViewProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onS
   onExpandedIdsChange?: (ids: string[]) => void;
   /** Callback asíncrono para cargar hijos lazy al expandir un nodo con `hasChildren`. */
   onLoadChildren?: (node: TreeNode) => Promise<readonly TreeNode[]>;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
   /** Etiqueta accesible para el árbol (`aria-label`). */
   label?: string;
 }
@@ -80,6 +83,8 @@ export function TreeView({
   defaultExpandedIds = [],
   onExpandedIdsChange,
   onLoadChildren,
+  corners,
+  borderStyle,
   label = 'Árbol de elementos',
   className,
   ...rest
@@ -326,7 +331,7 @@ export function TreeView({
       role="tree"
       aria-label={label}
       aria-multiselectable={multiple || undefined}
-      className={cx('ms-tree', className)}
+      className={cx('ms-tree', cornerClasses(corners, borderStyle), className)}
       {...rest}
     >
       {renderNodes(mergedNodes, 0)}

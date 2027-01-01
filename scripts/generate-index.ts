@@ -27,11 +27,24 @@ async function main() {
     './tokens.css': './dist/styles/tokens.css',
   };
 
+  const seenValues = new Set<string>();
+  const seenTypes = new Set<string>();
+
   for (const item of items) {
     if (!item.entryRelPath) continue;
     const specifiers = [
-      ...item.valueExports,
-      ...item.typeExports.map((t) => `type ${t}`),
+      ...item.valueExports.filter((v) => {
+        if (seenValues.has(v)) return false;
+        seenValues.add(v);
+        return true;
+      }),
+      ...item.typeExports
+        .filter((t) => {
+          if (seenTypes.has(t) || seenValues.has(t)) return false;
+          seenTypes.add(t);
+          return true;
+        })
+        .map((t) => `type ${t}`),
     ];
     if (specifiers.length > 0) {
       lines.push(`export { ${specifiers.join(', ')} } from '${item.entryRelPath}';`);

@@ -9,6 +9,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
 } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
@@ -47,6 +48,8 @@ export interface DatePickerProps
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
   invalid?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
   locale?: string;
   /** Callback ejecutado cuando alguna prop de fecha es inválida (ej. `2026-02-31` o `minDate > maxDate`). */
   onInvalid?: (reason: string) => void;
@@ -166,6 +169,8 @@ export function DatePicker({
   size = 'md',
   disabled = false,
   invalid = false,
+  corners,
+  borderStyle,
   locale = 'es-ES',
   onInvalid,
   label = 'Seleccionar fecha',
@@ -399,6 +404,7 @@ export function DatePicker({
         `ms-datepicker--${size}`,
         hasError && 'ms-datepicker--invalid',
         disabled && 'ms-datepicker--disabled',
+        cornerClasses(corners, borderStyle),
         className,
       )}
       {...rest}

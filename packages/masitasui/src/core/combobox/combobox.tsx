@@ -9,6 +9,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
 } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
@@ -61,6 +62,8 @@ export interface ComboboxProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
   clearable?: boolean;
   disabled?: boolean;
   invalid?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
   label?: string;
 }
 
@@ -94,6 +97,8 @@ export function Combobox({
   clearable = true,
   disabled = false,
   invalid = false,
+  corners,
+  borderStyle,
   label = 'Seleccionar opción',
   className,
   ...rest
@@ -313,6 +318,7 @@ export function Combobox({
         multiple && 'ms-combobox--multiple',
         invalid && 'ms-combobox--invalid',
         disabled && 'ms-combobox--disabled',
+        cornerClasses(corners, borderStyle),
         className,
       )}
       {...rest}

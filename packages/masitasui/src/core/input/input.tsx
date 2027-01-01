@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useFormFieldContext } from '../form-field/form-field';
 import './input.css';
@@ -10,6 +11,8 @@ export type InputSize = 'sm' | 'md' | 'lg';
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   size?: InputSize;
   invalid?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
   leftAddon?: ReactNode;
   rightAddon?: ReactNode;
 }
@@ -19,6 +22,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     id,
     size = 'md',
     invalid,
+    corners,
+    borderStyle,
     leftAddon,
     rightAddon,
     disabled,
@@ -42,6 +47,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         `ms-input-wrap--${size}`,
         isInvalid && 'ms-input-wrap--invalid',
         isDisabled && 'ms-input-wrap--disabled',
+        cornerClasses(corners, borderStyle),
         className,
       )}
     >

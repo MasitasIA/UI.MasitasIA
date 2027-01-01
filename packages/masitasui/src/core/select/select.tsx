@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef, type SelectHTMLAttributes } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
 import { useFormFieldContext } from '../form-field/form-field';
@@ -17,6 +18,8 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
   placeholder?: string;
   size?: 'sm' | 'md' | 'lg';
   invalid?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
@@ -26,6 +29,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
     placeholder,
     size = 'md',
     invalid,
+    corners,
+    borderStyle,
     disabled,
     required,
     'aria-describedby': ariaDescribedBy,
@@ -48,6 +53,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         `ms-select-wrap--${size}`,
         isInvalid && 'ms-select-wrap--invalid',
         isDisabled && 'ms-select-wrap--disabled',
+        cornerClasses(corners, borderStyle),
         className,
       )}
     >

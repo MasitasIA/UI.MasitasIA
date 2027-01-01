@@ -8,6 +8,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import './pixel-card.css';
 
@@ -21,6 +22,8 @@ export interface PixelCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
   footer?: ReactNode;
   rarity?: PixelCardRarity;
   spotlight?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export const PixelCard = forwardRef<HTMLDivElement, PixelCardProps>(function PixelCard(
@@ -32,6 +35,8 @@ export const PixelCard = forwardRef<HTMLDivElement, PixelCardProps>(function Pix
     footer,
     rarity = 'rare',
     spotlight = true,
+    corners,
+    borderStyle,
     onPointerMove,
     className,
     style,
@@ -66,6 +71,7 @@ export const PixelCard = forwardRef<HTMLDivElement, PixelCardProps>(function Pix
         'ms-pcard',
         `ms-pcard--${rarity}`,
         spotlight && 'ms-pcard--spotlight',
+        cornerClasses(corners, borderStyle),
         className,
       )}
       style={vars}

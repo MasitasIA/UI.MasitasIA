@@ -10,11 +10,16 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react';
+import {
+  isCornerStyle,
+  type CornersScope,
+  type CornerStyle,
+} from '../../lib/corners';
 import type { ThemeVars } from '../../lib/create-theme';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
-export type CornerStyle = 'sharp' | 'pixel' | 'pixel-lg';
+export type { CornerStyle, CornersScope };
 
 export interface ThemeContextValue {
   theme: ThemeMode;
@@ -24,6 +29,8 @@ export interface ThemeContextValue {
   toggleTheme: () => void;
   corners: CornerStyle;
   setCorners: (next: CornerStyle) => void;
+  cornersScope: CornersScope;
+  setCornersScope: (next: CornersScope) => void;
 }
 
 const THEME_CTX_KEY = Symbol.for('masitasui.ThemeContext');
@@ -43,7 +50,7 @@ function readStoredCorners(storageKey: string, fallback: CornerStyle): CornerSty
   if (typeof window === 'undefined') return fallback;
   try {
     const raw = window.localStorage.getItem(storageKey);
-    if (raw === 'sharp' || raw === 'pixel' || raw === 'pixel-lg') return raw;
+    if (isCornerStyle(raw)) return raw;
   } catch {
     // ignore
   }
@@ -75,13 +82,18 @@ export interface MasitasProviderProps {
   onThemeChange?: (theme: ThemeMode) => void;
   /** Clave en `localStorage` (`null` desactiva la persistencia). */
   storageKey?: string | null;
-  /** Geometría de esquinas por defecto (`'sharp'`, `'pixel'` o `'pixel-lg'`). */
+  /** Geometría de esquinas por defecto (`'sharp'`, `'pixel'`, `'pixel-lg'`, `'pixel-xl'`, `'pill'` o `'circle'`). */
   defaultCorners?: CornerStyle;
   /** Geometría de esquinas controlada desde afuera. */
   corners?: CornerStyle;
   onCornersChange?: (corners: CornerStyle) => void;
   /** Clave en `localStorage` para persistir `corners` (`null` desactiva persistencia). */
   cornersStorageKey?: string | null;
+  /** Alcance global de `corners`: `'buttons'` (por defecto) o `'all'` (extiende a tarjetas, formularios, overlays y Pixel Art). */
+  defaultCornersScope?: CornersScope;
+  /** Alcance controlado de `corners`. */
+  cornersScope?: CornersScope;
+  onCornersScopeChange?: (scope: CornersScope) => void;
   /** `'document'` sincroniza `<html>` y `<meta name="color-scheme">`; `'local'` envuelve un subárbol. */
   scope?: 'document' | 'local';
   /** Variables CSS generadas con `createTheme()`. */
@@ -99,6 +111,9 @@ export function MasitasProvider({
   corners: controlledCorners,
   onCornersChange,
   cornersStorageKey = DEFAULT_CORNERS_STORAGE_KEY,
+  defaultCornersScope = 'buttons',
+  cornersScope: controlledCornersScope,
+  onCornersScopeChange,
   scope = 'document',
   customTheme,
   className,
@@ -111,11 +126,13 @@ export function MasitasProvider({
       ? readStoredCorners(cornersStorageKey, defaultCorners)
       : defaultCorners,
   );
+  const [uncontrolledScope, setUncontrolledScope] = useState<CornersScope>(defaultCornersScope);
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(readSystemTheme);
 
   const theme = controlledTheme ?? uncontrolled;
   const resolvedTheme: ResolvedTheme = theme === 'system' ? systemTheme : theme;
   const corners = controlledCorners ?? uncontrolledCorners;
+  const cornersScope = controlledCornersScope ?? uncontrolledScope;
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -148,6 +165,11 @@ export function MasitasProvider({
     } else {
       root.setAttribute('data-corners', corners);
     }
+    if (cornersScope === 'all') {
+      root.setAttribute('data-corners-scope', 'all');
+    } else {
+      root.removeAttribute('data-corners-scope');
+    }
     const meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) {
       meta.setAttribute('content', theme === 'system' ? 'light dark' : theme);
@@ -160,7 +182,7 @@ export function MasitasProvider({
       };
     }
     return undefined;
-  }, [corners, customTheme, scope, theme]);
+  }, [corners, cornersScope, customTheme, scope, theme]);
 
   const setTheme = useCallback(
     (next: ThemeMode) => {
@@ -193,14 +215,42 @@ export function MasitasProvider({
     [controlledCorners, cornersStorageKey, onCornersChange, scope],
   );
 
+  const setCornersScope = useCallback(
+    (next: CornersScope) => {
+      if (controlledCornersScope === undefined) setUncontrolledScope(next);
+      onCornersScopeChange?.(next);
+    },
+    [controlledCornersScope, onCornersScopeChange],
+  );
+
   const toggleTheme = useCallback(() => {
     const target: ResolvedTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
     setTheme(target === systemTheme ? 'system' : target);
   }, [resolvedTheme, setTheme, systemTheme]);
 
   const value = useMemo<ThemeContextValue>(
-    () => ({ theme, resolvedTheme, systemTheme, setTheme, toggleTheme, corners, setCorners }),
-    [corners, resolvedTheme, setCorners, setTheme, systemTheme, theme, toggleTheme],
+    () => ({
+      theme,
+      resolvedTheme,
+      systemTheme,
+      setTheme,
+      toggleTheme,
+      corners,
+      setCorners,
+      cornersScope,
+      setCornersScope,
+    }),
+    [
+      corners,
+      cornersScope,
+      resolvedTheme,
+      setCorners,
+      setCornersScope,
+      setTheme,
+      systemTheme,
+      theme,
+      toggleTheme,
+    ],
   );
 
   if (scope === 'local') {
@@ -209,6 +259,7 @@ export function MasitasProvider({
         <div
           data-theme={theme}
           data-corners={corners === 'sharp' ? undefined : corners}
+          data-corners-scope={cornersScope === 'all' ? 'all' : undefined}
           className={className}
           style={customTheme as CSSProperties | undefined}
         >

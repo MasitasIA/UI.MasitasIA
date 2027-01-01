@@ -26,9 +26,17 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
 
   test('prueba el laboratorio de bordes (/bordes) y el exportador en /temas', async ({ page }) => {
     await page.goto('/bordes');
-    await expect(page.getByRole('heading', { name: /Bordes redondeados Pixel Art/i })).toBeVisible();
-    await page.getByRole('button', { name: /Pixel\+ \(2 escalones\)/i }).click();
+    await expect(
+      page.getByRole('heading', { name: /Bordes redondeados y círculos Pixel Art/i }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: /Pixel\+ \(2 pasos\)/i }).click();
     await expect(page.locator('.ms-corners-pixel-lg').first()).toBeVisible();
+
+    await page.getByRole('button', { name: /Círculo \(circle\)/i }).click();
+    await expect(page.locator('.ms-corners-circle').first()).toBeVisible();
+
+    await page.getByRole('button', { name: 'Bevel 3D', exact: true }).click();
+    await expect(page.locator('.ms-border-bevel').first()).toBeVisible();
 
     await page.goto('/temas');
     await expect(page.getByRole('heading', { name: /Exportador de Temas/i })).toBeVisible();
@@ -37,15 +45,15 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
     await expect(page.getByText('MODO OSCURO', { exact: true })).toBeVisible();
   });
 
-  test('muestra el roadmap con foco v0.7.0 y carga LiveEditor sandbox en un componente', async ({
+  test('muestra el roadmap con foco v0.8.0 y carga componentes como PixelFrame', async ({
     page,
   }) => {
     await page.goto('/roadmap');
     await expect(page.getByRole('heading', { name: /Roadmap y pendientes/i })).toBeVisible();
-    await expect(page.locator('main').getByText('PRÓXIMA: v0.7.0')).toBeVisible();
+    await expect(page.locator('main').getByText('PRÓXIMA: v0.8.0 (AUDITORÍA)')).toBeVisible();
 
-    await page.goto('/componentes/pixel-crafting-grid');
-    await expect(page.getByRole('heading', { name: 'PixelCraftingGrid' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Craftear' }).first()).toBeVisible();
+    await page.goto('/componentes/pixel-frame');
+    await expect(page.getByRole('heading', { name: 'PixelFrame' })).toBeVisible();
+    await expect(page.locator('.ms-frame').first()).toBeVisible();
   });
 });

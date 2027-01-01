@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import type { ButtonSize, ButtonVariant } from '../button/button';
 import '../button/button.css';
@@ -13,6 +14,9 @@ export interface IconButtonProps
   icon: ReactNode;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** Geometría de esquinas Pixel Art (incluye `'circle'` para botones circulares). */
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
   loading?: boolean;
 }
 
@@ -22,6 +26,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     icon,
     variant = 'outline',
     size = 'md',
+    corners,
+    borderStyle,
     loading = false,
     disabled,
     type = 'button',
@@ -44,6 +50,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
         `ms-btn--${size}`,
         'ms-icon-btn',
         `ms-icon-btn--${size}`,
+        cornerClasses(corners, borderStyle),
         loading && 'ms-btn--loading',
         className,
       )}

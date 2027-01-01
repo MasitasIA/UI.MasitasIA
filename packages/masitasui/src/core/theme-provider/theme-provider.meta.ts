@@ -39,6 +39,28 @@ export default defineItem({
           type: 'ThemeVars',
           description: 'Variables generadas con createTheme().',
         },
+        {
+          name: 'defaultCorners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          default: "'sharp'",
+          description: 'Geometría pixel art inicial aplicada vía data-corners.',
+        },
+        {
+          name: 'corners',
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
+          description: 'Controla el estilo de esquinas global desde afuera.',
+        },
+        {
+          name: 'defaultCornersScope',
+          type: "'buttons' | 'all'",
+          default: "'buttons'",
+          description: 'Alcance de data-corners: solo botones (por defecto) o todos los componentes compatibles.',
+        },
+        {
+          name: 'cornersScope',
+          type: "'buttons' | 'all'",
+          description: 'Controla el alcance global de data-corners desde afuera.',
+        },
       ],
     },
   ],

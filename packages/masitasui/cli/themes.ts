@@ -1,4 +1,4 @@
-export type ThemeCorners = 'sharp' | 'pixel' | 'pixel-lg';
+export type ThemeCorners = 'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle';
 
 export interface CliThemePreset {
   id: string;
@@ -49,7 +49,14 @@ export function findThemePreset(id: string): CliThemePreset | undefined {
 }
 
 export function isValidCorners(value: string): value is ThemeCorners {
-  return value === 'sharp' || value === 'pixel' || value === 'pixel-lg';
+  return (
+    value === 'sharp' ||
+    value === 'pixel' ||
+    value === 'pixel-lg' ||
+    value === 'pixel-xl' ||
+    value === 'pill' ||
+    value === 'circle'
+  );
 }
 
 export function buildThemeOverrideCss(options: {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState, type DragEvent, type HTMLAttributes, type ReactNode } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { PixelIcon, type PixelIconName } from '../pixel-icon/pixel-icon';
@@ -53,6 +54,8 @@ export interface PixelCraftingGridProps extends HTMLAttributes<HTMLDivElement> {
   title?: string;
   craftLabel?: string;
   showPalette?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 function matchRecipe(
@@ -93,6 +96,8 @@ export function PixelCraftingGrid({
   title = 'MESA DE CRAFTEO',
   craftLabel = 'Craftear',
   showPalette = true,
+  corners,
+  borderStyle,
   className,
   ...rest
 }: PixelCraftingGridProps) {
@@ -183,7 +188,7 @@ export function PixelCraftingGrid({
   };
 
   return (
-    <div className={cx('ms-craft', className)} {...rest}>
+    <div className={cx('ms-craft', cornerClasses(corners, borderStyle), className)} {...rest}>
       <div className="ms-craft__header">
         <span className="ms-craft__title">{title}</span>
         <button type="button" className="ms-craft__clear" onClick={clearAll}>

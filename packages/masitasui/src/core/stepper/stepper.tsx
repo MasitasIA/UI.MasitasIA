@@ -1,6 +1,7 @@
 'use client';
 
 import type { HTMLAttributes, ReactNode } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
@@ -31,6 +32,8 @@ export interface StepperProps extends Omit<HTMLAttributes<HTMLElement>, 'onChang
   linear?: boolean;
   /** Permite navegar haciendo clic sobre los pasos habilitados. */
   clickable?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
   label?: string;
 }
 
@@ -42,6 +45,8 @@ export function Stepper({
   orientation = 'horizontal',
   linear = false,
   clickable = true,
+  corners,
+  borderStyle,
   label = 'Progreso de pasos',
   className,
   ...rest
@@ -112,7 +117,7 @@ export function Stepper({
             >
               <button
                 type="button"
-                className="ms-stepper__trigger"
+                className={cx('ms-stepper__trigger', cornerClasses(corners, borderStyle))}
                 disabled={!isInteractive}
                 aria-current={isCurrent ? 'step' : undefined}
                 aria-label={`Paso ${idx + 1}: ${step.title} (${status})`}

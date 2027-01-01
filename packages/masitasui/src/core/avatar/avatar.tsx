@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef, useState, type HTMLAttributes } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import './avatar.css';
 
@@ -14,6 +15,9 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   src?: string;
   size?: AvatarSize;
   status?: AvatarStatus;
+  /** Geometría Pixel Art (incluye `'circle'` para avatares circulares pixel art). */
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 const TONES = ['primary', 'secondary', 'accent', 'info'] as const;
@@ -34,7 +38,7 @@ function getInitials(name: string): string {
 }
 
 export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
-  { name, src, size = 'md', status, className, ...rest },
+  { name, src, size = 'md', status, corners, borderStyle, className, ...rest },
   ref,
 ) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -46,7 +50,13 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
       ref={ref}
       role="img"
       aria-label={status ? `${name} (${status})` : name}
-      className={cx('ms-avatar', `ms-avatar--${size}`, `ms-avatar--${tone}`, className)}
+      className={cx(
+        'ms-avatar',
+        `ms-avatar--${size}`,
+        `ms-avatar--${tone}`,
+        cornerClasses(corners, borderStyle),
+        className,
+      )}
       {...rest}
     >
       {showImage ? (

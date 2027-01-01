@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type HTMLAttributes, type ReactNode } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { useReducedMotion } from '../../lib/use-reduced-motion';
@@ -73,6 +74,8 @@ export interface PixelDialogueProps extends HTMLAttributes<HTMLDivElement> {
   onPauseChange?: (paused: boolean) => void;
   /** Muestra un botón integrado para pausar y reanudar el diálogo. */
   showPauseButton?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export function PixelDialogue({
@@ -98,6 +101,8 @@ export function PixelDialogue({
   defaultPaused = false,
   onPauseChange,
   showPauseButton = false,
+  corners,
+  borderStyle,
   className,
   ...rest
 }: PixelDialogueProps) {
@@ -246,6 +251,7 @@ export function PixelDialogue({
         'ms-dialogue',
         portraitSide === 'right' && 'ms-dialogue--right',
         isPaused && 'ms-dialogue--paused',
+        cornerClasses(corners, borderStyle),
         className,
       )}
       {...rest}

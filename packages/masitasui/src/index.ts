@@ -1,6 +1,7 @@
 // ARCHIVO GENERADO por scripts/generate-index.ts. No editar a mano.
 
 export { composeRefs } from './lib/compose-refs';
+export { CORNER_STYLES, PIXEL_BORDER_STYLES, isCornerStyle, isPixelBorderStyle, cornerClasses, type CornerStyle, type PixelBorderStyle, type CornersScope } from './lib/corners';
 export { createTheme, themeToCss, type ThemeVars, type ThemeOptions } from './lib/create-theme';
 export { cx } from './lib/cx';
 export { palette, semanticColors, scales, type ColorPair, type SemanticColor } from './lib/design-tokens';
@@ -46,7 +47,7 @@ export { Stepper, type StepStatus, type StepItem, type StepperProps } from './co
 export { Switch, type SwitchProps } from './core/switch/switch';
 export { Tabs, TabList, Tab, TabPanel, type TabsProps, type TabProps, type TabPanelProps } from './core/tabs/tabs';
 export { Textarea, type TextareaProps } from './core/textarea/textarea';
-export { MasitasProvider, ThemeProvider, useTheme, type ThemeMode, type ResolvedTheme, type CornerStyle, type ThemeContextValue, type MasitasProviderProps } from './core/theme-provider/theme-provider';
+export { MasitasProvider, ThemeProvider, useTheme, type ThemeMode, type ResolvedTheme, type ThemeContextValue, type MasitasProviderProps } from './core/theme-provider/theme-provider';
 export { ToastProvider, useToast, type ToastInput, type ToastEntry, type ToastContextValue, type ToastProviderProps } from './core/toast/toast';
 export { Tooltip, type TooltipProps } from './core/tooltip/tooltip';
 export { TreeView, type TreeNode, type TreeViewProps } from './core/tree-view/tree-view';
@@ -62,6 +63,7 @@ export { PixelAvatar, type PixelAvatarProps } from './pixel-art/pixel-avatar/pix
 export { PixelCard, type PixelCardRarity, type PixelCardProps } from './pixel-art/pixel-card/pixel-card';
 export { PixelCraftingGrid, type CraftingIngredient, type CraftingOutput, type CraftingRecipe, type PixelCraftingGridProps } from './pixel-art/pixel-crafting-grid/pixel-crafting-grid';
 export { PixelDialogue, type PixelDialogueChoice, type PixelDialogueNode, type PixelDialogueProps } from './pixel-art/pixel-dialogue/pixel-dialogue';
+export { PixelFrame, type PixelFrameProps } from './pixel-art/pixel-frame/pixel-frame';
 export { PIXEL_ICONS, PixelIcon, createPixelIcon, type PixelIconName, type PixelIconProps } from './pixel-art/pixel-icon/pixel-icon';
 export { PixelInventory, type InventoryRarity, type CustomRarityStyle, type InventorySlotSpec, type EquipmentSlotSpec, type PixelInventoryItem, type PixelInventoryProps } from './pixel-art/pixel-inventory/pixel-inventory';
 export { PixelQuestLog, type QuestStatus, type PixelQuestObjective, type PixelQuest, type PixelQuestLogProps } from './pixel-art/pixel-quest-log/pixel-quest-log';

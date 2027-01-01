@@ -89,7 +89,7 @@ function resolveRouteSeo(pathname: string): RouteSeo {
     return {
       title: `Roadmap y pendientes — ${masitasConfig.name}`,
       description:
-        'Seguimiento público de MasitasUI: foco v0.7.0 (ampliación de bordes redondeados Pixel Art en toda la librería) e hitos entregados hasta v0.6.0.',
+        'Seguimiento público de MasitasUI: foco v0.8.0 (Gran Auditoría Integral y estabilización rumbo a v1.0.0) e hitos entregados hasta v0.7.0.',
       canonicalPath: '/roadmap',
     };
   }
@@ -105,9 +105,9 @@ function resolveRouteSeo(pathname: string): RouteSeo {
 
   if (clean === '/bordes') {
     return {
-      title: `Bordes redondeados Pixel Art — ${masitasConfig.name}`,
+      title: `Bordes redondeados y círculos Pixel Art — ${masitasConfig.name}`,
       description:
-        'Laboratorio interactivo para probar bordes escalonados pixel art (sharp, pixel y pixel-lg) en botones, tarjetas, formularios y paneles.',
+        'Laboratorio interactivo con 6 formas escalonadas Pixel Art (sharp, pixel, pixel-lg, pixel-xl, pill y circle Bresenham), 5 estilos de contorno y <PixelFrame>.',
       canonicalPath: '/bordes',
     };
   }

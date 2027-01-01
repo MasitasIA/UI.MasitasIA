@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { PixelIcon, type PixelIconName } from '../../pixel-art/pixel-icon/pixel-icon';
@@ -94,6 +95,8 @@ export interface PixelInventoryProps extends Omit<HTMLAttributes<HTMLDivElement>
   onRemoveItem?: (item: PixelInventoryItem, slotIndex: number) => void;
   useLabel?: string;
   removeLabel?: string;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 const BUILTIN_RARITY_LABELS: Record<string, string> = {
@@ -137,6 +140,8 @@ export function PixelInventory({
   onRemoveItem,
   useLabel = 'Usar ítem',
   removeLabel = 'Eliminar',
+  corners,
+  borderStyle,
   className,
   ...rest
 }: PixelInventoryProps) {
@@ -372,7 +377,7 @@ export function PixelInventory({
   };
 
   return (
-    <div className={cx('ms-inv', className)} {...rest}>
+    <div className={cx('ms-inv', cornerClasses(corners, borderStyle), className)} {...rest}>
       <div className="ms-inv__header">
         <span className="ms-inv__title">{title}</span>
         <span className="ms-inv__count">

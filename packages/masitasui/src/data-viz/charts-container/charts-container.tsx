@@ -2,6 +2,7 @@
 
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { Spinner } from '../../core/spinner/spinner';
+import type { CornerStyle, PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelPanel } from '../../layouts/pixel-panel/pixel-panel';
 import './charts-container.css';
@@ -19,6 +20,8 @@ export interface ChartsContainerProps extends Omit<HTMLAttributes<HTMLDivElement
   loading?: boolean;
   empty?: boolean;
   emptyMessage?: ReactNode;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export const ChartsContainer = forwardRef<HTMLDivElement, ChartsContainerProps>(
@@ -31,6 +34,8 @@ export const ChartsContainer = forwardRef<HTMLDivElement, ChartsContainerProps>(
       loading = false,
       empty = false,
       emptyMessage = 'Sin datos para este periodo.',
+      corners,
+      borderStyle,
       className,
       children,
       ...rest
@@ -38,7 +43,14 @@ export const ChartsContainer = forwardRef<HTMLDivElement, ChartsContainerProps>(
     ref,
   ) {
     return (
-      <PixelPanel ref={ref} padding="none" className={cx('ms-chart-box', className)} {...rest}>
+      <PixelPanel
+        ref={ref}
+        padding="none"
+        corners={corners}
+        borderStyle={borderStyle}
+        className={cx('ms-chart-box', className)}
+        {...rest}
+      >
         <div className="ms-chart-box__head">
           <div className="ms-chart-box__titles">
             <h3 className="ms-chart-box__title">{title}</h3>
@@ -87,16 +99,21 @@ export interface PixelBarChartProps {
   height?: number;
   label?: string;
   /** Esquinas superiores de las barras: rectas o escalonadas pixel art. */
-  corners?: 'sharp' | 'pixel' | 'pixel-lg';
+  corners?: CornerStyle;
 }
 
-function buildBarPath(x: number, y: number, w: number, h: number, corners: 'sharp' | 'pixel' | 'pixel-lg'): string {
+function buildBarPath(x: number, y: number, w: number, h: number, corners: CornerStyle): string {
   const bottom = y + h;
   if (corners === 'sharp' || h < 8 || w < 12) {
     return `M${x} ${bottom} V${y} H${x + w} V${bottom} Z`;
   }
+  const deepCurve = corners === 'pixel-xl' || corners === 'pill' || corners === 'circle';
+  if (deepCurve && w >= 24 && h >= 16) {
+    const s = 3;
+    return `M${x} ${bottom} V${y + s * 3} H${x + s} V${y + s * 2} H${x + s * 2} V${y + s} H${x + s * 3} V${y} H${x + w - s * 3} V${y + s} H${x + w - s * 2} V${y + s * 2} H${x + w - s} V${y + s * 3} H${x + w} V${bottom} Z`;
+  }
   const s = corners === 'pixel-lg' && w >= 20 && h >= 12 ? 3 : 2;
-  if (corners === 'pixel-lg' && w >= 20 && h >= 12) {
+  if ((corners === 'pixel-lg' || deepCurve) && w >= 20 && h >= 12) {
     return `M${x} ${bottom} V${y + s * 2} H${x + s} V${y + s} H${x + s * 2} V${y} H${x + w - s * 2} V${y + s} H${x + w - s} V${y + s * 2} H${x + w} V${bottom} Z`;
   }
   return `M${x} ${bottom} V${y + s} H${x + s} V${y} H${x + w - s} V${y + s} H${x + w} V${bottom} Z`;
@@ -195,8 +212,7 @@ export function PixelLineChart({
   const plotH = height - padTop - padBottom;
 
   const pts = data.map((d, idx) => {
-    const x =
-      data.length <= 1 ? w / 2 : Math.round(padX + (idx / (data.length - 1)) * plotW);
+    const x = data.length <= 1 ? w / 2 : Math.round(padX + (idx / (data.length - 1)) * plotW);
     const y = Math.round(padTop + plotH - ((d.value - min) / span) * plotH);
     return { x, y, label: d.label, value: d.value };
   });

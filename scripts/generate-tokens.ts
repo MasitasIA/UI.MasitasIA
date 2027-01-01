@@ -1,6 +1,8 @@
 /**
  * Genera packages/masitasui/src/styles/tokens.css a partir de src/lib/design-tokens.ts.
- * tokens.css solo declara custom properties y @font-face: no estiliza elementos del proyecto.
+ * Incluye custom properties (--ms-*), fuentes autoalojadas Silkscreen y el motor CSS puro
+ * de esquinas pixel art (sharp, pixel, pixel-lg, pixel-xl, pill, circle) y estilos de borde
+ * (solid, bevel, double, dashed, none).
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -35,9 +37,9 @@ const lightDark = colorNames.map(
   (name) => `--ms-color-${name}: light-dark(var(--ms-${name}-light), var(--ms-${name}-dark));`,
 );
 
-/** Tokens compuestos: dependen del pixel base y de colores, se recalculan por tema. */
 const composite = [
   '--ms-border-width: var(--ms-px);',
+  '--ms-corner-border: var(--ms-color-border);',
   '--ms-focus-width: calc(var(--ms-px) * 2);',
   '--ms-focus-offset: calc(var(--ms-px) * 2);',
   '--ms-shadow-sm: var(--ms-px) var(--ms-px) 0 0 var(--ms-color-shadow);',
@@ -54,13 +56,514 @@ const fontFace = (weight: number) => `@font-face {
   font-display: swap;
 }`;
 
+/**
+ * Generador matemático de polígonos escalonados pixel art.
+ * `profile` indica el desplazamiento X (en unidades de paso) por cada fila Y desde 0 hasta `profile.length - 1`,
+ * terminando en el valor del borde lateral (0 para exterior, `thickness` para interior).
+ */
+type UnitMode = 'px' | 'pct';
+
+function fmtCoord(val: number, fromEnd: boolean, unit: UnitMode, clampHalf: boolean): string {
+  if (val === 0) return fromEnd ? '100%' : '0';
+  if (unit === 'pct') {
+    const pct = fromEnd ? 100 - val : val;
+    return `${Number(pct.toFixed(3))}%`;
+  }
+  const len = val === 1 ? 'var(--ms-px)' : `calc(var(--ms-px) * ${val})`;
+  const safeLen = clampHalf ? `min(${len}, 50%)` : len;
+  return fromEnd ? `calc(100% - ${safeLen})` : safeLen;
+}
+
+/** Genera la lista de puntos (sentido horario) del polígono completo a partir de un perfil de esquina TL. */
+function buildSteppedLoop(
+  profile: readonly number[],
+  startY: number,
+  unit: UnitMode,
+  stepSize: number,
+  clampHalf: boolean,
+): string[] {
+  // Cada fila i ocupa verticalmente [startY + i*stepSize, startY + (i+1)*stepSize] con X = profile[i].
+  // Construimos los puntos del cuadrante TL yendo de izquierda-abajo hacia arriba-derecha:
+  const tl: Array<{ x: number; y: number }> = [];
+  const rows = profile.length - 1;
+  // Empezamos en el punto superior-izquierdo del tramo plano superior (profile[0], startY)
+  // y recorremos horario: TR -> BR -> BL -> TL
+  // Primero construimos TL desde arriba-derecha hacia abajo-izquierda para espejar limpiamente:
+  const tlDown: Array<{ x: number; y: number }> = [];
+  let curX = profile[0]!;
+  let curY = startY;
+  tlDown.push({ x: curX, y: curY });
+  for (let i = 0; i < rows; i++) {
+    const nextX = profile[i + 1]!;
+    const nextY = startY + (i + 1) * stepSize;
+    if (nextX !== curX) {
+      tlDown.push({ x: curX, y: nextY });
+      tlDown.push({ x: nextX, y: nextY });
+      curX = nextX;
+    }
+    curY = nextY;
+  }
+  if (tlDown[tlDown.length - 1]!.y !== curY) {
+    tlDown.push({ x: curX, y: curY });
+  }
+
+  // Cuadrante TR (espejo horizontal de tlDown, de arriba hacia abajo)
+  const tr = tlDown.map((p) => ({ x: p.x, y: p.y, fx: true, fy: false }));
+  // Cuadrante BR (espejo vertical de TR, de derecha-abajo hacia abajo-izquierda)
+  const br = [...tlDown].reverse().map((p) => ({ x: p.x, y: p.y, fx: true, fy: true }));
+  // Cuadrante BL (espejo horizontal de BR, de abajo hacia izquierda-arriba)
+  const bl = tlDown.map((p) => ({ x: p.x, y: p.y, fx: false, fy: true }));
+  // Cuadrante TL (tlDown invertido, de izquierda hacia arriba-derecha)
+  for (let i = tlDown.length - 1; i >= 0; i--) {
+    tl.push(tlDown[i]!);
+  }
+  const tlPts = tl.map((p) => ({ x: p.x, y: p.y, fx: false, fy: false }));
+
+  const all = [...tr, ...br, ...bl, ...tlPts];
+  const dedup: string[] = [];
+  for (const pt of all) {
+    const s = `${fmtCoord(pt.x, pt.fx, unit, clampHalf)} ${fmtCoord(pt.y, pt.fy, unit, clampHalf)}`;
+    if (dedup[dedup.length - 1] !== s) {
+      dedup.push(s);
+    }
+  }
+  if (dedup.length > 1 && dedup[0] === dedup[dedup.length - 1]) {
+    dedup.pop();
+  }
+  return dedup;
+}
+
+/**
+ * Calcula el perfil interior de 1 paso de grosor (fórmula exacta: x_in(r) = max(x_out(r-1), x_out(r) + step)).
+ * Si el perfil ya colapsó a un rectángulo simple (length <= 1), retrocede 1 paso hacia adentro.
+ */
+function buildInnerProfile(outer: readonly number[], step: number): number[] {
+  if (outer.length <= 1) {
+    return [(outer[0] ?? 0) + step];
+  }
+  const inner: number[] = [];
+  for (let r = 1; r < outer.length; r++) {
+    inner.push(Math.max(outer[r - 1]!, outer[r]! + step));
+  }
+  return inner;
+}
+
+/**
+ * Construye un `polygon(evenodd, ...)` continuo que cubre 100% del bounding box
+ * y recorta el hueco interior `innerLoop`. El borde exterior lo recorta una sola vez
+ * el `clip-path` del elemento padre, eliminando cualquier franja subpixel del fondo interno
+ * (especialmente visible en círculos porcentuales o con zoom).
+ */
+function buildRingPolygon(innerLoop: readonly string[]): string {
+  const rev = [...innerLoop].reverse();
+  const seamInner = rev[0]!;
+  const combined = [
+    '0 0',
+    '100% 0',
+    '100% 100%',
+    '0 100%',
+    '0 0',
+    ...rev,
+    seamInner,
+  ];
+  return `polygon(evenodd, ${combined.join(', ')})`;
+}
+
+/**
+ * Construye un doble anillo RPG concéntrico en un único `polygon(evenodd, ...)`:
+ * rectángulo exterior -> resta inner1 -> suma inner2 -> resta inner3.
+ * Sigue la curva escalonada exacta de las 5 formas (incluyendo pill y circle).
+ */
+function buildDoubleRingPolygon(
+  inner1: readonly string[],
+  inner2: readonly string[],
+  inner3: readonly string[],
+): string {
+  const rev1 = [...inner1].reverse();
+  const rev3 = [...inner3].reverse();
+  const combined = [
+    '0 0',
+    '100% 0',
+    '100% 100%',
+    '0 100%',
+    '0 0',
+    ...rev1,
+    rev1[0]!,
+    '0 0',
+    ...inner2,
+    inner2[0]!,
+    '0 0',
+    ...rev3,
+    rev3[0]!,
+  ];
+  return `polygon(evenodd, ${combined.join(', ')})`;
+}
+
+interface CornerShapeSpec {
+  name: 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle';
+  outerProfile: readonly number[];
+  unit: UnitMode;
+  stepSize: number;
+  clampHalf: boolean;
+  aspectSquare?: boolean;
+  padX: string;
+  padY: string;
+  minH: string;
+}
+
+const CORNER_SHAPES: readonly CornerShapeSpec[] = [
+  {
+    name: 'pixel',
+    outerProfile: [2, 1, 0],
+    unit: 'px',
+    stepSize: 1,
+    clampHalf: false,
+    padX: 'calc(var(--ms-px) * 2 + 4px)',
+    padY: 'calc(var(--ms-px) * 2)',
+    minH: 'calc(var(--ms-px) * 6 + 16px)',
+  },
+  {
+    name: 'pixel-lg',
+    outerProfile: [3, 2, 1, 0],
+    unit: 'px',
+    stepSize: 1,
+    clampHalf: false,
+    padX: 'calc(var(--ms-px) * 3 + 4px)',
+    padY: 'calc(var(--ms-px) * 2)',
+    minH: 'calc(var(--ms-px) * 7 + 16px)',
+  },
+  {
+    name: 'pixel-xl',
+    outerProfile: [5, 3, 2, 1, 1, 0],
+    unit: 'px',
+    stepSize: 1,
+    clampHalf: true,
+    padX: 'calc(var(--ms-px) * 5 + 4px)',
+    padY: 'calc(var(--ms-px) * 2 + 2px)',
+    minH: 'calc(var(--ms-px) * 10 + 12px)',
+  },
+  {
+    name: 'pill',
+    outerProfile: [7, 5, 3, 2, 1, 1, 1, 0],
+    unit: 'px',
+    stepSize: 1,
+    clampHalf: true,
+    padX: 'calc(var(--ms-px) * 6 + 6px)',
+    padY: 'calc(var(--ms-px) * 2 + 2px)',
+    minH: 'calc(var(--ms-px) * 10 + 12px)',
+  },
+  {
+    name: 'circle',
+    // Círculo pixel art simétrico de Bresenham sobre grilla 16×16 (1 celda = 6.25%)
+    outerProfile: [31.25, 18.75, 12.5, 6.25, 6.25, 0],
+    unit: 'pct',
+    stepSize: 6.25,
+    clampHalf: false,
+    aspectSquare: true,
+    padX: 'calc(var(--ms-px) * 3 + 4px)',
+    padY: 'calc(var(--ms-px) * 2 + 2px)',
+    minH: 'calc(var(--ms-px) * 8 + 16px)',
+  },
+];
+
+const ALL_CORNER_NAMES = ['sharp', 'pixel', 'pixel-lg', 'pixel-xl', 'pill', 'circle'] as const;
+
+const SCOPE_ALL_TARGETS = [
+  '.ms-card',
+  '.ms-panel',
+  '.ms-pcard',
+  '.ms-alert',
+  '.ms-badge',
+  '.ms-input-wrap',
+  '.ms-select-wrap',
+  '.ms-textarea-wrap',
+  '.ms-empty',
+  '.ms-stat',
+  '.ms-chart-box',
+  '.ms-dialogue',
+  '.ms-inv',
+  '.ms-quest',
+  '.ms-craft',
+  '.ms-bento__item',
+  '.ms-avatar',
+  '.ms-modal',
+  '.ms-drawer',
+  '.ms-upload__zone',
+  '.ms-tree',
+  '.ms-stepper__trigger',
+] as const;
+
+function notOtherCorners(current: string): string {
+  const exclusions = ALL_CORNER_NAMES.filter((n) => n !== current)
+    .map((n) => `:not(.ms-corners-${n})`)
+    .join('');
+  return `:where(${exclusions})`;
+}
+
+function buildCornerCss(): string {
+  const sections: string[] = [];
+
+  sections.push(`  /* =========================================================================
+     Motor de esquinas redondeadas Pixel Art y estilos de borde (v0.7.0, CSS puro)
+     - Formas: sharp | pixel | pixel-lg | pixel-xl | pill | circle (Bresenham 16×16)
+     - Estilos de borde: solid | bevel | double | dashed | none
+     - Alcance global: data-corners="..." afecta botones por defecto;
+       con data-corners-scope="all" (<MasitasProvider cornersScope="all">) se aplica
+       automáticamente a contenedores, formularios, overlays y Pixel Art compatibles.
+     ========================================================================= */`);
+
+  for (const shape of CORNER_SHAPES) {
+    const outerLoop = buildSteppedLoop(
+      shape.outerProfile,
+      0,
+      shape.unit,
+      shape.stepSize,
+      shape.clampHalf,
+    );
+    const innerProfile = buildInnerProfile(shape.outerProfile, shape.stepSize);
+    const innerLoop = buildSteppedLoop(
+      innerProfile,
+      shape.stepSize,
+      shape.unit,
+      shape.stepSize,
+      shape.clampHalf,
+    );
+    const inner2Profile = buildInnerProfile(innerProfile, shape.stepSize);
+    const inner2Loop = buildSteppedLoop(
+      inner2Profile,
+      shape.stepSize * 2,
+      shape.unit,
+      shape.stepSize,
+      shape.clampHalf,
+    );
+    const inner3Profile = buildInnerProfile(inner2Profile, shape.stepSize);
+    const inner3Loop = buildSteppedLoop(
+      inner3Profile,
+      shape.stepSize * 3,
+      shape.unit,
+      shape.stepSize,
+      shape.clampHalf,
+    );
+
+    const outerPoly = `polygon(${outerLoop.join(', ')})`;
+    const ringPoly = buildRingPolygon(innerLoop);
+    const doubleRingPoly = buildDoubleRingPolygon(innerLoop, inner2Loop, inner3Loop);
+    const notOthers = notOtherCorners(shape.name);
+
+    const scopeAllSelectors = SCOPE_ALL_TARGETS.map(
+      (sel) => `[data-corners-scope='all'][data-corners='${shape.name}'] ${sel}${notOthers}`,
+    );
+    const scopeAllAfterSelectors = SCOPE_ALL_TARGETS.map(
+      (sel) => `[data-corners-scope='all'][data-corners='${shape.name}'] ${sel}${notOthers}::after`,
+    );
+
+    const mainSelectors = [
+      `.ms-corners-${shape.name}.ms-corners-${shape.name}:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload)`,
+      `.ms-combobox.ms-corners-${shape.name} > .ms-combobox__control`,
+      `.ms-datepicker.ms-corners-${shape.name} > .ms-datepicker__trigger`,
+      `.ms-upload.ms-corners-${shape.name} > .ms-upload__zone`,
+      `[data-corners='${shape.name}'] .ms-icon-btn${notOthers}`,
+      `[data-corners='${shape.name}'] .ms-btn:not(.ms-btn--ghost)${notOthers}`,
+      `[data-corners-scope='all'][data-corners='${shape.name}'] .ms-combobox${notOthers} > .ms-combobox__control`,
+      `[data-corners-scope='all'][data-corners='${shape.name}'] .ms-datepicker${notOthers} > .ms-datepicker__trigger`,
+      ...scopeAllSelectors,
+    ];
+
+    const afterSelectors = [
+      `.ms-corners-${shape.name}.ms-corners-${shape.name}:not(.ms-combobox):not(.ms-datepicker):not(.ms-upload)::after`,
+      `.ms-combobox.ms-corners-${shape.name} > .ms-combobox__control::after`,
+      `.ms-datepicker.ms-corners-${shape.name} > .ms-datepicker__trigger::after`,
+      `.ms-upload.ms-corners-${shape.name} > .ms-upload__zone::after`,
+      `[data-corners='${shape.name}'] .ms-icon-btn${notOthers}::after`,
+      `[data-corners='${shape.name}'] .ms-btn:not(.ms-btn--ghost)${notOthers}::after`,
+      `[data-corners-scope='all'][data-corners='${shape.name}'] .ms-combobox${notOthers} > .ms-combobox__control::after`,
+      `[data-corners-scope='all'][data-corners='${shape.name}'] .ms-datepicker${notOthers} > .ms-datepicker__trigger::after`,
+      ...scopeAllAfterSelectors,
+    ];
+
+    const extraRules = shape.aspectSquare
+      ? ['    aspect-ratio: 1;', '    justify-content: center;', '    align-items: center;']
+      : [];
+
+    sections.push(`  ${mainSelectors.join(',\n  ')} {
+    position: relative;
+    border: none;
+    box-shadow: none;
+    --ms-corner-clip: ${outerPoly};
+    --ms-corner-ring: ${ringPoly};
+    --ms-corner-double-ring: ${doubleRingPoly};
+    --ms-corner-pad-x: ${shape.padX};
+    --ms-corner-pad-y: ${shape.padY};
+    --ms-corner-min-h: ${shape.minH};
+    clip-path: var(--ms-corner-clip);${extraRules.length ? `\n${extraRules.join('\n')}` : ''}
+  }
+
+  ${afterSelectors.join(',\n  ')} {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-color: var(--ms-corner-border, var(--ms-color-border));
+    clip-path: var(--ms-corner-ring);
+  }`);
+  }
+
+  // Ajuste automático de padding y altura mínima proporcional a --ms-px para que los escalones
+  // de pixel-xl / pill / circle nunca muerdan el texto incluso con --ms-px: 3px o 4px.
+  const roundedClassList = ':is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle)';
+  const inheritedScope = "[data-corners-scope='all'][data-corners]:not([data-corners='sharp'])";
+  const inheritedBtns = "[data-corners]:not([data-corners='sharp'])";
+
+  sections.push(`  /* Padding y altura mínima reactivos a --ms-px para formas redondeadas */
+  .ms-btn:not(.ms-icon-btn)${roundedClassList},
+  ${inheritedBtns} .ms-btn:not(.ms-icon-btn):not(.ms-btn--ghost):not(.ms-corners-sharp) {
+    min-height: max(38px, var(--ms-corner-min-h, 38px));
+    padding-inline: max(var(--ms-space-4), var(--ms-corner-pad-x, var(--ms-space-4)));
+    padding-block: max(var(--ms-space-2), var(--ms-corner-pad-y, var(--ms-space-2)));
+  }
+
+  .ms-btn--sm:not(.ms-icon-btn)${roundedClassList},
+  ${inheritedBtns} .ms-btn--sm:not(.ms-icon-btn):not(.ms-btn--ghost):not(.ms-corners-sharp) {
+    min-height: max(30px, var(--ms-corner-min-h, 30px));
+    padding-inline: max(var(--ms-space-3), var(--ms-corner-pad-x, var(--ms-space-3)));
+  }
+
+  .ms-btn--lg:not(.ms-icon-btn)${roundedClassList},
+  ${inheritedBtns} .ms-btn--lg:not(.ms-icon-btn):not(.ms-btn--ghost):not(.ms-corners-sharp) {
+    min-height: max(46px, var(--ms-corner-min-h, 46px));
+    padding-inline: max(var(--ms-space-6), var(--ms-corner-pad-x, var(--ms-space-6)));
+  }
+
+  .ms-badge${roundedClassList},
+  ${inheritedScope} .ms-badge:not(.ms-corners-sharp) {
+    padding-inline: max(var(--ms-space-2), var(--ms-corner-pad-x, var(--ms-space-2)));
+    padding-block: max(calc(var(--ms-px) * 1.5), var(--ms-corner-pad-y, calc(var(--ms-px) * 1.5)));
+  }
+
+  :is(.ms-input-wrap, .ms-select-wrap)${roundedClassList},
+  :is(.ms-combobox, .ms-datepicker)${roundedClassList} > :is(.ms-combobox__control, .ms-datepicker__trigger),
+  ${inheritedScope} :is(.ms-input-wrap, .ms-select-wrap):not(.ms-corners-sharp),
+  ${inheritedScope} :is(.ms-combobox, .ms-datepicker):not(.ms-corners-sharp) > :is(.ms-combobox__control, .ms-datepicker__trigger) {
+    min-height: max(38px, var(--ms-corner-min-h, 38px));
+    padding-inline: max(var(--ms-space-3), var(--ms-corner-pad-x, var(--ms-space-3)));
+  }
+
+  .ms-textarea-wrap${roundedClassList},
+  ${inheritedScope} .ms-textarea-wrap:not(.ms-corners-sharp) {
+    padding: max(var(--ms-space-2), var(--ms-corner-pad-y, var(--ms-space-2))) max(var(--ms-space-3), var(--ms-corner-pad-x, var(--ms-space-3)));
+  }
+
+  :is(.ms-alert, .ms-stat, .ms-panel--pad-sm, .ms-frame--pad-sm)${roundedClassList},
+  ${inheritedScope} :is(.ms-alert, .ms-stat, .ms-panel--pad-sm, .ms-frame--pad-sm):not(.ms-corners-sharp) {
+    padding-inline: max(var(--ms-space-3), var(--ms-corner-pad-x, var(--ms-space-3)));
+    padding-block: max(var(--ms-space-2), var(--ms-corner-pad-y, var(--ms-space-2)));
+  }
+
+  /* Foco accesible interno sobre elementos recortados con clip-path (evita recorte de outline exterior) */
+  ${roundedClassList}:focus-visible,
+  ${inheritedBtns} :is(.ms-btn, .ms-icon-btn):not(.ms-corners-sharp):focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: calc(var(--ms-px) * -2);
+  }
+
+  /* =========================================================================
+     Estilos de borde adicionales (solid | bevel | double | dashed | none)
+     Compatibles tanto con esquinas rectas (sharp) como con las 5 formas pixel.
+     ========================================================================= */
+
+  /* 1. Bevel 3D retro (luz arriba/izquierda + sombra abajo/derecha estilo 16-bit) */
+  .ms-border-bevel.ms-border-bevel.ms-border-bevel {
+    border-top-color: color-mix(in srgb, var(--ms-corner-border, var(--ms-color-border)) 55%, white);
+    border-left-color: color-mix(in srgb, var(--ms-corner-border, var(--ms-color-border)) 55%, white);
+    box-shadow:
+      inset calc(var(--ms-px) * 2) calc(var(--ms-px) * 2) 0 0 rgb(255 255 255 / 0.55),
+      inset calc(var(--ms-px) * -2) calc(var(--ms-px) * -2) 0 0 rgb(0 0 0 / 0.34),
+      var(--ms-shadow-sm);
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-bevel.ms-border-bevel,
+  [data-corners]:not([data-corners='sharp']) .ms-border-bevel.ms-border-bevel:not(.ms-corners-sharp) {
+    box-shadow:
+      inset calc(var(--ms-px) * 3) calc(var(--ms-px) * 3) 0 0 rgb(255 255 255 / 0.58),
+      inset calc(var(--ms-px) * -3) calc(var(--ms-px) * -3) 0 0 rgb(0 0 0 / 0.34);
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-bevel.ms-border-bevel::after,
+  .ms-combobox.ms-border-bevel > .ms-combobox__control::after,
+  .ms-datepicker.ms-border-bevel > .ms-datepicker__trigger::after,
+  .ms-upload.ms-border-bevel > .ms-upload__zone::after,
+  [data-corners]:not([data-corners='sharp']) .ms-border-bevel.ms-border-bevel:not(.ms-corners-sharp)::after {
+    background-color: transparent;
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ms-corner-border, var(--ms-color-border)) 48%, white) 0% 49.5%,
+      var(--ms-corner-border, var(--ms-color-border)) 50.5% 100%
+    );
+  }
+
+  /* 2. Double (doble marco RPG clásico concéntrico, tanto en sharp como en formas pixel/circle) */
+  .ms-border-double.ms-border-double.ms-border-double {
+    box-shadow:
+      inset 0 0 0 calc(var(--ms-px) * 2) var(--ms-color-surface),
+      inset 0 0 0 calc(var(--ms-px) * 3) var(--ms-corner-border, var(--ms-color-border)),
+      var(--ms-shadow-sm);
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-double.ms-border-double,
+  [data-corners]:not([data-corners='sharp']) .ms-border-double.ms-border-double:not(.ms-corners-sharp) {
+    box-shadow: none;
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-double.ms-border-double::after,
+  .ms-combobox.ms-border-double > .ms-combobox__control::after,
+  .ms-datepicker.ms-border-double > .ms-datepicker__trigger::after,
+  .ms-upload.ms-border-double > .ms-upload__zone::after,
+  [data-corners]:not([data-corners='sharp']) .ms-border-double.ms-border-double:not(.ms-corners-sharp)::after {
+    clip-path: var(--ms-corner-double-ring, var(--ms-corner-ring));
+  }
+
+  /* 3. Dashed (punteado pixelado) */
+  .ms-border-dashed.ms-border-dashed.ms-border-dashed {
+    border-style: dashed;
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-dashed.ms-border-dashed::after,
+  .ms-combobox.ms-border-dashed > .ms-combobox__control::after,
+  .ms-datepicker.ms-border-dashed > .ms-datepicker__trigger::after,
+  .ms-upload.ms-border-dashed > .ms-upload__zone::after,
+  [data-corners]:not([data-corners='sharp']) .ms-border-dashed.ms-border-dashed:not(.ms-corners-sharp)::after {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--ms-corner-border, var(--ms-color-border)) 0 calc(var(--ms-px) * 2),
+      transparent calc(var(--ms-px) * 2) calc(var(--ms-px) * 4)
+    );
+  }
+
+  /* 4. None (solo silueta escalonada sin contorno) */
+  .ms-border-none.ms-border-none.ms-border-none {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle).ms-border-none.ms-border-none::after,
+  .ms-combobox.ms-border-none > .ms-combobox__control::after,
+  .ms-datepicker.ms-border-none > .ms-datepicker__trigger::after,
+  .ms-upload.ms-border-none > .ms-upload__zone::after,
+  [data-corners]:not([data-corners='sharp']) .ms-border-none.ms-border-none:not(.ms-corners-sharp)::after {
+    display: none;
+  }`);
+
+  return sections.join('\n\n');
+}
+
 const css = `/*
  * MasitasUI — tokens de diseño.
  * ARCHIVO GENERADO por scripts/generate-tokens.ts desde src/lib/design-tokens.ts. No editar a mano.
  *
- * Solo declara custom properties (--ms-*) y la fuente pixel: no aplica estilos a tu proyecto.
+ * Solo declara custom properties (--ms-*), fuente pixel y utilidades de esquinas pixel art.
  * Modo de color: agregá data-theme="light" | "dark" | "system" en <html> o en cualquier contenedor.
- * Sin data-theme, los componentes se ven en modo claro.
  * Fuente: Silkscreen (SIL Open Font License 1.1, ver fonts/OFL.txt).
  */
 
@@ -96,149 +599,10 @@ ${block(':root,\n    [data-theme]', lightDark, 4)}
     color-scheme: light dark;
   }
 
-  /* =========================================================================
-     Esquinas redondeadas pixel art (escalonadas con --ms-px, CSS puro)
-     - data-corners="pixel" | "pixel-lg" en <html> / MasitasProvider aplica
-       esquinas pixel redondeadas automáticamente a botones (.ms-btn y .ms-icon-btn).
-     - Las clases .ms-corners-pixel / .ms-corners-pixel-lg permiten aplicar
-       el mismo borde pixelado opcionalmente en cualquier otro componente.
-     ========================================================================= */
-  .ms-corners-pixel.ms-corners-pixel:not(.ms-combobox):not(.ms-datepicker),
-  .ms-combobox.ms-corners-pixel > .ms-combobox__control,
-  .ms-datepicker.ms-corners-pixel > .ms-datepicker__trigger,
-  [data-corners='pixel'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel-lg) {
-    position: relative;
-    border: none;
-    box-shadow: none;
-    clip-path: polygon(
-      0 calc(var(--ms-px) * 2),
-      var(--ms-px) calc(var(--ms-px) * 2),
-      var(--ms-px) var(--ms-px),
-      calc(var(--ms-px) * 2) var(--ms-px),
-      calc(var(--ms-px) * 2) 0,
-      calc(100% - var(--ms-px) * 2) 0,
-      calc(100% - var(--ms-px) * 2) var(--ms-px),
-      calc(100% - var(--ms-px)) var(--ms-px),
-      calc(100% - var(--ms-px)) calc(var(--ms-px) * 2),
-      100% calc(var(--ms-px) * 2),
-      100% calc(100% - var(--ms-px) * 2),
-      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 2),
-      calc(100% - var(--ms-px)) calc(100% - var(--ms-px)),
-      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px)),
-      calc(100% - var(--ms-px) * 2) 100%,
-      calc(var(--ms-px) * 2) 100%,
-      calc(var(--ms-px) * 2) calc(100% - var(--ms-px)),
-      var(--ms-px) calc(100% - var(--ms-px)),
-      var(--ms-px) calc(100% - var(--ms-px) * 2),
-      0 calc(100% - var(--ms-px) * 2)
-    );
-  }
-
-  .ms-corners-pixel.ms-corners-pixel:not(.ms-combobox):not(.ms-datepicker)::after,
-  .ms-combobox.ms-corners-pixel > .ms-combobox__control::after,
-  .ms-datepicker.ms-corners-pixel > .ms-datepicker__trigger::after,
-  [data-corners='pixel'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel-lg)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    box-shadow:
-      inset 0 var(--ms-px) 0 0 var(--ms-color-border),
-      inset 0 calc(var(--ms-px) * -1) 0 0 var(--ms-color-border),
-      inset var(--ms-px) 0 0 0 var(--ms-color-border),
-      inset calc(var(--ms-px) * -1) 0 0 0 var(--ms-color-border);
-    background-repeat: no-repeat;
-    background-size: var(--ms-px) var(--ms-px);
-    background-image:
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border));
-    background-position:
-      left var(--ms-px) top var(--ms-px),
-      right var(--ms-px) top var(--ms-px),
-      left var(--ms-px) bottom var(--ms-px),
-      right var(--ms-px) bottom var(--ms-px);
-  }
-
-  .ms-corners-pixel-lg.ms-corners-pixel-lg:not(.ms-combobox):not(.ms-datepicker),
-  .ms-combobox.ms-corners-pixel-lg > .ms-combobox__control,
-  .ms-datepicker.ms-corners-pixel-lg > .ms-datepicker__trigger,
-  [data-corners='pixel-lg'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel) {
-    position: relative;
-    border: none;
-    box-shadow: none;
-    clip-path: polygon(
-      0 calc(var(--ms-px) * 3),
-      var(--ms-px) calc(var(--ms-px) * 3),
-      var(--ms-px) calc(var(--ms-px) * 2),
-      calc(var(--ms-px) * 2) calc(var(--ms-px) * 2),
-      calc(var(--ms-px) * 2) var(--ms-px),
-      calc(var(--ms-px) * 3) var(--ms-px),
-      calc(var(--ms-px) * 3) 0,
-      calc(100% - var(--ms-px) * 3) 0,
-      calc(100% - var(--ms-px) * 3) var(--ms-px),
-      calc(100% - var(--ms-px) * 2) var(--ms-px),
-      calc(100% - var(--ms-px) * 2) calc(var(--ms-px) * 2),
-      calc(100% - var(--ms-px)) calc(var(--ms-px) * 2),
-      calc(100% - var(--ms-px)) calc(var(--ms-px) * 3),
-      100% calc(var(--ms-px) * 3),
-      100% calc(100% - var(--ms-px) * 3),
-      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 3),
-      calc(100% - var(--ms-px)) calc(100% - var(--ms-px) * 2),
-      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px) * 2),
-      calc(100% - var(--ms-px) * 2) calc(100% - var(--ms-px)),
-      calc(100% - var(--ms-px) * 3) calc(100% - var(--ms-px)),
-      calc(100% - var(--ms-px) * 3) 100%,
-      calc(var(--ms-px) * 3) 100%,
-      calc(var(--ms-px) * 3) calc(100% - var(--ms-px)),
-      calc(var(--ms-px) * 2) calc(100% - var(--ms-px)),
-      calc(var(--ms-px) * 2) calc(100% - var(--ms-px) * 2),
-      var(--ms-px) calc(100% - var(--ms-px) * 2),
-      var(--ms-px) calc(100% - var(--ms-px) * 3),
-      0 calc(100% - var(--ms-px) * 3)
-    );
-  }
-
-  .ms-corners-pixel-lg.ms-corners-pixel-lg:not(.ms-combobox):not(.ms-datepicker)::after,
-  .ms-combobox.ms-corners-pixel-lg > .ms-combobox__control::after,
-  .ms-datepicker.ms-corners-pixel-lg > .ms-datepicker__trigger::after,
-  [data-corners='pixel-lg'] .ms-icon-btn:not(.ms-corners-sharp):not(.ms-corners-pixel)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    box-shadow:
-      inset 0 var(--ms-px) 0 0 var(--ms-color-border),
-      inset 0 calc(var(--ms-px) * -1) 0 0 var(--ms-color-border),
-      inset var(--ms-px) 0 0 0 var(--ms-color-border),
-      inset calc(var(--ms-px) * -1) 0 0 0 var(--ms-color-border);
-    background-repeat: no-repeat;
-    background-size: var(--ms-px) var(--ms-px);
-    background-image:
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border)),
-      linear-gradient(var(--ms-color-border), var(--ms-color-border));
-    background-position:
-      left var(--ms-px) top calc(var(--ms-px) * 2),
-      left calc(var(--ms-px) * 2) top var(--ms-px),
-      right var(--ms-px) top calc(var(--ms-px) * 2),
-      right calc(var(--ms-px) * 2) top var(--ms-px),
-      left var(--ms-px) bottom calc(var(--ms-px) * 2),
-      left calc(var(--ms-px) * 2) bottom var(--ms-px),
-      right var(--ms-px) bottom calc(var(--ms-px) * 2),
-      right calc(var(--ms-px) * 2) bottom var(--ms-px);
-  }
+${buildCornerCss()}
 }
 `;
 
 const out = join(SRC, 'styles', 'tokens.css');
 writeFileSync(out, css);
-console.log(`tokens.css generado (${colorNames.length} colores semánticos) → ${out}`);
+console.log(`tokens.css generado (${colorNames.length} colores semánticos + 6 formas pixel + 5 estilos de borde) → ${out}`);

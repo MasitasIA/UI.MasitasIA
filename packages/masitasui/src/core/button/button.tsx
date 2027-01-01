@@ -1,18 +1,21 @@
 'use client';
 
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import './button.css';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
-export type ButtonCorners = 'sharp' | 'pixel' | 'pixel-lg';
+export type ButtonCorners = CornerStyle;
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Geometría de esquinas: rectas clásicas o redondeadas en escalones pixel art. */
+  /** Geometría de esquinas: rectas, escalonadas pixel art, cápsula o círculo. */
   corners?: ButtonCorners;
+  /** Estilo del contorno: clásico, bisel 3D retro, doble marco, punteado o sin borde. */
+  borderStyle?: PixelBorderStyle;
   /** Ocupa el 100% del ancho disponible. */
   fullWidth?: boolean;
   /** Muestra indicador pixelado de carga e inhibe pulsaciones repetidas. */
@@ -26,6 +29,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     variant = 'primary',
     size = 'md',
     corners,
+    borderStyle,
     fullWidth = false,
     loading = false,
     leftIcon,
@@ -50,7 +54,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         'ms-btn',
         `ms-btn--${variant}`,
         `ms-btn--${size}`,
-        corners && corners !== 'sharp' && `ms-btn--corners-${corners}`,
+        cornerClasses(corners, borderStyle),
         fullWidth && 'ms-btn--full',
         loading && 'ms-btn--loading',
         className,

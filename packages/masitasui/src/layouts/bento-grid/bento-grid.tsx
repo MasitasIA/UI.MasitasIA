@@ -1,4 +1,5 @@
 import { forwardRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
+import type { CornerStyle, PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelPanel, type PixelPanelTone } from '../../layouts/pixel-panel/pixel-panel';
 import './bento-grid.css';
@@ -28,6 +29,8 @@ export interface BentoItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
   colSpan?: 1 | 2 | 3;
   rowSpan?: 1 | 2;
   tone?: PixelPanelTone;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export const BentoItem = forwardRef<HTMLDivElement, BentoItemProps>(function BentoItem(
@@ -39,6 +42,8 @@ export const BentoItem = forwardRef<HTMLDivElement, BentoItemProps>(function Ben
     colSpan = 1,
     rowSpan = 1,
     tone = 'surface',
+    corners,
+    borderStyle,
     className,
     style,
     children,
@@ -56,6 +61,8 @@ export const BentoItem = forwardRef<HTMLDivElement, BentoItemProps>(function Ben
     <PixelPanel
       ref={ref}
       tone={tone}
+      corners={corners}
+      borderStyle={borderStyle}
       rivets
       className={cx('ms-bento__item', className)}
       style={vars}

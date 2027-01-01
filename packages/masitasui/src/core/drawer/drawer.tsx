@@ -8,6 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
 import './drawer.css';
@@ -26,6 +27,8 @@ export interface DrawerProps
   closeOnBackdrop?: boolean;
   showCloseButton?: boolean;
   closeLabel?: string;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export function Drawer({
@@ -39,6 +42,8 @@ export function Drawer({
   closeOnBackdrop = true,
   showCloseButton = true,
   closeLabel = 'Cerrar panel',
+  corners,
+  borderStyle,
   className,
   children,
   ...rest
@@ -85,7 +90,13 @@ export function Drawer({
         }
         pressedOutsideRef.current = false;
       }}
-      className={cx('ms-drawer', `ms-drawer--${side}`, `ms-drawer--${size}`, className)}
+      className={cx(
+        'ms-drawer',
+        `ms-drawer--${side}`,
+        `ms-drawer--${size}`,
+        cornerClasses(corners, borderStyle),
+        className,
+      )}
       {...rest}
     >
       {(title || showCloseButton) && (

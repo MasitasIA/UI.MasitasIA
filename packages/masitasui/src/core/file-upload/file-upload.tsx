@@ -9,6 +9,7 @@ import {
   type DragEvent,
   type HTMLAttributes,
 } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
 import './file-upload.css';
@@ -58,6 +59,8 @@ export interface FileUploadProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
   hint?: string;
   buttonLabel?: string;
   disabled?: boolean;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 export function getFileUploadKey(file: File): string {
@@ -123,6 +126,8 @@ export function FileUpload({
   hint,
   buttonLabel = 'Elegir archivos',
   disabled = false,
+  corners,
+  borderStyle,
   className,
   ...rest
 }: FileUploadProps) {
@@ -252,7 +257,15 @@ export function FileUpload({
   };
 
   return (
-    <div className={cx('ms-upload', disabled && 'ms-upload--disabled', className)} {...rest}>
+    <div
+      className={cx(
+        'ms-upload',
+        disabled && 'ms-upload--disabled',
+        cornerClasses(corners, borderStyle),
+        className,
+      )}
+      {...rest}
+    >
       <div
         className={cx('ms-upload__zone', dragging && 'ms-upload__zone--dragging')}
         onDragOver={(e) => {

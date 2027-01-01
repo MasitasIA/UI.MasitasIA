@@ -26,9 +26,15 @@ export default defineItem({
         },
         {
           name: 'corners',
-          type: "'sharp' | 'pixel' | 'pixel-lg'",
+          type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",
           default: "'sharp'",
-          description: 'Esquinas rectas clásicas o redondeadas en escalones pixel art.',
+          description: 'Geometría pixel art de las esquinas: rectas, 1/2/3 escalones, cápsula o círculo.',
+        },
+        {
+          name: 'borderStyle',
+          type: "'solid' | 'bevel' | 'double' | 'dashed' | 'none'",
+          default: "'solid'",
+          description: 'Acabado visual del borde (sólido, bisel 3D, doble RPG, discontinuo o sin borde).',
         },
         {
           name: 'loading',
@@ -71,7 +77,14 @@ export default defineItem({
         options: ['primary', 'secondary', 'accent', 'outline', 'ghost', 'danger'],
       },
       size: { type: 'select', options: ['sm', 'md', 'lg'] },
-      corners: { type: 'select', options: ['sharp', 'pixel', 'pixel-lg'] },
+      corners: {
+        type: 'select',
+        options: ['sharp', 'pixel', 'pixel-lg', 'pixel-xl', 'pill', 'circle'],
+      },
+      borderStyle: {
+        type: 'select',
+        options: ['solid', 'bevel', 'double', 'dashed', 'none'],
+      },
       loading: { type: 'boolean' },
       disabled: { type: 'boolean' },
       fullWidth: { type: 'boolean' },
@@ -81,6 +94,7 @@ export default defineItem({
       variant: 'primary',
       size: 'md',
       corners: 'sharp',
+      borderStyle: 'solid',
       loading: false,
       disabled: false,
       fullWidth: false,

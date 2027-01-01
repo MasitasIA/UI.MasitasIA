@@ -1,0 +1,76 @@
+@layer masitas {
+  .ms-frame-wrap {
+    display: inline-flex;
+    max-width: 100%;
+  }
+
+  .ms-frame-wrap--shadow {
+    filter:
+      drop-shadow(var(--ms-px) 0 0 var(--ms-color-shadow))
+      drop-shadow(0 var(--ms-px) 0 var(--ms-color-shadow))
+      drop-shadow(var(--ms-px) var(--ms-px) 0 var(--ms-color-shadow));
+  }
+
+  .ms-frame-wrap--circle {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ms-frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: var(--ms-border-width) solid var(--ms-corner-border, var(--ms-color-border));
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-body);
+  }
+
+  .ms-frame--pad-none {
+    padding: 0;
+  }
+
+  .ms-frame--pad-sm {
+    padding: var(--ms-space-2) var(--ms-space-3);
+  }
+
+  .ms-frame--pad-md {
+    padding: var(--ms-space-4);
+  }
+
+  .ms-frame--pad-lg {
+    padding: var(--ms-space-6);
+  }
+
+  .ms-frame--tone-surface {
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+  }
+
+  .ms-frame--tone-subtle {
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text);
+  }
+
+  .ms-frame--tone-primary {
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+  }
+
+  .ms-frame--tone-secondary {
+    background-color: var(--ms-color-secondary);
+    color: var(--ms-color-secondary-contrast);
+  }
+
+  .ms-frame--tone-accent {
+    background-color: var(--ms-color-accent);
+    color: var(--ms-color-accent-contrast);
+  }
+
+  .ms-frame.ms-corners-circle {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+}

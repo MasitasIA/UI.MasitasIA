@@ -1,4 +1,16 @@
 @layer masitas {
+  .ms-pavatar-wrap {
+    display: inline-flex;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .ms-pavatar-wrap > .ms-pavatar {
+    display: block;
+    border: none;
+    box-shadow: none;
+  }
+
   .ms-pavatar {
     display: inline-block;
     flex-shrink: 0;

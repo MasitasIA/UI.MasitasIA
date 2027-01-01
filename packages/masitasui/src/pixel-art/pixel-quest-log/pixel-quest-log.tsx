@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
+import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { PixelIcon } from '../pixel-icon/pixel-icon';
@@ -40,6 +41,8 @@ export interface PixelQuestLogProps extends HTMLAttributes<HTMLDivElement> {
   /** Muestra barra de filtros por estado de misión. */
   showFilters?: boolean;
   emptyMessage?: string;
+  corners?: CornerStyle;
+  borderStyle?: PixelBorderStyle;
 }
 
 const STATUS_LABELS: Record<QuestStatus, string> = {
@@ -75,6 +78,8 @@ export function PixelQuestLog({
   onToggleObjective,
   showFilters = true,
   emptyMessage = 'No hay misiones en esta categoría.',
+  corners,
+  borderStyle,
   className,
   ...rest
 }: PixelQuestLogProps) {
@@ -103,7 +108,7 @@ export function PixelQuestLog({
   const completedCount = quests.filter((q) => q.status === 'completed').length;
 
   return (
-    <div className={cx('ms-quest', className)} {...rest}>
+    <div className={cx('ms-quest', cornerClasses(corners, borderStyle), className)} {...rest}>
       <div className="ms-quest__header">
         <span className="ms-quest__title">{title}</span>
         <span className="ms-quest__summary">

@@ -38,11 +38,23 @@ export function DocsLayout({
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const cycleCorners = () => {
-    setCorners(corners === 'sharp' ? 'pixel' : corners === 'pixel' ? 'pixel-lg' : 'sharp');
+    const order = ['sharp', 'pixel', 'pixel-lg', 'pixel-xl', 'pill'] as const;
+    const idx = order.indexOf(corners as (typeof order)[number]);
+    setCorners(order[(idx + 1) % order.length]!);
   };
 
   const cornersLabel =
-    corners === 'sharp' ? 'Borde: Recto' : corners === 'pixel' ? 'Borde: Pixel' : 'Borde: Pixel+';
+    corners === 'sharp'
+      ? 'Borde: Recto'
+      : corners === 'pixel'
+        ? 'Borde: Pixel'
+        : corners === 'pixel-lg'
+          ? 'Borde: Pixel+'
+          : corners === 'pixel-xl'
+            ? 'Borde: Pixel XL'
+            : corners === 'pill'
+              ? 'Borde: Pill'
+              : 'Borde: Círculo';
 
   const isHome = location.pathname === '/';
 
@@ -147,7 +159,7 @@ export function DocsLayout({
         <SidebarItem
           active={location.pathname === '/roadmap'}
           icon={<PixelIcon name="arrow-right" size={14} />}
-          badge={<span className="docs-sidebar-ver">v0.7.0</span>}
+          badge={<span className="docs-sidebar-ver">v0.8.0</span>}
           onClick={() => goTo('/roadmap')}
         >
           Roadmap
@@ -338,7 +350,7 @@ export function DocsLayout({
             </span>
             <nav aria-label="Enlaces del pie de página" className="docs-footer__links">
               <Link to="/roadmap" className="docs-footer__link">
-                Roadmap (v0.7.0)
+                Roadmap (v0.8.0)
               </Link>
               <Link to="/changelog" className="docs-footer__link">
                 Changelog (v{CATALOG_VERSION})

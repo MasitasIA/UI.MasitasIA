@@ -32,6 +32,9 @@ const CORNERS_OPTIONS: Array<{ value: ButtonCorners; label: string }> = [
   { value: 'sharp', label: 'Recto (sharp)' },
   { value: 'pixel', label: 'Pixel (1 escalón)' },
   { value: 'pixel-lg', label: 'Pixel+ (2 escalones)' },
+  { value: 'pixel-xl', label: 'Pixel XL (curva 3 pasos)' },
+  { value: 'pill', label: 'Cápsula (pill)' },
+  { value: 'circle', label: 'Círculo (circle)' },
 ];
 
 const PX_OPTIONS = [

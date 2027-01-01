@@ -338,7 +338,7 @@ Opciones comunes:
   --skip-install        Omitir npm/pnpm/yarn/bun install de dependencias externas
   --preset <id>         Preset de color para \`theme\` (masitas | arcade | menta | gameboy)
   --px <n>              Tamaño de píxel base (1..6) para \`theme\`
-  --corners <estilo>    Estilo de esquinas para \`theme\` (sharp | pixel | pixel-lg)
+  --corners <estilo>    Estilo de esquinas para \`theme\` (sharp | pixel | pixel-lg | pixel-xl | pill | circle)
   --block <nombre>      Instalar un bloque/template desde \`add\`
 `);
 }
@@ -637,7 +637,9 @@ export async function runCli(argv = process.argv.slice(2), io: CliIo = defaultIo
           }
           if (!cornersRaw) {
             cornersRaw = (
-              await rl.question('Estilo de esquinas [sharp/pixel/pixel-lg] (por defecto: pixel): ')
+              await rl.question(
+                'Estilo de esquinas [sharp/pixel/pixel-lg/pixel-xl/pill/circle] (por defecto: pixel): ',
+              )
             ).trim();
           }
         } finally {
@@ -664,7 +666,7 @@ export async function runCli(argv = process.argv.slice(2), io: CliIo = defaultIo
           ? cornersRaw
           : (() => {
               throw new Error(
-                `Estilo de esquinas inválido "${cornersRaw}". Usá: sharp, pixel o pixel-lg.`,
+                `Estilo de esquinas inválido "${cornersRaw}". Usá: sharp, pixel, pixel-lg, pixel-xl, pill o circle.`,
               );
             })()
         : 'pixel';
