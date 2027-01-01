@@ -1,6 +1,6 @@
 # AGENTS.md — Guía de ingeniería para MasitasUI (`@masitasia/ui`)
 
-Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA**.
+Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA** (estado actual: **v0.5.0**, **77 componentes**).
 
 ---
 
@@ -10,37 +10,37 @@ Este documento define las reglas de arquitectura, convenciones, restricciones t�
 - **Autoría**: Proyecto desarrollado de forma individual por **MasitasIA**.
   - En toda la documentación, textos de la web y README se habla en **primera persona singular** o tono técnico directo (nunca en plural corporativo como *"nosotros"* ni *"el equipo"*).
   - Nunca incluir nombres personales reales en código, comentarios, commits ni documentación; referenciar siempre a **MasitasIA**.
-- **Configuración centralizada**: [masitas.config.ts](masitas.config.ts) concentra nombre, paquete npm, comando CLI, dominio (`ui.masitasia.com.ar`), URLs del registry, presets de temas y opciones globales. Tras editarlo, ejecutar `npm run generate` para sincronizar `packages/masitasui/package.json` y `packages/masitasui/cli/defaults.ts`.
+- **Configuración centralizada**: [masitas.config.ts](masitas.config.ts) concentra nombre, paquete npm, comando CLI, dominio (`ui.masitasia.com.ar`), URLs del registry, presets de temas y opciones globales. Tras editarlo, ejecutar `npm run generate` para sincronizar `packages/masitasui/package.json`, `packages/masitasui/cli/defaults.ts`, `README.md`, `packages/masitasui/README.md` y `apps/docs/index.html`.
 
 ---
 
-## 2. Estructura del monorepo
+## 2. Estructura del monorepo (v0.5.0 — 77 componentes)
 
 ```text
 masitasui/
 ├─ masitas.config.ts              # Configuración única centralizada
 ├─ wrangler.jsonc                 # Deploy en Cloudflare Workers (Static Assets)
-├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (ej. 0.1.0)
+├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (0.1.0 – 0.4.0)
 ├─ packages/masitasui/
 │  ├─ src/
-│  │  ├─ core/                    # Componentes Core UI (30)
+│  │  ├─ core/                    # Componentes Core UI (39)
 │  │  ├─ layouts/                 # Layouts (7)
-│  │  ├─ pixel-art/               # Componentes Pixel Art (5)
+│  │  ├─ pixel-art/               # Componentes Pixel Art (9)
 │  │  ├─ backgrounds/             # Fondos (3)
 │  │  ├─ animations/              # Animaciones (3)
 │  │  ├─ effects/                 # Efectos visuales (4)
-│  │  ├─ data-viz/                # Visualización de datos (6)
-│  │  ├─ lib/                     # Utilidades compartidas (cx, tokens, hooks)
+│  │  ├─ data-viz/                # Visualización de datos (12)
+│  │  ├─ lib/                     # Utilidades compartidas (cx, tokens, hooks, polar-chart)
 │  │  └─ styles/                  # tokens.css y fuentes Silkscreen (.woff2)
 │  ├─ cli/                        # CLI (init, add, update, remove, doctor, list, diff)
 │  ├─ meta.ts                     # Tipos y categorías del catálogo
 │  └─ test/                       # Suites Vitest + Testing Library + vitest-axe + SSR
 ├─ apps/docs/                     # Web de documentación interactiva (dogfooding 100% MasitasUI)
-│  ├─ index.html                  # App principal (BrowserRouter)
+│  ├─ index.html                  # App principal (BrowserRouter + prerender SEO post-build)
 │  ├─ sandbox.html                # Runtime aislado para LiveEditor (iframe sandbox)
 │  └─ public/_headers             # Cabeceras CORS y caché para Cloudflare Workers
 ├─ examples/                      # Apps de integración fuera de workspaces (vite-app, nextjs-app)
-└─ scripts/                       # Generación de exports, build del registry, validación y E2E
+└─ scripts/                       # generate-index, build-registry, prerender-docs, validate, e2e
 ```
 
 ---
@@ -53,6 +53,7 @@ masitasui/
 - **Compatibilidad SSR y Next.js App Router**:
   - Todo componente interactivo que use hooks de estado/efectos o APIs del DOM debe comenzar con `'use client';`.
   - Proteger cualquier acceso a `window`, `document` o `localStorage` para que `renderToString` e `hydrateRoot` funcionen sin errores ni *hydration mismatches*.
+- **Validación estricta de datos**: los componentes de entrada y gráficos (`DatePicker`, `DonutChart`, `PieChart`, `GaugeChart`, `AreaChart`, `FunnelChart`, `RadarChart`) deben validar entradas reales (`Number.isFinite()`, fechas de calendario reales y años bisiestos), mostrar estado accesible `role="alert"` y disparar `onInvalid` sin ocultar errores ni romper el render.
 - **Modern Web Guidance**: consultar `modern-web-guidance` antes de implementar o refactorizar patrones de HTML, CSS o JS del navegador.
   - **Política de soporte de navegadores**: las funciones *Baseline Widely Available* se usan sin fallback; las *Newly Available* o de soporte limitado deben incluir degradación progresiva o fallback liviano sin dependencias externas.
 
@@ -62,13 +63,15 @@ masitasui/
 
 - **Aislamiento por capas**: todos los estilos de la librería viven dentro de `@layer masitas`. Los estilos propios de la documentación viven en `@layer docs` (`apps/docs/src/docs.css`).
 - **Tokens `--ms-*`**: usar exclusivamente variables de `packages/masitasui/src/styles/tokens.css` (generado desde `src/lib/design-tokens.ts`).
+- **Bordes redondeados Pixel Art**: soportados mediante `corners="sharp | pixel | pixel-lg"`, `data-corners` global desde `MasitasProvider` y clases utilitarias `.ms-corners-pixel` / `.ms-corners-pixel-lg`.
 - **Modo claro / oscuro (`data-theme`)**:
   - `tokens.css` controla `color-scheme` sobre `[data-theme='light']`, `[data-theme='dark']` y `[data-theme='system']` usando `light-dark(...)`.
   - **CRÍTICO**: nunca declarar `color-scheme` en `:root` dentro de `@layer docs` ni fuera de `@layer masitas`, ya que pisaría `[data-theme='light' | 'dark']` y rompería el cambio manual de tema.
-- **Accesibilidad**:
-  - Usar elementos nativos siempre que existan (`<dialog>.showModal()` en `Modal`, `Dialog`, `Drawer` y `CommandPalette`; `<details>/<summary>` en `Accordion`; `aria-sort` en `DataTable`; patrón WAI-ARIA `combobox`/`listbox` en `Combobox`).
-  - Respetar `prefers-reduced-motion` en animaciones y efectos.
-  - No reducir `scrollbar-width` por debajo de `auto` para preservar el área táctil.
+- **Accesibilidad (objetivo WCAG 2.2 AA)**:
+  - Usar elementos nativos siempre que existan (`<dialog>.showModal()` en `Modal`, `Dialog`, `Drawer` y `CommandPalette`; `<details>/<summary>` en `Accordion`; `aria-sort` en `DataTable`; WAI-ARIA `combobox`/`listbox` en `Combobox`; WAI-ARIA `tree`/`treeitem` en `TreeView`).
+  - En gráficos SVG que contienen nodos o sectores enfocables por teclado (`role="button"`), usar `role="group"` (no `role="img"`) en el `<svg>` padre para cumplir la regla `nested-interactive` de `axe`.
+  - En grillas de botones directos (`PixelInventory`, `DatePicker`, `PixelCraftingGrid`), usar `role="group"` para cumplir `aria-required-children`.
+  - Respetar `prefers-reduced-motion` en animaciones y efectos, y documentar `a11y` en el `.meta.ts` de cada componente.
 
 ---
 
@@ -77,23 +80,24 @@ masitasui/
 1. **Fuente única de verdad**: cada componente vive en `packages/masitasui/src/<categoría>/<kebab-name>/` con:
    - `<name>.tsx`
    - `<name>.css` (encapsulado en `@layer masitas`)
-   - `<name>.meta.ts` (usando `defineItem(...)` de `../../../meta`)
-   - `examples/basic.tsx` (y opcionalmente más ejemplos declarados en `meta.ts`)
-2. **Prohibido importar desde el barrel** (`../../index`) dentro de los componentes del registry. Usar siempre rutas relativas directas (p. ej. `../../lib/cx`, `../../pixel-art/pixel-icon/pixel-icon`, `../modal/modal`). `npm run validate` falla si detecta ciclos o imports de barrel.
+   - `<name>.meta.ts` (usando `defineItem(...)` de `../../../meta`, incluyendo `api`, `examples` y `a11y`)
+   - `examples/basic.tsx` (y `examples/advanced.tsx` para casos interactivos complejos)
+2. **Prohibido importar desde el barrel** (`../../index`) dentro de los componentes del registry. Usar siempre rutas relativas directas (p. ej. `../../lib/cx`, `../../lib/polar-chart`, `../../pixel-art/pixel-icon/pixel-icon`, `../modal/modal`). `npm run validate` falla si detecta ciclos o imports de barrel.
 3. **Sincronización obligatoria**: después de crear o editar componentes, ejecutar:
-   - `npm run generate` (actualiza `src/index.ts`, `cli/defaults.ts` y `exports` de `packages/masitasui/package.json`)
+   - `npm run generate` (actualiza `src/index.ts`, `cli/defaults.ts`, `exports` de `packages/masitasui/package.json`, `README.md`, `packages/masitasui/README.md` y conteo en `apps/docs/index.html`)
    - `npm run registry` (genera `apps/docs/public/r/{v1,<version>}`, `apps/docs/src/generated/catalog.ts`, `sitemap.xml` y `robots.txt`)
    - `npm run validate` (verifica integridad del grafo del registry)
 4. **Versionado histórico del registry**:
    - `apps/docs/public/r` está en `.gitignore` y se regenera en cada build.
-   - Para conservar snapshots públicos anteriores (ej. `0.1.0`) y calcular automáticamente la etiqueta de última versión modificada (`v0.1.0` / `v0.2.0`) en el sidebar de docs, mantener los índices/archivos históricos en `registry-snapshots/<versión>/`.
+   - Antes de subir la versión en `packages/masitasui/package.json`, archivar el índice anterior en `registry-snapshots/<versión>/index.json` para conservar la compatibilidad histórica y calcular automáticamente la última versión modificada en el sidebar.
 
 ---
 
 ## 6. Reglas de la web de documentación (`apps/docs`)
 
-- **Dogfooding**: la web de documentación debe construirse con los propios componentes de MasitasUI (`Navbar`, `Sidebar`, `Drawer`, `CommandPalette`, `EmptyState`, `Modal`, `Tabs`, `CodeBlock`, etc.).
-- **Ruteo**: usa `BrowserRouter` con redirección automática de URLs heredadas (`/#/ruta` → `/ruta`), metadatos SEO dinámicos (`apps/docs/src/lib/seo.ts`) y `RouteErrorBoundary`.
+- **Dogfooding**: la web de documentación debe construirse con los propios componentes de MasitasUI (`Navbar`, `Sidebar`, `Drawer`, `CommandPalette`, `EmptyState`, `Modal`, `Tabs`, `Progress`, `StatCard`, `Table`, `CodeBlock`, etc.).
+- **Ruteo y páginas**: usa `BrowserRouter` con redirección automática de URLs heredadas (`/#/ruta` → `/ruta`), metadatos SEO dinámicos (`apps/docs/src/lib/seo.ts`), `RouteErrorBoundary`, `/bordes`, `/changelog`, `/roadmap` y `/licencia`.
+- **Prerender SEO estático**: `npm run build:docs` ejecuta `scripts/prerender-docs.ts` tras `vite build`, generando `apps/docs/dist/<ruta>/index.html` con `<title>`, `description`, `canonical`, Open Graph y Twitter Cards reales para todas las rutas estáticas y de componentes.
 - **Menú móvil único**: `<Navbar className="docs-navbar">` oculta `.ms-navbar__burger` y `.ms-navbar__drawer` para que en móvil exista un único botón de menú que abre el `<Drawer>` unificado con guías, buscador y categorías.
 - **Sandbox de `LiveEditor.tsx`**:
   - Corre en `<iframe sandbox="allow-scripts">` **sin** `allow-same-origin` (origen opaco `null`), comunicándose solo por `postMessage` con `channelId` y verificación de `event.source`.
@@ -123,7 +127,7 @@ masitasui/
 Antes de dar por terminada cualquier tarea o fase, ejecutar y confirmar que pasen sin errores:
 
 ```bash
-npm run build       # Compila @masitasia/ui + CLI + registry + docs + sandbox
+npm run build       # Compila @masitasia/ui + CLI + registry + docs + prerender SEO
 npm run validate    # Verifica grafo del registry sin ciclos ni barrels
 npm run typecheck   # Verifica los 4 tsconfig (lib, cli, docs, scripts)
 npm run lint        # ESLint estricto (incluye reglas de React Hooks v7)

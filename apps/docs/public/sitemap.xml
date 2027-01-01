@@ -36,6 +36,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ui.masitasia.com.ar/roadmap</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ui.masitasia.com.ar/licencia</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
@@ -196,6 +201,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ui.masitasia.com.ar/componentes/stepper</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ui.masitasia.com.ar/componentes/switch</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
@@ -222,6 +232,11 @@
   </url>
   <url>
     <loc>https://ui.masitasia.com.ar/componentes/tooltip</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/tree-view</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
@@ -276,6 +291,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-crafting-grid</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ui.masitasia.com.ar/componentes/pixel-dialogue</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
@@ -287,6 +307,11 @@
   </url>
   <url>
     <loc>https://ui.masitasia.com.ar/componentes/pixel-inventory</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-quest-log</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
@@ -387,6 +412,11 @@
   </url>
   <url>
     <loc>https://ui.masitasia.com.ar/componentes/progress</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/radar-chart</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>

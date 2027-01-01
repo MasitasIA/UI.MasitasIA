@@ -1,0 +1,99 @@
+@layer masitas {
+  .ms-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--ms-space-2);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-sm);
+    font-family: var(--ms-font-body);
+    width: 100%;
+  }
+
+  .ms-tree__item {
+    outline: none;
+  }
+
+  .ms-tree__item:focus-visible > .ms-tree__row {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: -2px;
+  }
+
+  .ms-tree__row {
+    display: flex;
+    align-items: center;
+    gap: var(--ms-space-2);
+    min-height: 32px;
+    padding-right: var(--ms-space-2);
+    padding-block: 4px;
+    cursor: pointer;
+    border: var(--ms-border-width) solid transparent;
+    font-size: var(--ms-text-sm);
+    user-select: none;
+  }
+
+  .ms-tree__row:hover {
+    background-color: var(--ms-color-bg-subtle);
+  }
+
+  .ms-tree__item--selected > .ms-tree__row {
+    background-color: var(--ms-color-primary-subtle);
+    border-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-text);
+    font-weight: 600;
+  }
+
+  .ms-tree__item--disabled > .ms-tree__row {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ms-tree__toggle,
+  .ms-tree__spacer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-tree__toggle:hover {
+    color: var(--ms-color-text);
+    background-color: var(--ms-color-surface-raised);
+  }
+
+  .ms-tree__icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ms-color-primary-text);
+    flex-shrink: 0;
+  }
+
+  .ms-tree__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ms-tree__loading {
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-tree__badge {
+    flex-shrink: 0;
+  }
+
+  .ms-tree__group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}

@@ -1,0 +1,223 @@
+@layer masitas {
+  .ms-craft {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-3);
+    padding: var(--ms-space-4);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-md);
+    font-family: var(--ms-font-body);
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .ms-craft__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-2);
+    padding-bottom: var(--ms-space-2);
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border-muted);
+  }
+
+  .ms-craft__title {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    letter-spacing: 0.04em;
+  }
+
+  .ms-craft__clear {
+    padding: 3px 8px;
+    border: var(--ms-border-width) solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-display);
+    font-size: 10px;
+    cursor: pointer;
+  }
+
+  .ms-craft__clear:hover {
+    border-color: var(--ms-color-border);
+  }
+
+  .ms-craft__palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ms-space-1);
+  }
+
+  .ms-craft__ing {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border: var(--ms-border-width) solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text);
+    font-family: inherit;
+    font-size: var(--ms-text-xs);
+    cursor: pointer;
+  }
+
+  .ms-craft__ing--active {
+    border-color: var(--ms-color-primary);
+    background-color: var(--ms-color-primary-subtle);
+    color: var(--ms-color-primary-text);
+    font-weight: 600;
+  }
+
+  .ms-craft__ing-icon {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ms-craft__workbench {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-4);
+  }
+
+  .ms-craft__grid {
+    display: grid;
+    gap: var(--ms-space-1);
+  }
+
+  .ms-craft__slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text);
+    cursor: pointer;
+  }
+
+  .ms-craft__slot--filled {
+    background-color: var(--ms-color-surface-raised);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-craft__slot--over {
+    border-color: var(--ms-color-primary);
+    background-color: var(--ms-color-primary-subtle);
+  }
+
+  .ms-craft__slot:focus-visible,
+  .ms-craft__ing:focus-visible,
+  .ms-craft__btn:focus-visible,
+  .ms-craft__clear:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-craft__slot-dot {
+    width: 4px;
+    height: 4px;
+    background-color: var(--ms-color-border-muted);
+  }
+
+  .ms-craft__arrow {
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-craft__result-box {
+    display: flex;
+    align-items: center;
+    gap: var(--ms-space-3);
+    flex: 1;
+    min-width: 170px;
+  }
+
+  .ms-craft__output {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    border: var(--ms-border-width) dashed var(--ms-color-border-muted);
+    background-color: var(--ms-color-bg-subtle);
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-craft__output--ready {
+    border-style: solid;
+    border-color: var(--ms-color-primary);
+    background-color: var(--ms-color-primary-subtle);
+    color: var(--ms-color-primary-text);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-craft__output--legendary {
+    border-color: var(--ms-color-warning);
+    background-color: var(--ms-color-warning-subtle);
+    color: var(--ms-color-warning-text);
+  }
+
+  .ms-craft__output-empty {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-md);
+  }
+
+  .ms-craft__output-qty {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    font-family: var(--ms-font-mono);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .ms-craft__result-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ms-craft__result-meta strong {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-craft__result-meta small {
+    font-size: 11px;
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-craft__btn {
+    margin-top: 2px;
+    padding: 5px 12px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+    font-family: var(--ms-font-display);
+    font-size: 11px;
+    box-shadow: var(--ms-shadow-sm);
+    cursor: pointer;
+  }
+
+  .ms-craft__btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .ms-craft__status {
+    padding: var(--ms-space-2);
+    border: 1px solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-bg-subtle);
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+    color: var(--ms-color-text-muted);
+  }
+}

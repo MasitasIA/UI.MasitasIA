@@ -67,10 +67,19 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         id: 'page-changelog',
         group: 'Páginas y guías',
         title: 'Changelog por versiones',
-        subtitle: 'Novedades de v0.1.0, v0.2.0 y v0.3.0',
+        subtitle: 'Novedades desde v0.1.0 hasta v0.5.0',
         badge: <Badge tone="secondary">Versiones</Badge>,
         keywords: ['changelog', 'versiones', 'release', 'novedades', 'historial'],
         onSelect: () => navigate('/changelog'),
+      },
+      {
+        id: 'page-roadmap',
+        group: 'Páginas y guías',
+        title: 'Roadmap y pendientes',
+        subtitle: 'Foco v0.6.0 (CLI theme, Blocks, Playwright, Perf y exportador) y backlog',
+        badge: <Badge tone="info">v0.6.0</Badge>,
+        keywords: ['roadmap', 'pendientes', 'futuro', '0.6.0', 'cli', 'playwright', 'blocks', 'tailwind'],
+        onSelect: () => navigate('/roadmap'),
       },
       {
         id: 'page-licencia',
@@ -101,6 +110,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       open={open}
       onClose={onClose}
       items={items}
+      enableRecent
+      recentStorageKey="masitas-docs-recent-cmd"
       title="Búsqueda rápida (Ctrl+K)"
       placeholder="Escribí un componente o guía (ej. drawer, date, botón, modal)…"
       emptyMessage="No encontramos coincidencias para tu búsqueda."

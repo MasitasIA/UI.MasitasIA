@@ -273,7 +273,7 @@ const publicDir = join(DOCS, 'public');
 mkdirSync(publicDir, { recursive: true });
 const siteBase = masitasConfig.urls.homepage.replace(/\/+$/, '');
 const today = new Date().toISOString().slice(0, 10);
-const staticRoutes = ['/', '/filosofia', '/instalacion', '/temas', '/bordes', '/componentes', '/changelog', '/licencia'];
+const staticRoutes = ['/', '/filosofia', '/instalacion', '/temas', '/bordes', '/componentes', '/changelog', '/roadmap', '/licencia'];
 const componentRoutes = componentItems.map((c) => `/componentes/${c.name}`);
 const allRoutes = [...staticRoutes, ...componentRoutes];
 

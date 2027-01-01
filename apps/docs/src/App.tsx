@@ -31,6 +31,9 @@ const LicensePage = lazy(() =>
 const BordersPage = lazy(() =>
   import('./pages/BordersPage').then((m) => ({ default: m.BordersPage })),
 );
+const RoadmapPage = lazy(() =>
+  import('./pages/RoadmapPage').then((m) => ({ default: m.RoadmapPage })),
+);
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -143,6 +146,7 @@ function AppRoutes({
               <Route path="componentes" element={<CatalogPage />} />
               <Route path="componentes/:name" element={<ComponentDetailPage />} />
               <Route path="changelog" element={<ChangelogPage />} />
+              <Route path="roadmap" element={<RoadmapPage />} />
               <Route path="licencia" element={<LicensePage />} />
               <Route path="bordes" element={<BordersPage />} />
               <Route path="*" element={<NotFoundPage />} />

@@ -1,6 +1,6 @@
 {
   "name": "@masitasia/ui",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Componentes React con identidad pixel art. Instalalos de a uno con el CLI o usalos como paquete npm.",
   "license": "MIT",
   "type": "module",
@@ -163,6 +163,10 @@
       "types": "./dist/core/spinner/spinner.d.ts",
       "import": "./dist/core/spinner/spinner.js"
     },
+    "./stepper": {
+      "types": "./dist/core/stepper/stepper.d.ts",
+      "import": "./dist/core/stepper/stepper.js"
+    },
     "./switch": {
       "types": "./dist/core/switch/switch.d.ts",
       "import": "./dist/core/switch/switch.js"
@@ -186,6 +190,10 @@
     "./tooltip": {
       "types": "./dist/core/tooltip/tooltip.d.ts",
       "import": "./dist/core/tooltip/tooltip.js"
+    },
+    "./tree-view": {
+      "types": "./dist/core/tree-view/tree-view.d.ts",
+      "import": "./dist/core/tree-view/tree-view.js"
     },
     "./bento-grid": {
       "types": "./dist/layouts/bento-grid/bento-grid.d.ts",
@@ -227,6 +235,10 @@
       "types": "./dist/pixel-art/pixel-card/pixel-card.d.ts",
       "import": "./dist/pixel-art/pixel-card/pixel-card.js"
     },
+    "./pixel-crafting-grid": {
+      "types": "./dist/pixel-art/pixel-crafting-grid/pixel-crafting-grid.d.ts",
+      "import": "./dist/pixel-art/pixel-crafting-grid/pixel-crafting-grid.js"
+    },
     "./pixel-dialogue": {
       "types": "./dist/pixel-art/pixel-dialogue/pixel-dialogue.d.ts",
       "import": "./dist/pixel-art/pixel-dialogue/pixel-dialogue.js"
@@ -238,6 +250,10 @@
     "./pixel-inventory": {
       "types": "./dist/pixel-art/pixel-inventory/pixel-inventory.d.ts",
       "import": "./dist/pixel-art/pixel-inventory/pixel-inventory.js"
+    },
+    "./pixel-quest-log": {
+      "types": "./dist/pixel-art/pixel-quest-log/pixel-quest-log.d.ts",
+      "import": "./dist/pixel-art/pixel-quest-log/pixel-quest-log.js"
     },
     "./pixel-sprite": {
       "types": "./dist/pixel-art/pixel-sprite/pixel-sprite.d.ts",
@@ -318,6 +334,10 @@
     "./progress": {
       "types": "./dist/data-viz/progress/progress.d.ts",
       "import": "./dist/data-viz/progress/progress.js"
+    },
+    "./radar-chart": {
+      "types": "./dist/data-viz/radar-chart/radar-chart.d.ts",
+      "import": "./dist/data-viz/radar-chart/radar-chart.js"
     },
     "./stat-card": {
       "types": "./dist/data-viz/stat-card/stat-card.d.ts",

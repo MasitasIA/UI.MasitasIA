@@ -85,6 +85,15 @@ function resolveRouteSeo(pathname: string): RouteSeo {
     };
   }
 
+  if (clean === '/roadmap') {
+    return {
+      title: `Roadmap y pendientes — ${masitasConfig.name}`,
+      description:
+        'Seguimiento público de MasitasUI: foco v0.6.0 (CLI theme, templates instalables, Playwright E2E, rendimiento y exportador de temas) e hitos entregados hasta v0.5.0.',
+      canonicalPath: '/roadmap',
+    };
+  }
+
   if (clean === '/licencia') {
     return {
       title: `Licencia ${masitasConfig.license} — ${masitasConfig.name}`,

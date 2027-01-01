@@ -145,6 +145,14 @@ export function DocsLayout({
           Changelog
         </SidebarItem>
         <SidebarItem
+          active={location.pathname === '/roadmap'}
+          icon={<PixelIcon name="arrow-right" size={14} />}
+          badge={<span className="docs-sidebar-ver">v0.6.0</span>}
+          onClick={() => goTo('/roadmap')}
+        >
+          Roadmap
+        </SidebarItem>
+        <SidebarItem
           active={location.pathname === '/licencia'}
           icon={<PixelIcon name="info" size={14} />}
           onClick={() => goTo('/licencia')}
@@ -329,6 +337,9 @@ export function DocsLayout({
               <strong>{masitasConfig.name}</strong> — {masitasConfig.ui.docsFooterTagline}
             </span>
             <nav aria-label="Enlaces del pie de página" className="docs-footer__links">
+              <Link to="/roadmap" className="docs-footer__link">
+                Roadmap (v0.6.0)
+              </Link>
               <Link to="/changelog" className="docs-footer__link">
                 Changelog (v{CATALOG_VERSION})
               </Link>

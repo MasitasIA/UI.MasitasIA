@@ -22,10 +22,31 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '0.4.0',
-    date: '2026-12',
+    version: '0.5.0',
+    date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Expansión del catálogo a 77 componentes (Bloque A del Roadmap) con foco en jerarquías, flujos multipaso, mecánicas RPG interactivas y visualización radar multi-serie.',
+    highlights: [
+      'Nuevos Core UI: TreeView (patrón WAI-ARIA tree, selección simple/múltiple, carga lazy y teclado completo) y Stepper (orientación horizontal/vertical, estados completed/error/locked y modo linear estricto).',
+      'Nuevos Pixel Art: PixelQuestLog (misiones y checklists de onboarding con filtros, objetivos marcables y recompensas) y PixelCraftingGrid (mesa 2×2/3×3 autónoma con recetas shaped/shapeless, drag & drop y ejemplo conectado a PixelInventory).',
+      'Nuevo Data Visualization: RadarChart (grilla poligonal pixelada SVG multi-serie con nodos cuadrados enfocables por teclado, leyenda interactiva y validación estricta Number.isFinite).',
+      'Snapshot histórico de 0.4.0 archivado, Roadmap (/roadmap) actualizado con el foco combinado de v0.6.0 y guía AGENTS.md sincronizada con el estado actual del monorepo.',
+    ],
+    newComponents: [
+      { name: 'tree-view', label: 'TreeView' },
+      { name: 'stepper', label: 'Stepper' },
+      { name: 'pixel-quest-log', label: 'PixelQuestLog' },
+      { name: 'pixel-crafting-grid', label: 'PixelCraftingGrid' },
+      { name: 'radar-chart', label: 'RadarChart' },
+    ],
+  },
+  {
+    version: '0.4.0',
+    date: '2026-12',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Madurez funcional, validaciones estrictas, expansión de Data Visualization (72 componentes), sincronización centralizada de documentación y prerenderizado SEO estático por ruta.',
     highlights: [
