@@ -147,7 +147,7 @@ export function DocsLayout({
         <SidebarItem
           active={location.pathname === '/roadmap'}
           icon={<PixelIcon name="arrow-right" size={14} />}
-          badge={<span className="docs-sidebar-ver">v0.6.0</span>}
+          badge={<span className="docs-sidebar-ver">v0.7.0</span>}
           onClick={() => goTo('/roadmap')}
         >
           Roadmap
@@ -338,7 +338,7 @@ export function DocsLayout({
             </span>
             <nav aria-label="Enlaces del pie de página" className="docs-footer__links">
               <Link to="/roadmap" className="docs-footer__link">
-                Roadmap (v0.6.0)
+                Roadmap (v0.7.0)
               </Link>
               <Link to="/changelog" className="docs-footer__link">
                 Changelog (v{CATALOG_VERSION})

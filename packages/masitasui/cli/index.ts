@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { CLI_BLOCKS, findCliBlock, type CliBlockDefinition } from './blocks.js';
 import { formatLineDiff } from './diff-util.js';
 import { fetchBinary, fetchRegistryIndex, fetchRegistryItem } from './fetcher.js';
 import { hashStrings, resolveTargetPath, rewriteSourceImports } from './rewrite.js';
@@ -23,6 +24,13 @@ import {
   validateFontAssetPath,
   validateItemName,
 } from './security.js';
+import {
+  buildThemeOverrideCss,
+  CLI_THEME_PRESETS,
+  findThemePreset,
+  isValidCorners,
+  type ThemeCorners,
+} from './themes.js';
 import {
   DEFAULT_CHANNEL,
   DEFAULT_CONFIG_FILE,
@@ -306,6 +314,11 @@ Uso:
   npx @masitasia/ui init [opciones]
   npx @masitasia/ui add <componente...> [opciones]
   npx @masitasia/ui add --all [--category <categoria>]
+  npx @masitasia/ui add --block <bloque>
+  npx @masitasia/ui block list [--json]
+  npx @masitasia/ui block add <bloque...> [opciones]
+  npx @masitasia/ui theme [--preset <id>] [--px <2|3|4>] [--corners <sharp|pixel|pixel-lg>]
+  npx @masitasia/ui theme --list
   npx @masitasia/ui update <componente...> | --all [opciones]
   npx @masitasia/ui remove <componente...> [--force] [--dry-run]
   npx @masitasia/ui doctor [--cwd <ruta>] [--registry <url|dir>]
@@ -323,6 +336,10 @@ Opciones comunes:
   --ts / --js           Forzar TypeScript o JavaScript en init
   --no-css-auto-import  Concentrar CSS en styles/components.css en init
   --skip-install        Omitir npm/pnpm/yarn/bun install de dependencias externas
+  --preset <id>         Preset de color para \`theme\` (masitas | arcade | menta | gameboy)
+  --px <n>              Tamaño de píxel base (1..6) para \`theme\`
+  --corners <estilo>    Estilo de esquinas para \`theme\` (sharp | pixel | pixel-lg)
+  --block <nombre>      Instalar un bloque/template desde \`add\`
 `);
 }
 
@@ -348,6 +365,11 @@ export async function runCli(argv = process.argv.slice(2), io: CliIo = defaultIo
       js: { type: 'boolean', default: false },
       'no-css-auto-import': { type: 'boolean', default: false },
       'skip-install': { type: 'boolean', default: false },
+      preset: { type: 'string' },
+      px: { type: 'string' },
+      corners: { type: 'string' },
+      list: { type: 'boolean', default: false },
+      block: { type: 'string' },
     },
   });
 
@@ -474,7 +496,248 @@ export async function runCli(argv = process.argv.slice(2), io: CliIo = defaultIo
       return 0;
     }
 
+    const installBlockNames = async (blockNames: string[]): Promise<number> => {
+      const config = readConfig(cwd);
+      const registryBase = values.registry ?? envRegistry ?? config.registry;
+      const blocksToInstall: CliBlockDefinition[] = [];
+      for (const rawName of blockNames) {
+        const safeName = validateItemName(rawName);
+        const def = findCliBlock(safeName);
+        if (!def) {
+          io.err(
+            `Bloque desconocido "${safeName}". Disponibles: ${CLI_BLOCKS.map((b) => b.name).join(', ')}.`,
+          );
+          return 1;
+        }
+        blocksToInstall.push(def);
+      }
+
+      const requiredComponents = [
+        ...new Set(blocksToInstall.flatMap((b) => b.components)),
+      ];
+      const index = await fetchRegistryIndex(registryBase, channel);
+      const plan = await resolveInstallGraph(requiredComponents, registryBase, channel);
+      const npmDeps = new Set<string>();
+      let installedCompCount = 0;
+
+      for (const manifest of plan) {
+        const prev = config.installed[manifest.name];
+        if (prev && prev.hash === manifest.hash && !values.overwrite) {
+          const allExist = prev.files.every((f) => existsSync(join(cwd, ...f.split('/'))));
+          if (allExist) continue;
+        }
+        if (manifest.name === 'tokens') {
+          await installFontAssets(cwd, config, index, registryBase, dryRun);
+        }
+
+        const writtenFiles: string[] = [];
+        const writtenContents: string[] = [];
+        for (const file of manifest.files) {
+          const relTarget = resolveTargetPath(manifest.name, file, config);
+          const absTarget = assertPathInsideProject(cwd, relTarget);
+          const rawSource =
+            config.language === 'jsx' && file.contentJs ? file.contentJs : file.content;
+          const finalContent =
+            file.type === 'style' ? rawSource : rewriteSourceImports(rawSource, relTarget, config);
+          if (!dryRun) {
+            mkdirSync(dirname(absTarget), { recursive: true });
+            writeFileSync(absTarget, finalContent);
+          }
+          if (
+            file.type === 'style' &&
+            manifest.name !== 'tokens' &&
+            config.css?.autoImport === false
+          ) {
+            appendAggregatedCss(cwd, config, relTarget, dryRun);
+          }
+          writtenFiles.push(relTarget);
+          writtenContents.push(finalContent);
+        }
+        for (const dep of manifest.dependencies) npmDeps.add(dep);
+        config.installed[manifest.name] = {
+          version: manifest.version,
+          hash: manifest.hash,
+          localHash: hashStrings(writtenContents),
+          files: writtenFiles,
+        };
+        installedCompCount += 1;
+        io.out(`✔ ${manifest.name} → ${writtenFiles.join(', ')}`);
+      }
+
+      const ext = config.language === 'jsx' ? 'jsx' : 'tsx';
+      const compBase = config.paths.components.replace(/\/+$/, '');
+      for (const block of blocksToInstall) {
+        const relBlock = `${compBase}/blocks/${block.fileBaseName}.${ext}`;
+        const absBlock = assertPathInsideProject(cwd, relBlock);
+        if (existsSync(absBlock) && !values.overwrite) {
+          const ok = await confirmPrompt(
+            `El bloque ${relBlock} ya existe. ¿Sobrescribir?`,
+            Boolean(values.yes),
+          );
+          if (!ok) {
+            io.out(`• ${block.name} omitido.`);
+            continue;
+          }
+        }
+        const source = block.renderSource(config.language);
+        if (!dryRun) {
+          mkdirSync(dirname(absBlock), { recursive: true });
+          writeFileSync(absBlock, source);
+        }
+        io.out(`✔ Bloque ${block.name} → ${relBlock}${dryRun ? ' (dry-run)' : ''}`);
+      }
+
+      if (!dryRun) writeConfig(cwd, config);
+      if (npmDeps.size > 0 && !dryRun && !values['skip-install']) {
+        const ok = installExternalDependencies(cwd, npmDeps, io);
+        if (!ok) {
+          io.err('Falló la instalación automática de dependencias npm.');
+          return 1;
+        }
+      }
+
+      io.out(
+        `\nResumen block: ${blocksToInstall.length} bloque(s) y ${installedCompCount} componente(s) instalados${dryRun ? ' (dry-run)' : ''}.`,
+      );
+      return 0;
+    };
+
+    if (command === 'theme') {
+      if (values.list) {
+        io.out('Presets de tema disponibles en MasitasUI:\n');
+        for (const p of CLI_THEME_PRESETS) {
+          io.out(
+            `  - ${p.id.padEnd(10)} ${p.label} (px: ${p.px}px, primary: ${p.primary[0]} / ${p.primary[1]})`,
+          );
+        }
+        return 0;
+      }
+
+      const config = readConfig(cwd);
+      let presetId = values.preset;
+      let pxRaw = values.px;
+      let cornersRaw = values.corners;
+
+      if (!presetId && process.stdin.isTTY && !values.yes) {
+        const rl = createInterface({ input: process.stdin, output: process.stdout });
+        try {
+          io.out('Presets disponibles:');
+          CLI_THEME_PRESETS.forEach((p, idx) => {
+            io.out(`  ${idx + 1}. ${p.id} — ${p.label}`);
+          });
+          const pAns = (await rl.question('Elegí preset (por defecto: masitas): ')).trim();
+          const num = Number(pAns);
+          if (Number.isInteger(num) && num >= 1 && num <= CLI_THEME_PRESETS.length) {
+            presetId = CLI_THEME_PRESETS[num - 1]!.id;
+          } else {
+            presetId = pAns || 'masitas';
+          }
+          if (!pxRaw) {
+            pxRaw = (await rl.question('Tamaño de píxel base --ms-px [2/3/4] (por defecto: preset): ')).trim();
+          }
+          if (!cornersRaw) {
+            cornersRaw = (
+              await rl.question('Estilo de esquinas [sharp/pixel/pixel-lg] (por defecto: pixel): ')
+            ).trim();
+          }
+        } finally {
+          rl.close();
+        }
+      }
+
+      const preset = findThemePreset(presetId ?? 'masitas');
+      if (!preset) {
+        io.err(
+          `Preset desconocido "${presetId}". Disponibles: ${CLI_THEME_PRESETS.map((p) => p.id).join(', ')}.`,
+        );
+        return 1;
+      }
+
+      const parsedPx = pxRaw ? Number(pxRaw) : preset.px;
+      if (!Number.isFinite(parsedPx) || parsedPx < 1 || parsedPx > 6) {
+        io.err(`Valor inválido para --px ("${pxRaw}"). Usá un entero entre 1 y 6.`);
+        return 1;
+      }
+
+      const cornersValue: ThemeCorners = cornersRaw
+        ? isValidCorners(cornersRaw)
+          ? cornersRaw
+          : (() => {
+              throw new Error(
+                `Estilo de esquinas inválido "${cornersRaw}". Usá: sharp, pixel o pixel-lg.`,
+              );
+            })()
+        : 'pixel';
+
+      const cssContent = buildThemeOverrideCss({
+        preset,
+        px: Math.round(parsedPx),
+        corners: cornersValue,
+      });
+
+      const relDest = `${config.paths.styles.replace(/\/+$/, '')}/tokens.override.css`;
+      const absDest = assertPathInsideProject(cwd, relDest);
+      if (!dryRun) {
+        mkdirSync(dirname(absDest), { recursive: true });
+        writeFileSync(absDest, cssContent);
+      }
+
+      io.out(
+        `✔ Tema "${preset.id}" (px: ${Math.round(parsedPx)}px, corners: ${cornersValue}) escrito en ${relDest}${dryRun ? ' (dry-run)' : ''}`,
+      );
+      io.out(
+        `\nImportalo justo después de tokens.css:\n  import './${relDest.replace(/^src\//, '')}';`,
+      );
+      return 0;
+    }
+
+    if (command === 'block') {
+      const sub = positionals[1];
+      if (!sub || sub === 'list') {
+        if (values.json) {
+          io.out(
+            JSON.stringify(
+              CLI_BLOCKS.map(({ name, title, category, description, components }) => ({
+                name,
+                title,
+                category,
+                description,
+                components,
+              })),
+              null,
+              2,
+            ),
+          );
+          return 0;
+        }
+        io.out(`MasitasUI Blocks — ${CLI_BLOCKS.length} templates instalables\n`);
+        for (const b of CLI_BLOCKS) {
+          io.out(`■ ${b.name.padEnd(18)} ${b.title} [${b.category}]`);
+          io.out(`  ${b.description}`);
+          io.out(`  Componentes: ${b.components.join(', ')}\n`);
+        }
+        return 0;
+      }
+
+      if (sub === 'add') {
+        const names = positionals.slice(2);
+        if (names.length === 0) {
+          io.err(
+            `Indicá al menos un bloque. Disponibles: ${CLI_BLOCKS.map((b) => b.name).join(', ')}.`,
+          );
+          return 1;
+        }
+        return await installBlockNames(names);
+      }
+
+      io.err(`Subcomando desconocido para block: "${sub}". Usá: block list | block add <nombre>.`);
+      return 1;
+    }
+
     if (command === 'add') {
+      if (values.block) {
+        return await installBlockNames([values.block]);
+      }
       const config = readConfig(cwd);
       const registryBase = values.registry ?? envRegistry ?? config.registry;
       const index = await fetchRegistryIndex(registryBase, channel);

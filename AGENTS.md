@@ -1,6 +1,6 @@
 # AGENTS.md — Guía de ingeniería para MasitasUI (`@masitasia/ui`)
 
-Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA** (estado actual: **v0.5.0**, **77 componentes**).
+Este documento define las reglas de arquitectura, convenciones, restricciones técnicas y flujo de verificación que todo agente o colaborador debe seguir al trabajar en **UI.MasitasIA** (estado actual: **v0.6.0**, **77 componentes** + **4 blocks CLI**).
 
 ---
 
@@ -14,13 +14,15 @@ Este documento define las reglas de arquitectura, convenciones, restricciones t�
 
 ---
 
-## 2. Estructura del monorepo (v0.5.0 — 77 componentes)
+## 2. Estructura del monorepo (v0.6.0 — 77 componentes + 4 blocks CLI)
 
 ```text
 masitasui/
 ├─ masitas.config.ts              # Configuración única centralizada
+├─ playwright.config.ts           # Pruebas E2E en navegador real (Chromium por defecto)
 ├─ wrangler.jsonc                 # Deploy en Cloudflare Workers (Static Assets)
-├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (0.1.0 – 0.4.0)
+├─ registry-snapshots/<ver>/      # Snapshots históricos inmutables del registry (0.1.0 – 0.5.0)
+├─ e2e/                           # Suite Playwright E2E sobre la web de docs
 ├─ packages/masitasui/
 │  ├─ src/
 │  │  ├─ core/                    # Componentes Core UI (39)
@@ -32,7 +34,7 @@ masitasui/
 │  │  ├─ data-viz/                # Visualización de datos (12)
 │  │  ├─ lib/                     # Utilidades compartidas (cx, tokens, hooks, polar-chart)
 │  │  └─ styles/                  # tokens.css y fuentes Silkscreen (.woff2)
-│  ├─ cli/                        # CLI (init, add, update, remove, doctor, list, diff)
+│  ├─ cli/                        # CLI (init, add, block, theme, update, remove, doctor, list, diff)
 │  ├─ meta.ts                     # Tipos y categorías del catálogo
 │  └─ test/                       # Suites Vitest + Testing Library + vitest-axe + SSR
 ├─ apps/docs/                     # Web de documentación interactiva (dogfooding 100% MasitasUI)
@@ -133,7 +135,8 @@ npm run typecheck   # Verifica los 4 tsconfig (lib, cli, docs, scripts)
 npm run lint        # ESLint estricto (incluye reglas de React Hooks v7)
 npm test            # Vitest: unitarios, integración CLI, seguridad, a11y axe, teclado y SSR
 npm run test:e2e    # Instalación real CLI (TS con tsc --noEmit + JS con CSS concentrado)
+npm run test:browser # Playwright E2E en navegador real (Chromium)
 ```
 
 - **Producción**: desplegado en **Cloudflare Workers** (`ui-masitasia`, dominio `https://ui.masitasia.com.ar/`), conectado automáticamente a la rama `main` de `MasitasIA/UI.MasitasIA` (`npm run build:docs` → `npx wrangler deploy`).
-- **CI (GitHub Actions)**: [.github/workflows/ci.yml](.github/workflows/ci.yml) valida Node `20` y `22`, compatibilidad real con React `18` y `19` en `examples/vite-app`, y build SSR real en `examples/nextjs-app`.
+- **CI (GitHub Actions)**: [.github/workflows/ci.yml](.github/workflows/ci.yml) valida Node `20` y `22`, compatibilidad real con React `18` y `19` en `examples/vite-app`, build SSR real en `examples/nextjs-app` y pruebas de navegador real (`browser-e2e` con Playwright).

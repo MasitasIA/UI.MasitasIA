@@ -17,6 +17,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "tsx scripts/e2e-install.ts",
+    "test:browser": "playwright test --project=chromium",
     "typecheck": "tsc -p packages/masitasui/tsconfig.json --noEmit && tsc -p packages/masitasui/cli/tsconfig.json --noEmit && tsc -p apps/docs/tsconfig.json --noEmit && tsc -p scripts/tsconfig.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",

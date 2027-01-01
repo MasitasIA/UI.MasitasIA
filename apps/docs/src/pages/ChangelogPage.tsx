@@ -22,10 +22,25 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '0.5.0',
+    version: '0.6.0',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Salto en experiencia de desarrollo (CLI `theme` y `block`), exportador interactivo en /temas, optimización de code-splitting en la documentación y pruebas E2E en navegador real con Playwright.',
+    highlights: [
+      'Nuevo comando CLI `npx @masitasia/ui theme`: genera `tokens.override.css` junto a `tokens.css` (sin pisar actualizaciones futuras) con soporte interactivo y flags `--preset`, `--px`, `--corners` y `--list`.',
+      'Nuevos comandos CLI `block list` y `block add <nombre>` (y alias `add --block`): 4 templates completos listos para producción (`dashboard-saas`, `login-retro`, `pricing-table`, `rpg-profile`) que instalan automáticamente todos sus componentes dependientes.',
+      'Exportador de temas renovado en `/temas` con preview simultánea en modo claro y oscuro, descarga directa de `tokens.override.css`, snippet `createTheme()` y comando CLI equivalente.',
+      'Optimización de bundle en `apps/docs` separando `react-vendor`, `router-vendor`, `sucrase-compiler` (lazy) y chunks modulares de MasitasUI (`core`, `dataviz`, `pixel-art`, `creative`).',
+      'Suite Playwright E2E (`e2e/docs.spec.ts`, script `npm run test:browser`) integrada como job `browser-e2e` en GitHub Actions, snapshot histórico `0.5.0` archivado y Roadmap actualizado con foco `v0.7.0` en ampliación de bordes redondeados Pixel Art.',
+    ],
+  },
+  {
+    version: '0.5.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Expansión del catálogo a 77 componentes (Bloque A del Roadmap) con foco en jerarquías, flujos multipaso, mecánicas RPG interactivas y visualización radar multi-serie.',
     highlights: [

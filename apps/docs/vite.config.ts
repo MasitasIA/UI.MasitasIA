@@ -5,6 +5,41 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
+function resolveManualChunk(id: string): string | undefined {
+  const normalized = id.replace(/\\/g, '/');
+  if (normalized.includes('/node_modules/')) {
+    if (normalized.includes('/sucrase/')) return 'sucrase-compiler';
+    if (normalized.includes('/react-router')) return 'router-vendor';
+    if (
+      normalized.includes('/react-dom/') ||
+      normalized.includes('/react/') ||
+      normalized.includes('/scheduler/')
+    ) {
+      return 'react-vendor';
+    }
+  }
+  if (normalized.includes('/packages/masitasui/src/')) {
+    if (normalized.includes('/examples/')) return undefined;
+    if (normalized.includes('/data-viz/')) return 'masitas-dataviz';
+    if (normalized.includes('/pixel-art/')) return 'masitas-pixel-art';
+    if (
+      normalized.includes('/backgrounds/') ||
+      normalized.includes('/animations/') ||
+      normalized.includes('/effects/')
+    ) {
+      return 'masitas-creative';
+    }
+    if (
+      normalized.includes('/core/') ||
+      normalized.includes('/layouts/') ||
+      normalized.includes('/lib/')
+    ) {
+      return 'masitas-core';
+    }
+  }
+  return undefined;
+}
+
 export default defineConfig({
   base: process.env.MASITAS_BASE_URL ?? '/',
   plugins: [react()],
@@ -25,6 +60,9 @@ export default defineConfig({
       input: {
         main: resolve(here, 'index.html'),
         sandbox: resolve(here, 'sandbox.html'),
+      },
+      output: {
+        manualChunks: resolveManualChunk,
       },
     },
   },

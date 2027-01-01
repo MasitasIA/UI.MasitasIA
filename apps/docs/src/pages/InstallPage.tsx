@@ -74,6 +74,9 @@ ${masitasConfig.cliCommand} diff
 ${masitasConfig.cliCommand} update button
 ${masitasConfig.cliCommand} update --all --dry-run
 ${masitasConfig.cliCommand} remove pixel-card
+${masitasConfig.cliCommand} theme --preset arcade --px 3 --corners pixel
+${masitasConfig.cliCommand} block list
+${masitasConfig.cliCommand} block add dashboard-saas
 ${masitasConfig.cliCommand} doctor`}
             />
 
@@ -108,6 +111,14 @@ ${masitasConfig.cliCommand} doctor`}
                 <TableRow>
                   <TableCell><code>remove &lt;items...&gt;</code></TableCell>
                   <TableCell>Elimina componentes de forma segura verificando que ningún otro ítem instalado dependa de ellos.</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell><code>theme</code></TableCell>
+                  <TableCell>Genera <code>tokens.override.css</code> con el preset, escala <code>--ms-px</code> y estilo de bordes elegidos sin pisar <code>tokens.css</code>.</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell><code>block list / add</code></TableCell>
+                  <TableCell>Lista e instala templates completos (<code>dashboard-saas</code>, <code>login-retro</code>, <code>pricing-table</code>, <code>rpg-profile</code>) con sus dependencias.</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell><code>doctor</code></TableCell>

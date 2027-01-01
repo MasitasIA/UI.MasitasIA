@@ -27,6 +27,9 @@ npx @masitasia/ui diff
 npx @masitasia/ui update button
 npx @masitasia/ui update --all
 npx @masitasia/ui remove pixel-card
+npx @masitasia/ui theme --preset arcade --px 3 --corners pixel
+npx @masitasia/ui block list
+npx @masitasia/ui block add dashboard-saas
 npx @masitasia/ui doctor
 ```
 
@@ -72,6 +75,7 @@ npm run typecheck    # Verifica los 4 tsconfig (lib, cli, docs, scripts)
 npm run lint         # ESLint estricto + React Hooks v7
 npm test             # Suites Vitest, seguridad CLI, teclado, SSR y vitest-axe
 npm run test:e2e     # Instala todo vía CLI en proyectos TS y JS temporales y corre tsc
+npm run test:browser # Pruebas E2E en navegador real (Playwright / Chromium)
 ```
 
 ## Compatibilidad

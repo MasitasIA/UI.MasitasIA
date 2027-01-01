@@ -75,3 +75,17 @@ jobs:
           npm pkg set dependencies.@masitasia/ui="file:/tmp/masitasia-ui.tgz"
           npm install
           npm run build
+
+  browser-e2e:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

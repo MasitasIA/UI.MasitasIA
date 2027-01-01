@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Alert,
   Badge,
@@ -39,75 +39,61 @@ interface RoadmapItem {
   deliverables: string[];
 }
 
-const V060_FOCUS_ITEMS: RoadmapItem[] = [
+const V070_BORDERS_FOCUS: RoadmapItem[] = [
   {
-    id: 'cli-theme',
-    title: 'Comando CLI: masitasui theme',
-    category: 'CLI & Registry',
-    target: 'v0.6.0',
+    id: 'corners-prop-native',
+    title: 'Prop nativa corners en componentes Core y Contenedores',
+    category: 'Sistema de Diseño',
+    target: 'v0.7.0',
     status: 'En foco',
     tone: 'primary',
     description:
-      'Asistente interactivo en terminal para elegir paleta, escala --ms-px y estilo de bordes (sharp, pixel, pixel-lg) y aplicarlo directo a tokens.css.',
+      'Extender la prop dedicada corners="sharp | pixel | pixel-lg" (hasta ahora en Button y PixelBarChart) de forma nativa a Card, Modal, Drawer, Alert, Badge, PixelPanel, PixelCard y Tabs.',
     deliverables: [
-      'Selección de preset de colores y preview en terminal',
-      'Actualización segura sin sobrescribir variables personalizadas',
+      'Tipado compartido MasitasCorners exportado desde la librería',
+      'Herencia automática desde <MasitasProvider defaultCorners="..."> con override puntual por componente',
     ],
   },
   {
-    id: 'cli-blocks',
-    title: 'Templates y Blocks instalables',
-    category: 'CLI & Registry',
-    target: 'v0.6.0',
+    id: 'corners-forms-overlays',
+    title: 'Bordes escalonados en Formularios y Overlays',
+    category: 'Core UI',
+    target: 'v0.7.0',
     status: 'En foco',
     tone: 'primary',
     description:
-      'Bloques completos listos para producción (Dashboard SaaS, Login retro, Pricing, Perfil RPG) instalables con un solo comando del CLI.',
+      'Soporte completo y sin recortes de relleno ni foco para Input, Select, Textarea, Combobox, DatePicker, Popover, DropdownMenu, ContextMenu y CommandPalette.',
     deliverables: [
-      'Resolución automática de todos los componentes dependientes',
-      'Código editable en TSX y JSX sin dependencias extra',
+      'Bordes consistentes en triggers y paneles desplegables sin cortar sombras ni focus-visible',
+      'Compatibilidad con --ms-px 2px, 3px y 4px en modo claro y oscuro',
     ],
   },
   {
-    id: 'playwright-e2e',
-    title: 'Pruebas E2E en navegador real (Playwright)',
-    category: 'Testing & CI',
-    target: 'v0.6.0',
+    id: 'corners-dataviz-rpg',
+    title: 'Esquinas pixel en Gráficos, Tablas y Pixel Art',
+    category: 'Data Viz & Pixel Art',
+    target: 'v0.7.0',
     status: 'En foco',
     tone: 'primary',
     description:
-      'Verificación visual e interactiva en Chromium, Firefox y WebKit integrada dentro de GitHub Actions.',
+      'Integrar variantes de esquinas escalonadas en ChartsContainer, StatCard, Table/DataTable, Progress, PixelDialogue, PixelInventory, PixelQuestLog y PixelCraftingGrid.',
     deliverables: [
-      'Pruebas reales de drag & drop en PixelInventory y PixelCraftingGrid',
-      'Validación de LiveEditor en iframe sandbox, modo claro/oscuro y responsive móvil',
+      'Ajuste de barras, tooltips, celdas activas y paneles internos',
+      'Actualización integral del laboratorio interactivo /bordes con toda la matriz',
     ],
   },
   {
-    id: 'docs-bundle-split',
-    title: 'Optimización de bundle en apps/docs',
-    category: 'Rendimiento',
-    target: 'v0.6.0',
+    id: 'corners-docs-audit',
+    title: 'Auditoría visual Playwright de esquinas sharp / pixel / pixel-lg',
+    category: 'Calidad & Visual',
+    target: 'v0.7.0',
     status: 'En foco',
     tone: 'primary',
     description:
-      'División más fina de chunks compartidos en la documentación para reducir el JavaScript inicial y mejorar Core Web Vitals (LCP/INP).',
+      'Ampliar la suite Playwright para verificar que ningún borde pixel corte contenido ni pierda contraste en móvil, escritorio y ambos temas.',
     deliverables: [
-      'Separar chunks pesados compartidos entre ejemplos y páginas',
-      'Auditoría continua de peso de bundles en CI',
-    ],
-  },
-  {
-    id: 'theme-exporter',
-    title: 'Exportador interactivo en /temas',
-    category: 'Documentación',
-    target: 'v0.6.0',
-    status: 'En foco',
-    tone: 'primary',
-    description:
-      'Generación con un clic de tokens.override.css o configuración createTheme(...) lista para copiar o descargar desde el editor de temas.',
-    deliverables: [
-      'Descarga directa de archivo CSS y copia rápida con feedback visual',
-      'Previsualización simultánea de contraste en modo claro y oscuro',
+      'Pruebas automatizadas sobre /bordes en light y dark mode',
+      'Guía de diseño en /filosofia sobre cuándo combinar sharp, pixel y pixel-lg',
     ],
   },
 ];
@@ -117,7 +103,7 @@ const FUTURE_BACKLOG: RoadmapItem[] = [
     id: 'tailwind-v4',
     title: 'Integración opt-in con Tailwind CSS v4',
     category: 'Ecosistema',
-    target: 'v0.7.0+',
+    target: 'v0.8.0+',
     status: 'En evaluación',
     tone: 'info',
     description:
@@ -131,31 +117,28 @@ const FUTURE_BACKLOG: RoadmapItem[] = [
     id: 'forced-colors',
     title: 'Soporte reforzado de High Contrast (forced-colors)',
     category: 'Accesibilidad',
-    target: 'v0.7.0+',
+    target: 'v0.8.0+',
     status: 'Planificado',
     tone: 'secondary',
     description:
       'Ajustes dedicados con @media (forced-colors: active) para preservar bordes pixelados, indicadores de foco y gráficos en modo alto contraste del sistema.',
     deliverables: [
-      'Auditoría en Windows High Contrast sobre los 77 componentes',
+      'Auditoría en Windows High Contrast sobre todos los componentes',
       'Fallback de colores del sistema para SVG y anillos focus-visible',
     ],
   },
 ];
 
-const V050_DELIVERED = [
-  { name: 'tree-view', label: 'TreeView' },
-  { name: 'stepper', label: 'Stepper' },
-  { name: 'pixel-quest-log', label: 'PixelQuestLog' },
-  { name: 'pixel-crafting-grid', label: 'PixelCraftingGrid' },
-  { name: 'radar-chart', label: 'RadarChart' },
-];
-
 const COMPLETED_MILESTONES = [
   {
-    version: 'v0.5.0',
+    version: 'v0.6.0',
     components: String(CATALOG_ITEMS.length),
-    focus: 'Bloque A completado: TreeView, Stepper, PixelQuestLog, PixelCraftingGrid y RadarChart con ejemplos avanzados y suite de pruebas dedicada.',
+    focus: 'CLI `theme` (tokens.override.css) y `block list/add` (4 templates), exportador en /temas, code-splitting en docs y suite Playwright E2E en CI.',
+  },
+  {
+    version: 'v0.5.0',
+    components: '77',
+    focus: 'Bloque A: TreeView, Stepper, PixelQuestLog, PixelCraftingGrid y RadarChart con ejemplos avanzados y suite dedicada.',
   },
   {
     version: 'v0.4.0',
@@ -165,7 +148,7 @@ const COMPLETED_MILESTONES = [
   {
     version: 'v0.3.0',
     components: '69',
-    focus: 'PixelInventory, PixelDialogue, DonutChart, GaugeChart, ContextMenu y sistema de bordes redondeados Pixel Art.',
+    focus: 'PixelInventory, PixelDialogue, DonutChart, GaugeChart, ContextMenu y sistema base de bordes redondeados Pixel Art.',
   },
   {
     version: 'v0.2.0',
@@ -209,7 +192,7 @@ function RoadmapCardList({ items }: { items: readonly RoadmapItem[] }) {
 
 export function RoadmapPage() {
   const navigate = useNavigate();
-  const totalPending = V060_FOCUS_ITEMS.length + FUTURE_BACKLOG.length;
+  const totalPending = V070_BORDERS_FOCUS.length + FUTURE_BACKLOG.length;
   const completedCount = COMPLETED_MILESTONES.length;
 
   return (
@@ -218,14 +201,15 @@ export function RoadmapPage() {
         <Flex gap={2} align="center" wrap="wrap">
           <Badge tone="primary">ROADMAP PÚBLICO</Badge>
           <Badge tone="secondary">ACTUAL: v{CATALOG_VERSION}</Badge>
-          <Badge tone="info">PRÓXIMA: v0.6.0</Badge>
+          <Badge tone="info">PRÓXIMA: v0.7.0</Badge>
         </Flex>
         <h1 className="docs-h1">Roadmap y pendientes</h1>
         <p className="docs-lead">
-          Seguimiento abierto de la evolución de MasitasUI. Con el lanzamiento de{' '}
-          <strong>v{CATALOG_VERSION}</strong> quedó completado el <strong>Bloque A</strong> (5
-          nuevos componentes). Para <strong>v0.6.0</strong> el foco combina herramientas de{' '}
-          <strong>CLI &amp; DX</strong> con <strong>Playwright E2E y rendimiento</strong>.
+          Seguimiento abierto de la evolución de MasitasUI. Con <strong>v{CATALOG_VERSION}</strong>{' '}
+          quedaron listos los comandos CLI <code>theme</code> y <code>block</code>, el exportador de
+          temas, el code-splitting de docs y Playwright E2E. La próxima versión{' '}
+          <strong>v0.7.0</strong> estará dedicada a{' '}
+          <strong>ampliar el uso de los bordes redondeados Pixel Art</strong> en toda la biblioteca.
         </p>
       </Stack>
 
@@ -235,78 +219,58 @@ export function RoadmapPage() {
           value={String(CATALOG_ITEMS.length)}
           delta={`v${CATALOG_VERSION} estable`}
           trend="up"
-          hint="7 categorías · Cero dependencias"
+          hint="7 categorías + 4 blocks CLI"
           icon={<PixelIcon name="check" size={18} />}
         />
         <StatCard
-          label="EN FOCO PARA v0.6.0"
-          value={String(V060_FOCUS_ITEMS.length)}
-          delta="Bloque B + C"
+          label="FOCO PRINCIPAL v0.7.0"
+          value={String(V070_BORDERS_FOCUS.length)}
+          delta="Bordes Pixel Art"
           trend="up"
-          hint="CLI theme, Blocks, Playwright y Perf"
+          hint="Prop corners nativa en todo el catálogo"
           icon={<PixelIcon name="sparkles" size={18} />}
         />
         <StatCard
           label="INICIATIVAS PENDIENTES"
           value={String(totalPending)}
           delta={`${completedCount} versiones entregadas`}
-          hint="v0.6.0 + v0.7.0+"
+          hint="v0.7.0 + v0.8.0+"
           icon={<PixelIcon name="code" size={18} />}
         />
       </Grid>
 
-      <PixelPanel title="ENTREGADO EN v0.5.0 Y PROGRESO GENERAL">
+      <PixelPanel title="PROGRESO RUMBO A v1.0.0">
         <Stack gap={3}>
           <Progress
             value={completedCount}
             max={completedCount + 2}
-            label={`Hitos completados hacia v1.0.0 (${completedCount} lanzamientos publicados)`}
+            label={`Hitos completados (${completedCount} lanzamientos publicados)`}
             showValue
             segmented
             tone="primary"
           />
-          <Flex gap={2} wrap="wrap" align="center">
-            <span
-              style={{
-                fontFamily: 'var(--ms-font-display)',
-                fontSize: 11,
-                color: 'var(--ms-color-text-muted)',
-              }}
-            >
-              COMPLETADOS EN v0.5.0:
-            </span>
-            {V050_DELIVERED.map((comp) => (
-              <Link
-                key={comp.name}
-                to={`/componentes/${comp.name}`}
-                style={{ textDecoration: 'none' }}
-              >
-                <Badge tone="success">{comp.label} ✓</Badge>
-              </Link>
-            ))}
-          </Flex>
-          <Alert tone="info" title="Próximo ciclo: v0.6.0 — Experiencia de desarrollo, E2E y Rendimiento">
-            La siguiente iteración prioriza productividad con el CLI (<code>masitasui theme</code> y
-            blocks instalables), pruebas automatizadas en navegador real con Playwright y
-            optimización de bundles de documentación.
+          <Alert tone="info" title="Próximo ciclo: v0.7.0 — Ampliación de bordes redondeados Pixel Art">
+            El foco de <code>v0.7.0</code> es llevar <code>corners=&quot;sharp | pixel | pixel-lg&quot;</code>{' '}
+            de forma nativa y consistente a contenedores, formularios, overlays, gráficos y
+            componentes RPG sin depender de clases manuales ni recortar el relleno.
           </Alert>
         </Stack>
       </PixelPanel>
 
-      <Tabs defaultValue="v060">
+      <Tabs defaultValue="v070">
         <TabList aria-label="Etapas del roadmap">
-          <Tab value="v060">v0.6.0 · En foco ({V060_FOCUS_ITEMS.length})</Tab>
-          <Tab value="future">v0.7.0+ · Evaluación ({FUTURE_BACKLOG.length})</Tab>
+          <Tab value="v070">v0.7.0 · Bordes Pixel ({V070_BORDERS_FOCUS.length})</Tab>
+          <Tab value="future">v0.8.0+ · Evaluación ({FUTURE_BACKLOG.length})</Tab>
           <Tab value="done">Hitos entregados ({COMPLETED_MILESTONES.length})</Tab>
         </TabList>
 
-        <TabPanel value="v060">
+        <TabPanel value="v070">
           <Stack gap={4}>
             <p style={{ margin: 0, color: 'var(--ms-color-text-muted)', fontSize: 14 }}>
-              Iniciativas seleccionadas para <strong>v0.6.0</strong> combinando CLI, Templates,
-              Playwright E2E, rendimiento y exportador de temas.
+              Objetivos dedicados a la expansión integral de bordes escalonados Pixel Art en{' '}
+              <strong>v0.7.0</strong>.
             </p>
-            <RoadmapCardList items={V060_FOCUS_ITEMS} />
+            <RoadmapCardList items={V070_BORDERS_FOCUS} />
           </Stack>
         </TabPanel>
 
@@ -352,8 +316,8 @@ export function RoadmapPage() {
       <Divider variant="pixel" label="ACCIONES" />
 
       <Flex gap={3} wrap="wrap">
-        <Button onClick={() => navigate('/componentes')}>
-          Explorar los {CATALOG_ITEMS.length} componentes
+        <Button onClick={() => navigate('/bordes')}>
+          Probar laboratorio de bordes actual
         </Button>
         <Button variant="outline" onClick={() => navigate('/changelog')}>
           Ver Changelog completo
@@ -365,7 +329,7 @@ export function RoadmapPage() {
           style={{ textDecoration: 'none' }}
         >
           <Button variant="ghost" rightIcon={<PixelIcon name="external" size={14} />}>
-            Proponer componente en GitHub
+            Proponer mejora en GitHub
           </Button>
         </a>
       </Flex>
