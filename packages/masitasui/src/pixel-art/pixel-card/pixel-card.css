@@ -126,6 +126,7 @@
     padding-top: var(--ms-space-3);
     border-top: var(--ms-border-width) solid var(--ms-color-border-muted);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--ms-space-2);

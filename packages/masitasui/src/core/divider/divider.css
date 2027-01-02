@@ -65,6 +65,7 @@
     font-family: var(--ms-font-display);
     font-size: var(--ms-text-xs);
     letter-spacing: 0.05em;
-    white-space: nowrap;
+    text-align: center;
+    overflow-wrap: break-word;
   }
 }

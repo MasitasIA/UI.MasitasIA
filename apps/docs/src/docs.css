@@ -230,11 +230,13 @@
     align-items: center;
     justify-content: center;
     min-height: 160px;
-    overflow: visible;
+    max-width: 100%;
+    overflow-x: auto;
   }
 
   .docs-preview-stage__inner {
     width: 100%;
+    min-width: 0;
   }
 
   .docs-playground {
@@ -251,6 +253,8 @@
     align-items: center;
     justify-content: center;
     min-height: 200px;
+    min-width: 0;
+    overflow-x: auto;
     border-right: var(--ms-border-width) solid var(--ms-color-border-muted);
     background-color: var(--ms-color-bg);
   }
@@ -666,7 +670,7 @@
   /* Personalizador de colores semánticos */
   .docs-color-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
     gap: var(--ms-space-2);
   }
 
@@ -710,6 +714,7 @@
   .docs-matrix-cell {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     border: var(--ms-border-width) solid var(--ms-color-border);
     background-color: var(--ms-color-surface);
   }
@@ -729,7 +734,8 @@
     align-items: center;
     justify-content: center;
     min-height: 88px;
-    overflow: visible;
+    min-width: 0;
+    overflow-x: auto;
   }
 
   .docs-footer {

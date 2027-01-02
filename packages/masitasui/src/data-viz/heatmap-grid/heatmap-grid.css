@@ -1,6 +1,8 @@
 @layer masitas {
   .ms-heatmap {
     display: inline-grid;
+    max-width: 100%;
+    overflow-x: auto;
     gap: calc(var(--ms-px) * 1.5);
     padding: var(--ms-space-3);
     border: var(--ms-border-width) solid var(--ms-color-border);

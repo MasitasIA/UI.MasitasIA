@@ -98,9 +98,26 @@ export function ResponsiveDashboard() {
 }`}
       />
 
-      <Alert tone="success" title="Verificación automatizada en 390×844">
-        La suite E2E de Playwright comprueba ausencia de overflow horizontal y apertura correcta de
-        menús móviles en viewport <code>390×844</code> antes de cada lanzamiento.
+      <Alert tone="info" title="Contención responsive por defecto y opt-out explícito (v1.1.1)">
+        Por defecto, todos los componentes <code>.ms-*</code> aplican contención segura (
+        <code>max-width: 100%</code>, <code>min-width: 0</code>, <code>overflow-wrap</code> y
+        colapso automático de columnas en <code>Grid</code> / <code>BentoGrid</code> según el ancho
+        real del contenedor). Si en un caso puntual necesitás ignorar esta regla:
+        <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+          <li>
+            En cualquier componente o contenedor: agregá <code>data-ms-fit=&quot;off&quot;</code> o
+            la clase <code>.ms-no-fit</code>.
+          </li>
+          <li>
+            En <code>&lt;Grid&gt;</code> o <code>&lt;BentoGrid&gt;</code>: pasá{' '}
+            <code>responsive=&#123;false&#125;</code> para mantener las columnas fijas sin colapsar.
+          </li>
+        </ul>
+      </Alert>
+
+      <Alert tone="success" title="Verificación automatizada en 360px, 390px y 768px">
+        La suite E2E de Playwright comprueba ausencia de overflow horizontal tanto en el documento
+        como dentro de tarjetas y grids en viewports móviles y tablet antes de cada lanzamiento.
       </Alert>
     </Stack>
   );

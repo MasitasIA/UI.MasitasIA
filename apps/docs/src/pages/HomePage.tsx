@@ -162,7 +162,7 @@ export function HomePage() {
               title="Masita Dorada"
               subtitle="Identicon + barra de energía integrados"
               footer={
-                <Flex align="center" justify="between" style={{ width: '100%' }}>
+                <Flex align="center" justify="between" wrap="wrap" style={{ width: '100%' }}>
                   <PixelAvatar seed="masita-hero" size={32} />
                   <HealthBar value={5} max={5} variant="hearts" label="Energía máxima" />
                 </Flex>

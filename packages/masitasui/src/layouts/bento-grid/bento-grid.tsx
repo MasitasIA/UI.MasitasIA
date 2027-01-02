@@ -6,15 +6,21 @@ import './bento-grid.css';
 
 export interface BentoGridProps extends HTMLAttributes<HTMLDivElement> {
   columns?: 2 | 3 | 4;
+  /**
+   * Colapsa automáticamente las columnas en pantallas/contenedores angostos (por defecto `true`).
+   * Pasá `responsive={false}` para ignorar el ajuste automático.
+   */
+  responsive?: boolean;
 }
 
 export const BentoGrid = forwardRef<HTMLDivElement, BentoGridProps>(function BentoGrid(
-  { columns = 3, className, ...rest },
+  { columns = 3, responsive = true, className, ...rest },
   ref,
 ) {
   return (
     <div
       ref={ref}
+      data-ms-fit={responsive ? undefined : 'off'}
       className={cx('ms-bento', `ms-bento--cols-${columns}`, className)}
       {...rest}
     />

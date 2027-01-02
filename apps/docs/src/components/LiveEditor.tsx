@@ -74,7 +74,9 @@ function defaultValueForCssVar(varName: string): string {
 
 function upsertScopedDecl(currentCss: string, prop: string, value: string): string {
   const declLine = `  ${prop}: ${value};`;
-  const existingRe = new RegExp(`(^|\\n)\\s*${prop.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*:[^;\\n]*;?`);
+  const existingRe = new RegExp(
+    `(^|\\n)\\s*${prop.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*:[^;\\n]*;?`,
+  );
   if (existingRe.test(currentCss)) {
     return currentCss.replace(existingRe, `$1${declLine}`);
   }
@@ -138,7 +140,12 @@ export function LiveEditor({
   const timeoutRef = useRef<number | null>(null);
 
   // Recibe código desde ComponentPlayground sin destruir el iframe ni perder el CSS en vivo
-  if (externalSeed && externalSeed.key > 0 && externalSeed.key !== appliedSeedKey && externalSeed.code) {
+  if (
+    externalSeed &&
+    externalSeed.key > 0 &&
+    externalSeed.key !== appliedSeedKey &&
+    externalSeed.code
+  ) {
     setAppliedSeedKey(externalSeed.key);
     setCode(externalSeed.code);
     setDebouncedCode(externalSeed.code);

@@ -83,6 +83,8 @@
   .ms-craft__grid {
     display: grid;
     gap: var(--ms-space-1);
+    max-width: 100%;
+    overflow-x: auto;
   }
 
   .ms-craft__slot {
@@ -129,10 +131,12 @@
 
   .ms-craft__result-box {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--ms-space-3);
     flex: 1;
-    min-width: 170px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .ms-craft__output {

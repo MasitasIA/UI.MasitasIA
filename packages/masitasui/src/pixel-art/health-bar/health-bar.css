@@ -1,7 +1,9 @@
 @layer masitas {
   .ms-hbar {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
+    max-width: 100%;
     gap: var(--ms-space-1);
   }
 

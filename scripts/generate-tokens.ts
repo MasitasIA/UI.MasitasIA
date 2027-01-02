@@ -702,6 +702,69 @@ ${block(':root,\n    [data-theme]', lightDark, 4)}
     color-scheme: light dark;
   }
 
+  /* =========================================================================
+     Contención responsive por defecto (v1.1.1)
+     Todo componente .ms-* se ajusta a su contenedor para evitar desbordes.
+     Para ignorar esta regla explícitamente, agregá class="ms-no-fit" o
+     data-ms-fit="off" en el componente o en un contenedor ancestro.
+     ========================================================================= */
+  [class*='ms-']:not(.ms-no-fit):not([data-ms-fit='off']):not([data-ms-fit='off'] *) {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  :is(
+      .ms-card,
+      .ms-panel,
+      .ms-window,
+      .ms-pcard,
+      .ms-dialogue,
+      .ms-frame-wrap,
+      .ms-frame,
+      .ms-alert,
+      .ms-empty,
+      .ms-tabs,
+      .ms-tabs__panel,
+      .ms-accordion,
+      .ms-accordion__content,
+      .ms-sidebar,
+      .ms-stepper,
+      .ms-stat,
+      .ms-chart-box,
+      .ms-donut,
+      .ms-pie,
+      .ms-gauge,
+      .ms-radar,
+      .ms-heatmap,
+      .ms-inv,
+      .ms-craft,
+      .ms-quest,
+      .ms-hbar,
+      .ms-switch,
+      .ms-chk,
+      .ms-radio,
+      .ms-input-wrap,
+      .ms-select-wrap,
+      .ms-textarea-wrap,
+      .ms-upload,
+      .ms-field,
+      .ms-table-wrap,
+      .ms-bento,
+      .ms-grid,
+      .ms-flex,
+      .ms-stack
+    ):not(.ms-no-fit):not([data-ms-fit='off']):not([data-ms-fit='off'] *) {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  :is(.ms-donut__svg, .ms-pie__svg, .ms-gauge__svg, .ms-radar__svg, .ms-pavatar):not(
+      .ms-no-fit
+    ):not([data-ms-fit='off']):not([data-ms-fit='off'] *) {
+    max-width: 100%;
+    height: auto;
+  }
+
 ${buildCornerCss()}
 }
 `;

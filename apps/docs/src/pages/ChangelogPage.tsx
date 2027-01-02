@@ -22,10 +22,24 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '1.1.0',
+    version: '1.1.1',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Auditoría y endurecimiento responsive integral: contención por defecto para evitar que cualquier contenido se escape de su contenedor al achicar pantalla, con opt-out explícito (.ms-no-fit, data-ms-fit="off" y responsive={false}).',
+    highlights: [
+      'Contención responsive global por defecto en tokens.css (@layer masitas): box-sizing, min-width: 0, max-width: 100%, overflow-wrap y escalado SVG automático, desactivable en cualquier componente o subárbol con .ms-no-fit o data-ms-fit="off".',
+      'Grid y BentoGrid ahora ajustan sus columnas al ancho real del contenedor (no solo al viewport) mediante fórmula intrínseca de CSS Grid, con opt-out responsive={false}.',
+      'Corrección de desbordes en 19 puntos: HeatmapGrid, DatePicker popover, DonutChart, PieChart, GaugeChart, RadarChart, PixelQuestLog, PixelInventory, PixelCraftingGrid, HealthBar, Navbar, Modal/Drawer footers, DropdownMenu, ContextMenu, Sidebar, Switch, Divider, PixelCard y contenedores de documentación.',
+      'Nueva verificación automatizada en Playwright que comprueba 0px de overflow horizontal en 9 rutas clave tanto en 360px (móvil compacto) como en 768px (tablet).',
+    ],
+  },
+  {
+    version: '1.1.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Evolución integral de MasitasUI: tipografía Quicksand autoalojada, Responsive Preview, Comparador visual 2D, Personalizador Visual Centralizado con contraste WCAG, 4 nuevos blocks SaaS/E-commerce (8 blocks totales) y documentación profesional ampliada.',
     highlights: [

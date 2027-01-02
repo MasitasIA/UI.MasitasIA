@@ -184,4 +184,39 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
 
     await context.close();
   });
+
+  test('v1.1.1 responsive: cero overflow horizontal en 360px móvil y 768px tablet en páginas clave', async ({
+    browser,
+  }) => {
+    const routes = [
+      '/',
+      '/componentes',
+      '/ejemplos',
+      '/temas',
+      '/bordes',
+      '/tokens',
+      '/componentes/button',
+      '/componentes/donut-chart',
+      '/componentes/pixel-inventory',
+    ];
+
+    for (const vp of [
+      { width: 360, height: 800 },
+      { width: 768, height: 1024 },
+    ]) {
+      const context = await browser.newContext({ viewport: vp });
+      const page = await context.newPage();
+
+      for (const route of routes) {
+        await page.goto(route);
+        await page.waitForLoadState('networkidle');
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(overflow, `Overflow en ${route} @ ${vp.width}px`).toBeLessThanOrEqual(1);
+      }
+
+      await context.close();
+    }
+  });
 });

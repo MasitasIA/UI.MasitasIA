@@ -2,6 +2,17 @@
 
 Todas las modificaciones relevantes de **MasitasUI** siguen [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] — Auditoría y endurecimiento responsive con contención por defecto
+
+### Agregado
+- **Contención responsive por defecto** en `tokens.css` (`@layer masitas`): `box-sizing: border-box`, `min-width: 0`, `max-width: 100%`, `overflow-wrap: break-word` y escalado fluido de gráficos SVG/avatares.
+- **Opt-out explícito** cuando el desarrollador necesita ignorar la regla: clase `.ms-no-fit`, atributo `data-ms-fit="off"` (en un elemento o contenedor ancestro) y prop `responsive={false}` en `Grid` y `BentoGrid`.
+- **Verificación Playwright multi-viewport** (`360px` móvil compacto y `768px` tablet) asegurando `0px` de overflow horizontal en 9 rutas clave.
+
+### Corregido
+- `Grid` y `BentoGrid` colapsan columnas según el ancho real de su contenedor en lugar de depender solo de `@media (max-width: 768px)`.
+- Corregidos desbordes en `HeatmapGrid`, `DatePicker`, `DonutChart`, `PieChart`, `GaugeChart`, `RadarChart`, `PixelQuestLog`, `PixelInventory`, `PixelCraftingGrid`, `HealthBar`, `Navbar`, `Modal`/`Drawer` footers, `DropdownMenu`, `ContextMenu`, `Sidebar`, `Switch`, `Divider`, `PixelCard` y contenedores de documentación.
+
 ## [1.1.0] — Evolución integral: Responsive Preview, Comparador 2D, Personalizador, Quicksand y 8 Blocks
 
 ### Agregado

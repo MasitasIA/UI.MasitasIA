@@ -144,9 +144,7 @@ export function ComponentDetailPage() {
           status: 'error',
           files: [],
           error:
-            err instanceof Error
-              ? err.message
-              : 'No se pudo cargar el código fuente del registry.',
+            err instanceof Error ? err.message : 'No se pudo cargar el código fuente del registry.',
         });
       });
     return () => {
@@ -405,7 +403,9 @@ export function ComponentDetailPage() {
                 <strong style={{ fontFamily: 'var(--ms-font-display)', fontSize: 14 }}>
                   &lt;{compApi.name}&gt;
                 </strong>
-                {compApi.extends && <Badge tone="neutral">extiende &lt;{compApi.extends}&gt;</Badge>}
+                {compApi.extends && (
+                  <Badge tone="neutral">extiende &lt;{compApi.extends}&gt;</Badge>
+                )}
                 {eventProps.length > 0 && (
                   <Badge tone="info">
                     {eventProps.length} evento{eventProps.length > 1 ? 's' : ''}

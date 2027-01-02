@@ -160,6 +160,7 @@
 
   .ms-drawer__footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: var(--ms-space-2);

@@ -141,9 +141,7 @@ function buildExtraProps(
             <SidebarItem active icon={<PixelIcon name="home" size={14} />}>
               Inicio
             </SidebarItem>
-            <SidebarItem icon={<PixelIcon name="sparkles" size={14} />}>
-              Catálogo
-            </SidebarItem>
+            <SidebarItem icon={<PixelIcon name="sparkles" size={14} />}>Catálogo</SidebarItem>
           </SidebarSection>
         ),
       };
@@ -309,7 +307,8 @@ function serializeFullDemo(
       break;
     case 'tooltip':
       imports.add('Button');
-      bodyChildren = '\n      <Button variant="outline" size="sm">Pasá el cursor o enfocá</Button>\n    ';
+      bodyChildren =
+        '\n      <Button variant="outline" size="sm">Pasá el cursor o enfocá</Button>\n    ';
       break;
     case 'form-field':
       imports.add('Input');
@@ -544,9 +543,9 @@ export function ComponentPlayground({
   onSendToEditor?: (code: string) => void;
 }) {
   const pg = item.playground;
-  const [values, setValues] = useState<Record<string, string | number | boolean>>(
-    () => ({ ...(pg?.defaults ?? {}) }),
-  );
+  const [values, setValues] = useState<Record<string, string | number | boolean>>(() => ({
+    ...(pg?.defaults ?? {}),
+  }));
   const [page, setPage] = useState(3);
   const [replayCount, setReplayCount] = useState(0);
   const [loadedComp, setLoadedComp] = useState<ComponentType<Record<string, unknown>> | null>(null);
@@ -827,7 +826,7 @@ export function ComponentPlayground({
               className="docs-comparator__bar"
             >
               <Flex gap={3} wrap="wrap" align="end">
-                <div style={{ minWidth: 180 }}>
+                <div style={{ minWidth: 'min(180px, 100%)', flex: '1 1 180px' }}>
                   <FormField label="Eje X (columnas)">
                     <Select
                       size="sm"
@@ -837,7 +836,7 @@ export function ComponentPlayground({
                     />
                   </FormField>
                 </div>
-                <div style={{ minWidth: 180 }}>
+                <div style={{ minWidth: 'min(180px, 100%)', flex: '1 1 180px' }}>
                   <FormField label="Eje Y (filas)">
                     <Select
                       size="sm"

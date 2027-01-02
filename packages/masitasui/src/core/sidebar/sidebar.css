@@ -3,6 +3,7 @@
     display: flex;
     flex-direction: column;
     width: 248px;
+    max-width: 100%;
     border-right: var(--ms-border-width) solid var(--ms-color-border);
     background-color: var(--ms-color-surface);
     color: var(--ms-color-text);

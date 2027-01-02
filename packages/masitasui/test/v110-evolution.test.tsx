@@ -2,8 +2,10 @@ import { createRef } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  BentoGrid,
   Button,
   createTheme,
+  Grid,
   Input,
   MasitasProvider,
   Modal,
@@ -162,5 +164,27 @@ describe('MasitasUI v1.1.0 — correcciones P0 y evolución', () => {
     expect(out).toContain('.live-scope-extra { content: "}"; }');
     expect(validateLiveCss(css)).toBeNull();
     expect(validateLiveCss('.live-scope { --ms-px: 4px;')).not.toBeNull();
+  });
+
+  it('Grid y BentoGrid aplican ajuste responsive por defecto y permiten opt-out con responsive={false}', () => {
+    const { container } = render(
+      <div>
+        <Grid columns={3} data-testid="g-auto">
+          <div>A</div>
+        </Grid>
+        <Grid columns={3} responsive={false} data-testid="g-fixed">
+          <div>B</div>
+        </Grid>
+        <BentoGrid columns={3} responsive={false} data-testid="b-fixed">
+          <div>C</div>
+        </BentoGrid>
+      </div>,
+    );
+    const gAuto = container.querySelector('[data-testid="g-auto"]') as HTMLElement;
+    const gFixed = container.querySelector('[data-testid="g-fixed"]') as HTMLElement;
+    const bFixed = container.querySelector('[data-testid="b-fixed"]') as HTMLElement;
+    expect(gAuto.getAttribute('data-ms-fit')).toBeNull();
+    expect(gFixed.getAttribute('data-ms-fit')).toBe('off');
+    expect(bFixed.getAttribute('data-ms-fit')).toBe('off');
   });
 });

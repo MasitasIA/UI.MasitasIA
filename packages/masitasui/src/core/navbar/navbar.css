@@ -13,9 +13,10 @@
 
   .ms-navbar__inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--ms-space-4);
+    gap: var(--ms-space-2) var(--ms-space-4);
     min-height: 58px;
     padding-inline: var(--ms-space-4);
   }
@@ -32,15 +33,18 @@
 
   .ms-navbar__nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    min-width: 0;
     gap: var(--ms-space-2);
   }
 
   .ms-navbar__actions {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--ms-space-2);
-    flex-shrink: 0;
+    max-width: 100%;
   }
 
   .ms-navbar__link {

@@ -532,7 +532,7 @@ export function ExamplesPage() {
           ))}
         </Flex>
 
-        <Flex gap={1} align="center" role="group" aria-label="Ancho de vista previa">
+        <Flex gap={1} align="center" wrap="wrap" role="group" aria-label="Ancho de vista previa">
           <span style={{ fontSize: 12, color: 'var(--ms-color-text-muted)' }}>Ancho:</span>
           {(
             [

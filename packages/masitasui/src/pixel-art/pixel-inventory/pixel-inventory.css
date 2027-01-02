@@ -27,7 +27,7 @@
 
   .ms-inv__equip-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
     gap: var(--ms-space-2);
     padding: var(--ms-space-2) var(--ms-space-3);
     border-bottom: var(--ms-border-width) solid var(--ms-color-border-muted);
@@ -73,12 +73,13 @@
     display: grid;
     gap: var(--ms-space-2);
     padding: var(--ms-space-3);
+    overflow-x: auto;
   }
 
   .ms-inv__slot {
     position: relative;
     aspect-ratio: 1;
-    min-height: 52px;
+    min-height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
