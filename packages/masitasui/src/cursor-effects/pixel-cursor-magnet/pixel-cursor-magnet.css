@@ -1,0 +1,21 @@
+@layer masitas {
+  .ms-cursor-magnet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--ms-space-2);
+  }
+
+  .ms-cursor-magnet__inner {
+    display: inline-flex;
+    transition: transform var(--ms-duration-fast) var(--ms-ease-steps);
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-cursor-magnet__inner {
+      transition: none;
+      transform: none;
+    }
+  }
+}

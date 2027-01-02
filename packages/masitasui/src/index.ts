@@ -71,9 +71,13 @@ export { PixelQuestLog, type QuestStatus, type PixelQuestObjective, type PixelQu
 export { PixelSprite, type PixelSpriteProps } from './pixel-art/pixel-sprite/pixel-sprite';
 export { DitherGradient, type DitherGradientProps } from './backgrounds/dither-gradient/dither-gradient';
 export { PixelBackground, type PixelBackgroundVariant, type PixelBackgroundProps } from './backgrounds/pixel-background/pixel-background';
+export { PixelGridPattern, type PixelGridPatternVariant, type PixelGridPatternProps } from './backgrounds/pixel-grid-pattern/pixel-grid-pattern';
+export { PixelWaves, type PixelWavesProps } from './backgrounds/pixel-waves/pixel-waves';
 export { Starfield, type StarfieldProps } from './backgrounds/starfield/starfield';
 export { CountUp, type CountUpProps } from './animations/count-up/count-up';
+export { PixelFloat, type PixelFloatProps } from './animations/pixel-float/pixel-float';
 export { PixelReveal, type PixelRevealProps } from './animations/pixel-reveal/pixel-reveal';
+export { PixelScrambleText, type ScrambleTrigger, type PixelScrambleTextProps } from './animations/pixel-scramble-text/pixel-scramble-text';
 export { Typewriter, type TypewriterProps } from './animations/typewriter/typewriter';
 export { PixelDissolve, type BayerMatrixSize, type PixelDissolveMode, type PixelDissolveProps } from './transitions/pixel-dissolve/pixel-dissolve';
 export { PixelGlitchTransition, type GlitchTransitionIntensity, type PixelGlitchTransitionMode, type PixelGlitchTransitionProps } from './transitions/pixel-glitch-transition/pixel-glitch-transition';
@@ -83,6 +87,11 @@ export { ClickParticles, type ClickParticlesProps } from './effects/click-partic
 export { CRTScanlines, type CRTScanlinesProps } from './effects/crt-scanlines/crt-scanlines';
 export { GlitchText, type GlitchTextProps } from './effects/glitch-text/glitch-text';
 export { Sparkles, type SparklesProps } from './effects/sparkles/sparkles';
+export { PixelCursorFollower, type CursorFollowerVariant, type PixelCursorFollowerProps } from './cursor-effects/pixel-cursor-follower/pixel-cursor-follower';
+export { PixelCursorMagnet, type PixelCursorMagnetProps } from './cursor-effects/pixel-cursor-magnet/pixel-cursor-magnet';
+export { PixelCursorRipple, type CursorRippleTrigger, type PixelCursorRippleProps } from './cursor-effects/pixel-cursor-ripple/pixel-cursor-ripple';
+export { PixelCursorSpotlight, type CursorSpotlightPattern, type PixelCursorSpotlightProps } from './cursor-effects/pixel-cursor-spotlight/pixel-cursor-spotlight';
+export { PixelCursorTrail, type CursorEffectScope, type PixelTrailShape, type PixelCursorTrailProps } from './cursor-effects/pixel-cursor-trail/pixel-cursor-trail';
 export { AreaChart, type AreaChartSeries, type AreaChartPointInfo, type AreaChartProps } from './data-viz/area-chart/area-chart';
 export { ChartsContainer, PixelBarChart, PixelLineChart, PixelSparkline, type ChartLegendItem, type ChartsContainerProps, type ChartDatum, type PixelBarChartProps, type PixelLineChartProps } from './data-viz/charts-container/charts-container';
 export { DataTable, type DataTableColumn, type DataTableProps } from './data-viz/data-table/data-table';

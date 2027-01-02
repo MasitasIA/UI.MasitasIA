@@ -1,0 +1,26 @@
+@layer masitas {
+  .ms-cursor-trail {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .ms-cursor-trail__canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    image-rendering: pixelated;
+  }
+
+  .ms-cursor-trail__canvas--global {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ms-z-tooltip);
+  }
+
+  .ms-cursor-trail__content {
+    position: relative;
+    z-index: 1;
+  }
+}

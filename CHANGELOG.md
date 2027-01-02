@@ -2,6 +2,19 @@
 
 Todas las modificaciones relevantes de **MasitasUI** siguen [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — Nueva categoría Cursor Effects (5) + Animations (2) + Backgrounds (2)
+
+### Agregado
+- **Nueva categoría `Cursor Effects` (`cursor-effects`)** con 5 componentes que siguen al cursor totalmente configurables (`scope="container" | "global"`, `enableOnTouch`, `prefers-reduced-motion`, colores resueltos desde tokens `--ms-*`):
+  - `PixelCursorTrail`: estela de píxeles con formas `square | plus | diamond | heart`, paleta, gravedad y dispersión.
+  - `PixelCursorFollower`: seguidor pixel art (`ring | crosshair | sprite | dot`) con inercia, reacción en hover y `hideNativeCursor` opcional.
+  - `PixelCursorSpotlight`: foco de luz escalonado con tramado Bayer 4×4 (`dither | grid | radial`).
+  - `PixelCursorRipple`: ondas circulares escalonadas al mover o hacer clic (`click | move | both`).
+  - `PixelCursorMagnet`: contenedor magnético con pasos cuantizados pixel art.
+- **2 nuevas `Animations`**: `PixelScrambleText` y `PixelFloat`.
+- **2 nuevos `Backgrounds`**: `PixelGridPattern` (SVG interactivo) y `PixelWaves` (capas parallax en Canvas 2D).
+- **Toggle interactivo en la Home** para activar/desactivar `PixelCursorTrail` global en vivo.
+
 ## [1.1.1] — Auditoría y endurecimiento responsive con contención por defecto
 
 ### Agregado

@@ -22,10 +22,36 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '1.1.1',
+    version: '1.2.0',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Nueva categoría Cursor Effects (5 componentes que siguen al cursor totalmente configurables) + 2 nuevas Animations + 2 nuevos Backgrounds (91 componentes totales en 9 categorías) y toggle interactivo de estela de píxeles en la Home.',
+    highlights: [
+      'Nueva categoría pública Cursor Effects con 5 componentes: PixelCursorTrail (estela de píxeles/corazones/diamantes/cruces), PixelCursorFollower (anillo/crosshair/sprite con inercia y escala en hover), PixelCursorSpotlight (foco Bayer 4×4 dithered), PixelCursorRipple (ondas escalonadas) y PixelCursorMagnet (atracción magnética cuantizada).',
+      'Todos los efectos de cursor admiten scope="container" | "global", desactivación automática en dispositivos táctiles (enableOnTouch opt-in), cursor nativo preservado por defecto (hideNativeCursor opt-in) y respeto a prefers-reduced-motion.',
+      'Nuevos componentes en Animations: PixelScrambleText (decodificación paso a paso) y PixelFloat (flotación escalonada estilo sprite).',
+      'Nuevos componentes en Backgrounds: PixelGridPattern (trama SVG dots/grid/cross/isometric con resplandor interactivo) y PixelWaves (capas de ondas parallax 8-bit en Canvas 2D).',
+      'Toggle opcional en la Home para probar PixelCursorTrail en modo global al instante.',
+    ],
+    newComponents: [
+      { name: 'pixel-cursor-trail', label: 'PixelCursorTrail' },
+      { name: 'pixel-cursor-follower', label: 'PixelCursorFollower' },
+      { name: 'pixel-cursor-spotlight', label: 'PixelCursorSpotlight' },
+      { name: 'pixel-cursor-ripple', label: 'PixelCursorRipple' },
+      { name: 'pixel-cursor-magnet', label: 'PixelCursorMagnet' },
+      { name: 'pixel-scramble-text', label: 'PixelScrambleText' },
+      { name: 'pixel-float', label: 'PixelFloat' },
+      { name: 'pixel-grid-pattern', label: 'PixelGridPattern' },
+      { name: 'pixel-waves', label: 'PixelWaves' },
+    ],
+  },
+  {
+    version: '1.1.1',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Auditoría y endurecimiento responsive integral: contención por defecto para evitar que cualquier contenido se escape de su contenedor al achicar pantalla, con opt-out explícito (.ms-no-fit, data-ms-fit="off" y responsive={false}).',
     highlights: [

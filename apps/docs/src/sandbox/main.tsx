@@ -134,7 +134,11 @@ function scheduleResizeMeasure() {
     // Medimos únicamente el contenido de #sandbox-root (no document.body.scrollHeight)
     // para que el iframe pueda encogerse limpiamente al cerrar popovers/menús.
     const rootRect = rootEl.getBoundingClientRect();
-    let maxBottom = Math.max(240, Math.ceil(rootRect.bottom + 16), Math.ceil(rootEl.scrollHeight + 16));
+    let maxBottom = Math.max(
+      240,
+      Math.ceil(rootRect.bottom + 16),
+      Math.ceil(rootEl.scrollHeight + 16),
+    );
     const floating = document.querySelectorAll<HTMLElement>(FLOATING_SELECTOR);
     for (const el of floating) {
       const rect = el.getBoundingClientRect();
@@ -232,10 +236,7 @@ function renderCompiled(payload: RenderPayload) {
 window.addEventListener('message', (event) => {
   if (event.source !== window.parent) return;
   const data = event.data as
-    | Partial<RenderPayload>
-    | Partial<CssPayload>
-    | { type?: string; channel?: string }
-    | null;
+    Partial<RenderPayload> | Partial<CssPayload> | { type?: string; channel?: string } | null;
   if (!data || typeof data !== 'object' || data.channel !== CHANNEL) return;
   if (data.type === 'ping') {
     postToParent({ type: 'ready' });

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Badge,
@@ -17,6 +18,7 @@ import {
   PixelBackground,
   PixelBarChart,
   PixelCard,
+  PixelCursorTrail,
   PixelIcon,
   PixelShatter,
   PixelWindow,
@@ -39,16 +41,25 @@ const demoBars = [
   { label: 'DataViz', value: countByCategory(['data-viz']), color: 'var(--ms-color-chart-3)' },
   {
     label: 'Creativo',
-    value: countByCategory(['pixel-art', 'backgrounds', 'animations', 'transitions', 'effects']),
+    value: countByCategory([
+      'pixel-art',
+      'backgrounds',
+      'animations',
+      'transitions',
+      'effects',
+      'cursor-effects',
+    ]),
     color: 'var(--ms-color-chart-4)',
   },
 ];
 
 export function HomePage() {
   const navigate = useNavigate();
+  const [trailEnabled, setTrailEnabled] = useState(false);
 
   return (
     <div>
+      {trailEnabled && <PixelCursorTrail scope="global" pixelSize={6} shape="square" />}
       <PixelBackground
         variant="grid"
         animated
@@ -101,6 +112,15 @@ export function HomePage() {
                 onClick={() => navigate('/instalacion')}
               >
                 Instalación y compatibilidad
+              </Button>
+              <Button
+                size="lg"
+                variant={trailEnabled ? 'accent' : 'ghost'}
+                aria-pressed={trailEnabled}
+                leftIcon={<PixelIcon name="sparkles" size={16} />}
+                onClick={() => setTrailEnabled((v) => !v)}
+              >
+                Estela de píxeles: {trailEnabled ? 'ON' : 'OFF'}
               </Button>
             </Flex>
 

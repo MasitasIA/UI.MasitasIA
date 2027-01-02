@@ -1,0 +1,112 @@
+@layer masitas {
+  .ms-cursor-follower {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .ms-cursor-follower--hide-native,
+  .ms-cursor-follower--hide-native * {
+    cursor: none;
+  }
+
+  .ms-cursor-follower__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ms-cursor-follower__indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--ms-cf-size, 24px);
+    height: var(--ms-cf-size, 24px);
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity var(--ms-duration-fast) linear;
+    will-change: transform;
+  }
+
+  .ms-cursor-follower__indicator--global {
+    position: fixed;
+    z-index: var(--ms-z-tooltip);
+  }
+
+  .ms-cursor-follower__indicator--visible {
+    opacity: 1;
+  }
+
+  .ms-cursor-follower__inner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform var(--ms-duration-fast) var(--ms-ease-steps);
+  }
+
+  .ms-cursor-follower__indicator--hover .ms-cursor-follower__inner {
+    transform: scale(var(--ms-cf-hover-scale, 1.35));
+  }
+
+  .ms-cursor-follower__indicator--ring .ms-cursor-follower__inner {
+    border: var(--ms-border-width) solid var(--ms-cf-color, var(--ms-color-primary));
+    box-shadow: var(--ms-px) var(--ms-px) 0 0 var(--ms-color-shadow);
+  }
+
+  .ms-cursor-follower__indicator--dot .ms-cursor-follower__inner {
+    width: 50%;
+    height: 50%;
+    margin: 25%;
+    background-color: var(--ms-cf-color, var(--ms-color-primary));
+    box-shadow: 0 0 0 var(--ms-px) var(--ms-color-border);
+  }
+
+  .ms-cursor-follower__indicator--crosshair .ms-cursor-follower__inner {
+    position: relative;
+  }
+
+  .ms-cursor-follower__indicator--crosshair .ms-cursor-follower__inner::before,
+  .ms-cursor-follower__indicator--crosshair .ms-cursor-follower__inner::after {
+    content: '';
+    position: absolute;
+    background-color: var(--ms-cf-color, var(--ms-color-primary));
+  }
+
+  .ms-cursor-follower__indicator--crosshair .ms-cursor-follower__inner::before {
+    left: calc(50% - var(--ms-px) / 2);
+    top: 0;
+    width: var(--ms-px);
+    height: 100%;
+  }
+
+  .ms-cursor-follower__indicator--crosshair .ms-cursor-follower__inner::after {
+    top: calc(50% - var(--ms-px) / 2);
+    left: 0;
+    height: var(--ms-px);
+    width: 100%;
+  }
+
+  .ms-cursor-follower__indicator--sprite .ms-cursor-follower__inner {
+    background-color: var(--ms-cf-color, var(--ms-color-primary));
+    clip-path: polygon(
+      33% 0%,
+      67% 0%,
+      67% 33%,
+      100% 33%,
+      100% 67%,
+      67% 67%,
+      67% 100%,
+      33% 100%,
+      33% 67%,
+      0% 67%,
+      0% 33%,
+      33% 33%
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-cursor-follower__indicator {
+      display: none;
+    }
+  }
+}

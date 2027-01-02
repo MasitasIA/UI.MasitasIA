@@ -1,0 +1,20 @@
+@layer masitas {
+  .ms-scramble {
+    display: inline-block;
+    font-family: var(--ms-font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-scramble--interactive {
+    cursor: pointer;
+  }
+
+  .ms-scramble__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

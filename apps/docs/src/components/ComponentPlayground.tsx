@@ -260,6 +260,39 @@ function buildExtraProps(
           style: SAMPLE_BOX_STYLE,
         },
       };
+    case 'pixel-cursor-trail':
+    case 'pixel-cursor-follower':
+    case 'pixel-cursor-spotlight':
+    case 'pixel-cursor-ripple':
+    case 'pixel-grid-pattern':
+    case 'pixel-waves':
+      return {
+        extraProps: {
+          style: {
+            width: '100%',
+            minHeight: 160,
+            padding: 20,
+            border: 'var(--ms-border-width) solid var(--ms-color-border)',
+            background:
+              itemName === 'pixel-grid-pattern' || itemName === 'pixel-waves'
+                ? undefined
+                : 'var(--ms-color-surface)',
+            display: 'grid',
+            placeItems: 'center',
+          },
+        },
+        fallbackChildren: (
+          <Button size="sm" variant="outline">
+            Mové el cursor aquí
+          </Button>
+        ),
+      };
+    case 'pixel-cursor-magnet':
+    case 'pixel-float':
+      return {
+        extraProps: {},
+        fallbackChildren: <Button variant="primary">Pasá el cursor</Button>,
+      };
     default:
       return { extraProps: {} };
   }
@@ -379,6 +412,21 @@ function serializeFullDemo(
       preamble =
         '  const frames = [["..###..",".#CCC#.","#CRCRC#",".#CCC#.","..###.."]];\n  const colors = { "#": "var(--ms-color-border)", C: "var(--ms-color-secondary)", R: "var(--ms-color-primary)" };\n';
       extraAttrs = ' frames={frames} colors={colors} label="Masita animada"';
+      break;
+    case 'pixel-cursor-trail':
+    case 'pixel-cursor-follower':
+    case 'pixel-cursor-spotlight':
+    case 'pixel-cursor-ripple':
+    case 'pixel-grid-pattern':
+    case 'pixel-waves':
+      imports.add('Button');
+      extraAttrs = ' style={{ minHeight: 160, padding: 24, display: "grid", placeItems: "center" }}';
+      bodyChildren = '\n      <Button size="sm" variant="outline">Mové el cursor aquí</Button>\n    ';
+      break;
+    case 'pixel-cursor-magnet':
+    case 'pixel-float':
+      imports.add('Button');
+      bodyChildren = '\n      <Button variant="primary">Pasá el cursor</Button>\n    ';
       break;
     default:
       break;

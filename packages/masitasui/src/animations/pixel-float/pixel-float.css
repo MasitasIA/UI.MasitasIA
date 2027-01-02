@@ -1,0 +1,50 @@
+@layer masitas {
+  @keyframes ms-pixel-float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(calc(var(--ms-float-amp, 6px) * -1));
+    }
+  }
+
+  @keyframes ms-pixel-float-x {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(var(--ms-float-amp, 6px));
+    }
+  }
+
+  .ms-float {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .ms-float--y {
+    animation: ms-pixel-float-y var(--ms-float-dur, 1.6s) steps(4, jump-both) infinite;
+  }
+
+  .ms-float--x {
+    animation: ms-pixel-float-x var(--ms-float-dur, 1.6s) steps(4, jump-both) infinite;
+  }
+
+  .ms-float--pause-hover:hover {
+    animation-play-state: paused;
+  }
+
+  .ms-float--disabled {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-float,
+    .ms-float--y,
+    .ms-float--x {
+      animation: none;
+    }
+  }
+}

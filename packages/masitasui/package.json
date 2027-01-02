@@ -1,6 +1,6 @@
 {
   "name": "@masitasia/ui",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Componentes React con identidad pixel art. Instalalos de a uno con el CLI o usalos como paquete npm.",
   "license": "MIT",
   "type": "module",
@@ -272,6 +272,14 @@
       "types": "./dist/backgrounds/pixel-background/pixel-background.d.ts",
       "import": "./dist/backgrounds/pixel-background/pixel-background.js"
     },
+    "./pixel-grid-pattern": {
+      "types": "./dist/backgrounds/pixel-grid-pattern/pixel-grid-pattern.d.ts",
+      "import": "./dist/backgrounds/pixel-grid-pattern/pixel-grid-pattern.js"
+    },
+    "./pixel-waves": {
+      "types": "./dist/backgrounds/pixel-waves/pixel-waves.d.ts",
+      "import": "./dist/backgrounds/pixel-waves/pixel-waves.js"
+    },
     "./starfield": {
       "types": "./dist/backgrounds/starfield/starfield.d.ts",
       "import": "./dist/backgrounds/starfield/starfield.js"
@@ -280,9 +288,17 @@
       "types": "./dist/animations/count-up/count-up.d.ts",
       "import": "./dist/animations/count-up/count-up.js"
     },
+    "./pixel-float": {
+      "types": "./dist/animations/pixel-float/pixel-float.d.ts",
+      "import": "./dist/animations/pixel-float/pixel-float.js"
+    },
     "./pixel-reveal": {
       "types": "./dist/animations/pixel-reveal/pixel-reveal.d.ts",
       "import": "./dist/animations/pixel-reveal/pixel-reveal.js"
+    },
+    "./pixel-scramble-text": {
+      "types": "./dist/animations/pixel-scramble-text/pixel-scramble-text.d.ts",
+      "import": "./dist/animations/pixel-scramble-text/pixel-scramble-text.js"
     },
     "./typewriter": {
       "types": "./dist/animations/typewriter/typewriter.d.ts",
@@ -319,6 +335,26 @@
     "./sparkles": {
       "types": "./dist/effects/sparkles/sparkles.d.ts",
       "import": "./dist/effects/sparkles/sparkles.js"
+    },
+    "./pixel-cursor-follower": {
+      "types": "./dist/cursor-effects/pixel-cursor-follower/pixel-cursor-follower.d.ts",
+      "import": "./dist/cursor-effects/pixel-cursor-follower/pixel-cursor-follower.js"
+    },
+    "./pixel-cursor-magnet": {
+      "types": "./dist/cursor-effects/pixel-cursor-magnet/pixel-cursor-magnet.d.ts",
+      "import": "./dist/cursor-effects/pixel-cursor-magnet/pixel-cursor-magnet.js"
+    },
+    "./pixel-cursor-ripple": {
+      "types": "./dist/cursor-effects/pixel-cursor-ripple/pixel-cursor-ripple.d.ts",
+      "import": "./dist/cursor-effects/pixel-cursor-ripple/pixel-cursor-ripple.js"
+    },
+    "./pixel-cursor-spotlight": {
+      "types": "./dist/cursor-effects/pixel-cursor-spotlight/pixel-cursor-spotlight.d.ts",
+      "import": "./dist/cursor-effects/pixel-cursor-spotlight/pixel-cursor-spotlight.js"
+    },
+    "./pixel-cursor-trail": {
+      "types": "./dist/cursor-effects/pixel-cursor-trail/pixel-cursor-trail.d.ts",
+      "import": "./dist/cursor-effects/pixel-cursor-trail/pixel-cursor-trail.js"
     },
     "./area-chart": {
       "types": "./dist/data-viz/area-chart/area-chart.d.ts",

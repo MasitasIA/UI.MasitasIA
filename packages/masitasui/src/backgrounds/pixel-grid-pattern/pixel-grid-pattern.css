@@ -1,0 +1,44 @@
+@layer masitas {
+  .ms-pgrid-bg {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    background-color: var(--ms-color-bg);
+  }
+
+  .ms-pgrid-bg__svg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ms-pgrid-bg__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity var(--ms-duration-base) linear;
+    background: radial-gradient(
+      180px circle at var(--ms-pgrid-x, 50%) var(--ms-pgrid-y, 50%),
+      color-mix(in oklab, var(--ms-pgrid-glow, var(--ms-color-primary)) 22%, transparent),
+      transparent 72%
+    );
+  }
+
+  .ms-pgrid-bg--active .ms-pgrid-bg__glow {
+    opacity: 1;
+  }
+
+  .ms-pgrid-bg__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-pgrid-bg__glow {
+      display: none;
+    }
+  }
+}

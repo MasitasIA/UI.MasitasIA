@@ -1,0 +1,26 @@
+@layer masitas {
+  .ms-cursor-spotlight {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .ms-cursor-spotlight__canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    image-rendering: pixelated;
+  }
+
+  .ms-cursor-spotlight__canvas--global {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ms-z-tooltip);
+  }
+
+  .ms-cursor-spotlight__content {
+    position: relative;
+    z-index: 2;
+  }
+}

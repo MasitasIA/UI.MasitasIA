@@ -27,6 +27,7 @@ const CATEGORIES = [
   'animations',
   'transitions',
   'effects',
+  'cursor-effects',
   'data-viz',
 ] as const;
 
@@ -104,7 +105,7 @@ describe('v0.8.0 — Gran Auditoría Integral (guardias de los 78 componentes)',
       }
     }
 
-    expect(componentCount).toBe(82);
+    expect(componentCount).toBe(91);
     expect(missingDocs).toEqual([]);
   });
 

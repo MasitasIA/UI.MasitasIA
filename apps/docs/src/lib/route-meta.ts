@@ -36,7 +36,7 @@ export function getStaticRoutesMeta(componentCount: number, version: string): St
     {
       path: '/componentes',
       title: `Catálogo de ${componentCount} componentes — MasitasUI`,
-      description: `Explorá los ${componentCount} componentes de MasitasUI en 8 categorías: Core UI, Layouts, Pixel Art, Fondos, Animaciones, Transiciones, Efectos y Data Viz.`,
+      description: `Explorá los ${componentCount} componentes de MasitasUI en 9 categorías: Core UI, Layouts, Pixel Art, Backgrounds, Animations, Transitions, Effects, Cursor Effects y Data Viz.`,
     },
     {
       path: '/ejemplos',

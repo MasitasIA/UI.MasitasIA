@@ -219,4 +219,21 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
       await context.close();
     }
   });
+
+  test('v1.2.0: categoría Cursor Effects, ficha PixelCursorTrail y toggle de estela en Home', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const trailToggle = page.getByRole('button', { name: /Estela de píxeles: OFF/i });
+    await expect(trailToggle).toBeVisible();
+    await trailToggle.click();
+    await expect(page.getByRole('button', { name: /Estela de píxeles: ON/i })).toBeVisible();
+    await expect(page.locator('.ms-cursor-trail__canvas--global')).toBeVisible();
+
+    await page.goto('/componentes?cat=cursor-effects');
+    await expect(page.getByRole('heading', { name: /Catálogo de Componentes \(5\)/i })).toBeVisible();
+
+    await page.goto('/componentes/pixel-cursor-trail');
+    await expect(page.getByRole('heading', { name: 'PixelCursorTrail' })).toBeVisible();
+  });
 });

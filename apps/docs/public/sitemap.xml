@@ -336,6 +336,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-grid-pattern</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-waves</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ui.masitasia.com.ar/componentes/starfield</loc>
     <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
@@ -346,7 +356,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-float</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ui.masitasia.com.ar/componentes/pixel-reveal</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-scramble-text</loc>
     <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
@@ -392,6 +412,31 @@
   </url>
   <url>
     <loc>https://ui.masitasia.com.ar/componentes/sparkles</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-cursor-follower</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-cursor-magnet</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-cursor-ripple</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-cursor-spotlight</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-cursor-trail</loc>
     <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>

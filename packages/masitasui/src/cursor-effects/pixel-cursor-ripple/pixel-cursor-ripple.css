@@ -1,0 +1,26 @@
+@layer masitas {
+  .ms-cursor-ripple {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .ms-cursor-ripple__canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    image-rendering: pixelated;
+  }
+
+  .ms-cursor-ripple__canvas--global {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ms-z-tooltip);
+  }
+
+  .ms-cursor-ripple__content {
+    position: relative;
+    z-index: 1;
+  }
+}
