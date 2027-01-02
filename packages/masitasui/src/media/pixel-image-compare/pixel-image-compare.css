@@ -1,0 +1,85 @@
+@layer masitas {
+  .ms-img-compare {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface-sunken);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-img-compare__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  .ms-img-compare__img--pixelated {
+    image-rendering: pixelated;
+  }
+
+  .ms-img-compare__before-wrap {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--ms-cmp-pos, 50%)) 0 0);
+    pointer-events: none;
+  }
+
+  .ms-img-compare__tag {
+    position: absolute;
+    top: var(--ms-space-2);
+    padding: 2px 8px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-display);
+    font-size: 10px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .ms-img-compare__tag--left {
+    left: var(--ms-space-2);
+  }
+
+  .ms-img-compare__tag--right {
+    right: var(--ms-space-2);
+  }
+
+  .ms-img-compare__divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--ms-cmp-pos, 50%);
+    width: var(--ms-border-width);
+    transform: translateX(-50%);
+    background-color: var(--ms-color-border);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ms-img-compare__divider:focus-visible .ms-img-compare__handle {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-img-compare__handle {
+    padding: 4px 8px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-primary);
+    color: var(--ms-color-primary-contrast);
+    box-shadow: var(--ms-shadow-sm);
+    font-family: var(--ms-font-display);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}

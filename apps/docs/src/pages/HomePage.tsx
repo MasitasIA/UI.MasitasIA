@@ -48,6 +48,7 @@ const demoBars = [
       'transitions',
       'effects',
       'cursor-effects',
+      'media',
     ]),
     color: 'var(--ms-color-chart-4)',
   },

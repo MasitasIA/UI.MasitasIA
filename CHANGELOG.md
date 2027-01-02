@@ -2,6 +2,18 @@
 
 Todas las modificaciones relevantes de **MasitasUI** siguen [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] — Nueva categoría Media & Content (6) y Sidebar colapsable
+
+### Agregado
+- **Nueva categoría `Media & Content` (`media`)** con 6 componentes (97 componentes totales en 10 categorías):
+  - `PixelImage`: imágenes responsive con `aspectRatio` (cero CLS), `priority` LCP, `pixelated`, fallback automático, `caption` y lightbox `<dialog>`.
+  - `PixelImageCompare`: comparador Antes / Después con puntero y teclado (`role="slider"`).
+  - `PixelGallery`: galería responsive con lightbox nativo navegable por flechas y Escape.
+  - `PixelVideoPlayer`: reproductor HTML5 `<video>` con barra pixel art (play/pausa, progreso, silencio, velocidad 0.5x–2x, pantalla completa) o controles nativos.
+  - `PixelMediaCard`: tarjeta multimedia vertical/horizontal responsive.
+  - `PixelProse`: contenedor tipográfico editorial Silkscreen + Quicksand para artículos y blogs.
+- **Sidebar colapsable por defecto**: las categorías de componentes en la documentación arrancan colapsadas con contador y se expanden al hacer clic o automáticamente al filtrar.
+
 ## [1.2.0] — Nueva categoría Cursor Effects (5) + Animations (2) + Backgrounds (2)
 
 ### Agregado

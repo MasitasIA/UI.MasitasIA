@@ -1,0 +1,107 @@
+@layer masitas {
+  .ms-pvideo {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    box-shadow: var(--ms-shadow-sm);
+  }
+
+  .ms-pvideo__stage {
+    position: relative;
+    width: 100%;
+    background-color: #140b08;
+    overflow: hidden;
+  }
+
+  .ms-pvideo__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+  }
+
+  .ms-pvideo__placeholder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ms-space-2);
+    color: var(--ms-color-text-inverse);
+    padding: var(--ms-space-4);
+    text-align: center;
+  }
+
+  .ms-pvideo__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+  }
+
+  .ms-pvideo__placeholder-label {
+    position: relative;
+    z-index: 1;
+    padding: 4px 10px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+  }
+
+  .ms-pvideo__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-2);
+    padding: var(--ms-space-2) var(--ms-space-3);
+    border-top: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-bg-subtle);
+  }
+
+  .ms-pvideo__btn {
+    padding: 4px 8px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    font-family: var(--ms-font-display);
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ms-pvideo__btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ms-pvideo__btn:focus-visible,
+  .ms-pvideo__seek:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-pvideo__seek {
+    flex: 1 1 120px;
+    min-width: 80px;
+    accent-color: var(--ms-color-primary);
+    cursor: pointer;
+  }
+
+  .ms-pvideo__time {
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+    color: var(--ms-color-text-muted);
+    white-space: nowrap;
+  }
+}

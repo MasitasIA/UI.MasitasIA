@@ -13,6 +13,7 @@ export const CATEGORIES = [
   'transitions',
   'effects',
   'cursor-effects',
+  'media',
   'data-viz',
 ] as const;
 
@@ -27,6 +28,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   transitions: 'Transitions',
   effects: 'Effects',
   'cursor-effects': 'Cursor Effects',
+  media: 'Media & Content',
   'data-viz': 'Data Visualization',
 };
 

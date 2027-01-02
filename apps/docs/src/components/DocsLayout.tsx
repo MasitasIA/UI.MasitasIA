@@ -32,6 +32,11 @@ export function DocsLayout() {
   const [filter, setFilter] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [openCategories, setOpenCategories] = useState<Record<string, boolean>>({});
+
+  const toggleCategory = (cat: string) => {
+    setOpenCategories((prev) => ({ ...prev, [cat]: !prev[cat] }));
+  };
 
   const cycleCorners = () => {
     const order = ['sharp', 'pixel', 'pixel-lg', 'pixel-xl', 'pill'] as const;
@@ -229,27 +234,51 @@ export function DocsLayout() {
           Sin coincidencias para &ldquo;{filter}&rdquo;.
         </div>
       ) : (
-        grouped.map((group) => (
-          <SidebarSection key={group.category} title={group.label}>
-            {group.items.map((item) => (
-              <SidebarItem
-                key={item.name}
-                active={location.pathname === `/componentes/${item.name}`}
-                badge={
-                  <span
-                    className={`docs-sidebar-ver${item.lastModifiedVersion === CATALOG_VERSION ? ' docs-sidebar-ver--current' : ''}`}
-                    title={`Última modificación en v${item.lastModifiedVersion}`}
-                  >
-                    v{item.lastModifiedVersion}
+        <div className="docs-sidebar-cats">
+          {grouped.map((group) => {
+            const isSearching = filter.trim().length > 0;
+            const isOpen = isSearching || Boolean(openCategories[group.category]);
+            const listId = `${idPrefix}-cat-${group.category}`;
+            return (
+              <div key={group.category} className="docs-sidebar-cat">
+                <button
+                  type="button"
+                  className="docs-sidebar-cat__btn"
+                  aria-expanded={isOpen}
+                  aria-controls={listId}
+                  onClick={() => toggleCategory(group.category)}
+                >
+                  <span className="docs-sidebar-cat__label">{group.label}</span>
+                  <span className="docs-sidebar-cat__meta">
+                    <span className="docs-sidebar-cat__count">{group.items.length}</span>
+                    <PixelIcon name={isOpen ? 'chevron-down' : 'chevron-right'} size={12} />
                   </span>
-                }
-                onClick={() => goTo(`/componentes/${item.name}`)}
-              >
-                {item.title}
-              </SidebarItem>
-            ))}
-          </SidebarSection>
-        ))
+                </button>
+                {isOpen && (
+                  <div id={listId} className="docs-sidebar-cat__list">
+                    {group.items.map((item) => (
+                      <SidebarItem
+                        key={item.name}
+                        active={location.pathname === `/componentes/${item.name}`}
+                        badge={
+                          <span
+                            className={`docs-sidebar-ver${item.lastModifiedVersion === CATALOG_VERSION ? ' docs-sidebar-ver--current' : ''}`}
+                            title={`Última modificación en v${item.lastModifiedVersion}`}
+                          >
+                            v{item.lastModifiedVersion}
+                          </span>
+                        }
+                        onClick={() => goTo(`/componentes/${item.name}`)}
+                      >
+                        {item.title}
+                      </SidebarItem>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       )}
     </Sidebar>
   );

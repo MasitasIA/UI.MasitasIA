@@ -441,6 +441,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-gallery</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-image</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-image-compare</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-media-card</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-prose</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/pixel-video-player</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ui.masitasia.com.ar/componentes/area-chart</loc>
     <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>

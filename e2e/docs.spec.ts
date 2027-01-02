@@ -236,4 +236,26 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
     await page.goto('/componentes/pixel-cursor-trail');
     await expect(page.getByRole('heading', { name: 'PixelCursorTrail' })).toBeVisible();
   });
+
+  test('v1.3.0: categoría Media & Content (6) y categorías colapsadas por defecto en sidebar', async ({
+    page,
+  }) => {
+    await page.goto('/componentes?cat=media');
+    await expect(page.getByRole('heading', { name: /Catálogo de Componentes \(6\)/i })).toBeVisible();
+
+    // Las categorías del sidebar arrancan colapsadas por defecto
+    const mediaToggle = page.locator('.docs-sidebar-wrap .docs-sidebar-cat__btn', {
+      hasText: 'Media & Content',
+    });
+    await expect(mediaToggle).toHaveAttribute('aria-expanded', 'false');
+    await mediaToggle.click();
+    await expect(mediaToggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(
+      page.locator('.docs-sidebar-wrap .docs-sidebar-cat__list').getByText('PixelImageCompare'),
+    ).toBeVisible();
+
+    await page.goto('/componentes/pixel-image-compare');
+    await expect(page.getByRole('heading', { name: 'PixelImageCompare' })).toBeVisible();
+    await expect(page.getByRole('slider', { name: /Comparador antes y después/i }).first()).toBeVisible();
+  });
 });

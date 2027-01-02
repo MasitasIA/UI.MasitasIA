@@ -22,10 +22,34 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '1.2.0',
+    version: '1.3.0',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Nueva categoría Media & Content (6 componentes para imágenes, video y contenido editorial — 97 componentes totales en 10 categorías) y categorías del sidebar colapsadas por defecto para ahorrar espacio.',
+    highlights: [
+      'PixelImage: contenedor responsive con aspect-ratio fijo (cero CLS), soporte LCP priority (fetchPriority="high" + loading="eager"), modo pixelated, fallback automático, caption y lightbox nativo <dialog>.',
+      'PixelImageCompare: comparador interactivo Antes / Después deslizable por puntero y teclado accesible (role="slider").',
+      'PixelGallery: galería responsive con lightbox nativo navegable con ArrowLeft, ArrowRight y Escape.',
+      'PixelVideoPlayer: reproductor HTML5 <video> con controles pixel art (play/pausa, progreso, silencio, velocidad 0.5x–2x, pantalla completa) o controles nativos.',
+      'PixelMediaCard y PixelProse: tarjeta multimedia vertical/horizontal y contenedor tipográfico editorial Silkscreen + Quicksand.',
+      'Sidebar de documentación optimizado: todas las categorías de componentes arrancan colapsadas por defecto con contador y se despliegan al hacer clic o al filtrar.',
+    ],
+    newComponents: [
+      { name: 'pixel-image', label: 'PixelImage' },
+      { name: 'pixel-image-compare', label: 'PixelImageCompare' },
+      { name: 'pixel-gallery', label: 'PixelGallery' },
+      { name: 'pixel-video-player', label: 'PixelVideoPlayer' },
+      { name: 'pixel-media-card', label: 'PixelMediaCard' },
+      { name: 'pixel-prose', label: 'PixelProse' },
+    ],
+  },
+  {
+    version: '1.2.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Nueva categoría Cursor Effects (5 componentes que siguen al cursor totalmente configurables) + 2 nuevas Animations + 2 nuevos Backgrounds (91 componentes totales en 9 categorías) y toggle interactivo de estela de píxeles en la Home.',
     highlights: [

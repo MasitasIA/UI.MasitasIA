@@ -70,6 +70,24 @@ const SAMPLE_SPRITE_COLORS = {
   R: 'var(--ms-color-primary)',
 };
 
+const SAMPLE_MEDIA_DAY =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" shape-rendering="crispEdges"><rect width="160" height="90" fill="#84a5ff"/><rect y="56" width="160" height="34" fill="#2dbe8c"/><rect x="118" y="14" width="18" height="18" fill="#ffd93f"/><rect x="42" y="34" width="44" height="22" fill="#e83a5c"/></svg>',
+  );
+
+const SAMPLE_MEDIA_NIGHT =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" shape-rendering="crispEdges"><rect width="160" height="90" fill="#10193b"/><rect y="56" width="160" height="34" fill="#0c4433"/><rect x="118" y="14" width="16" height="16" fill="#fff3b8"/><rect x="42" y="34" width="44" height="22" fill="#78172d"/></svg>',
+  );
+
+const SAMPLE_GALLERY_ITEMS = [
+  { id: 'g1', src: SAMPLE_MEDIA_DAY, alt: 'Escena día', caption: 'Escena día pixel art' },
+  { id: 'g2', src: SAMPLE_MEDIA_NIGHT, alt: 'Escena noche', caption: 'Escena noche pixel art' },
+  { id: 'g3', src: SAMPLE_MEDIA_DAY, alt: 'Escena extra', caption: 'Vista panorámica' },
+];
+
 const SAMPLE_BOX_STYLE = {
   padding: '8px 12px',
   border: 'var(--ms-border-width) solid var(--ms-color-border)',
@@ -293,6 +311,65 @@ function buildExtraProps(
         extraProps: {},
         fallbackChildren: <Button variant="primary">Pasá el cursor</Button>,
       };
+    case 'pixel-image':
+      return {
+        extraProps: {
+          src: SAMPLE_MEDIA_DAY,
+          alt: 'Escena pixel art de muestra',
+          caption: 'Vista previa de PixelImage',
+          style: { maxWidth: 360 },
+        },
+      };
+    case 'pixel-image-compare':
+      return {
+        extraProps: {
+          beforeSrc: SAMPLE_MEDIA_DAY,
+          afterSrc: SAMPLE_MEDIA_NIGHT,
+          style: { maxWidth: 380 },
+        },
+      };
+    case 'pixel-gallery':
+      return {
+        extraProps: {
+          items: SAMPLE_GALLERY_ITEMS,
+          columns: Number(values.columns ?? 3) as 2 | 3 | 4,
+        },
+      };
+    case 'pixel-video-player':
+      return {
+        extraProps: {
+          poster: SAMPLE_MEDIA_NIGHT,
+          style: { maxWidth: 400 },
+        },
+      };
+    case 'pixel-media-card':
+      return {
+        extraProps: {
+          media: (
+            <img
+              src={SAMPLE_MEDIA_DAY}
+              alt="Ilustración"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', imageRendering: 'pixelated' }}
+            />
+          ),
+          meta: 'MasitasIA · 5 min',
+          actions: <Button size="sm">Abrir</Button>,
+        },
+      };
+    case 'pixel-prose':
+      return {
+        extraProps: {},
+        fallbackChildren: (
+          <>
+            <h3>Artículo de prueba</h3>
+            <p>
+              Texto editorial con <strong>Quicksand</strong>, encabezados <code>Silkscreen</code> y
+              medida controlada.
+            </p>
+            <blockquote>Cita destacada con borde pixel art.</blockquote>
+          </>
+        ),
+      };
     default:
       return { extraProps: {} };
   }
@@ -427,6 +504,22 @@ function serializeFullDemo(
     case 'pixel-float':
       imports.add('Button');
       bodyChildren = '\n      <Button variant="primary">Pasá el cursor</Button>\n    ';
+      break;
+    case 'pixel-image':
+      extraAttrs = ' src="/Logo.png" alt="Logo MasitasUI" caption="Ejemplo PixelImage"';
+      break;
+    case 'pixel-image-compare':
+      extraAttrs = ' beforeSrc="/Logo.png" afterSrc="/Logo.png"';
+      break;
+    case 'pixel-gallery':
+      extraAttrs = ' items={[{ id: "1", src: "/Logo.png", alt: "Imagen 1" }, { id: "2", src: "/Logo.png", alt: "Imagen 2" }]}';
+      break;
+    case 'pixel-media-card':
+      imports.add('Button');
+      extraAttrs = ' media={<img src="/Logo.png" alt="Portada" style={{ width: "100%", display: "block" }} />} actions={<Button size="sm">Leer</Button>}';
+      break;
+    case 'pixel-prose':
+      bodyChildren = '\n      <h2>Título editorial</h2>\n      <p>Contenido con Quicksand y Silkscreen.</p>\n    ';
       break;
     default:
       break;

@@ -9,7 +9,7 @@ Biblioteca de componentes React y Next.js en **TypeScript** con identidad **pixe
 Web y documentación interactiva: https://ui.masitasia.com.ar/
 
 <!-- AUTO-CATALOG-SUMMARY:START -->
-- **91 componentes** en 9 categorías: *Core UI (39), Layouts (7), Pixel Art (10), Backgrounds (5), Animations (5), Transitions (4), Effects (4), Cursor Effects (5) y Data Visualization (12)*.
+- **97 componentes** en 10 categorías: *Core UI (39), Layouts (7), Pixel Art (10), Backgrounds (5), Animations (5), Transitions (4), Effects (4), Cursor Effects (5), Media & Content (6) y Data Visualization (12)*.
 <!-- AUTO-CATALOG-SUMMARY:END -->
 - **Distribución dual desde una única fuente**:
   1. **CLI + Registry (principal)**: instalá componentes de a uno dentro de tu proyecto (TSX o JSX) y editá libremente su código.
@@ -63,6 +63,7 @@ import { Button, PixelCard, AreaChart, Starfield } from '@masitasia/ui';
 | **Transitions** | 4 | `PixelDissolve`, `PixelGlitchTransition`, `PixelShatter`, `PixelWipe` |
 | **Effects** | 4 | `ClickParticles`, `CRTScanlines`, `GlitchText`, `Sparkles` |
 | **Cursor Effects** | 5 | `PixelCursorFollower`, `PixelCursorMagnet`, `PixelCursorRipple`, `PixelCursorSpotlight`, `PixelCursorTrail` |
+| **Media & Content** | 6 | `PixelGallery`, `PixelImage`, `PixelImageCompare`, `PixelMediaCard`, `PixelProse`, `PixelVideoPlayer` |
 | **Data Visualization** | 12 | `AreaChart`, `ChartsContainer`, `DataTable`, `DonutChart`, `FunnelChart`, `GaugeChart`, `HeatmapGrid`, `PieChart`, `Progress`, `RadarChart`, `StatCard`, `Table` |
 <!-- AUTO-CATALOG-TABLE:END -->
 

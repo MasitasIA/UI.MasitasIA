@@ -92,6 +92,12 @@ export { PixelCursorMagnet, type PixelCursorMagnetProps } from './cursor-effects
 export { PixelCursorRipple, type CursorRippleTrigger, type PixelCursorRippleProps } from './cursor-effects/pixel-cursor-ripple/pixel-cursor-ripple';
 export { PixelCursorSpotlight, type CursorSpotlightPattern, type PixelCursorSpotlightProps } from './cursor-effects/pixel-cursor-spotlight/pixel-cursor-spotlight';
 export { PixelCursorTrail, type CursorEffectScope, type PixelTrailShape, type PixelCursorTrailProps } from './cursor-effects/pixel-cursor-trail/pixel-cursor-trail';
+export { PixelGallery, type PixelGalleryItem, type PixelGalleryProps } from './media/pixel-gallery/pixel-gallery';
+export { PixelImage, type PixelImageProps } from './media/pixel-image/pixel-image';
+export { PixelImageCompare, type PixelImageCompareProps } from './media/pixel-image-compare/pixel-image-compare';
+export { PixelMediaCard, type PixelMediaCardProps } from './media/pixel-media-card/pixel-media-card';
+export { PixelProse, type PixelProseProps } from './media/pixel-prose/pixel-prose';
+export { PixelVideoPlayer, type PixelVideoPlayerProps } from './media/pixel-video-player/pixel-video-player';
 export { AreaChart, type AreaChartSeries, type AreaChartPointInfo, type AreaChartProps } from './data-viz/area-chart/area-chart';
 export { ChartsContainer, PixelBarChart, PixelLineChart, PixelSparkline, type ChartLegendItem, type ChartsContainerProps, type ChartDatum, type PixelBarChartProps, type PixelLineChartProps } from './data-viz/charts-container/charts-container';
 export { DataTable, type DataTableColumn, type DataTableProps } from './data-viz/data-table/data-table';
