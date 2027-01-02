@@ -113,7 +113,7 @@ export function CatalogPage() {
           tone="info"
           icon={<PixelIcon name="search" size={24} />}
           title="Sin resultados en el catálogo"
-          description={`No encontramos componentes que coincidan con "${query}".`}
+          description={`No hay componentes que coincidan con "${query}".`}
           action={
             <Button size="sm" onClick={() => updateParams('all', '')}>
               Limpiar filtros
@@ -123,7 +123,12 @@ export function CatalogPage() {
       ) : (
         <div className="docs-catalog-grid">
           {filtered.map((item) => (
-            <Card key={item.name} interactive>
+            <Card
+              key={item.name}
+              interactive
+              onClick={() => navigate(`/componentes/${item.name}`)}
+              style={{ cursor: 'pointer' }}
+            >
               <CardHeader
                 title={item.title}
                 subtitle={`${masitasConfig.cliCommand} add ${item.name}`}
@@ -135,14 +140,20 @@ export function CatalogPage() {
                   size="sm"
                   variant="ghost"
                   leftIcon={<PixelIcon name="copy" size={13} />}
-                  onClick={() => copyCli(item.name)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    copyCli(item.name);
+                  }}
                 >
                   CLI
                 </Button>
                 <Button
                   size="sm"
                   rightIcon={<PixelIcon name="arrow-right" size={13} />}
-                  onClick={() => navigate(`/componentes/${item.name}`)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate(`/componentes/${item.name}`);
+                  }}
                 >
                   Ver ficha
                 </Button>

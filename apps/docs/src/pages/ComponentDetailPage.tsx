@@ -94,7 +94,8 @@ export function ComponentDetailPage() {
   const { name = '' } = useParams();
   const navigate = useNavigate();
   const [sourceLang, setSourceLang] = useState<'ts' | 'js'>('ts');
-  const [liveSeed, setLiveSeed] = useState<{ key: number; code: string | null }>({
+  const [liveSeed, setLiveSeed] = useState<{ itemName: string; key: number; code: string | null }>({
+    itemName: '',
     key: 0,
     code: null,
   });
@@ -115,8 +116,8 @@ export function ComponentDetailPage() {
 
   useEffect(() => {
     if (!item) return;
-    let active = true;
-    fetch(`${import.meta.env.BASE_URL}r/v1/${item.name}.json`)
+    const controller = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}r/v1/${item.name}.json`, { signal: controller.signal })
       .then(async (res) => {
         if (!res.ok) {
           throw new Error(`No se pudo descargar el manifiesto (HTTP ${res.status}).`);
@@ -124,7 +125,7 @@ export function ComponentDetailPage() {
         return (await res.json()) as { files?: DocsFileEntry[] };
       })
       .then((manifest) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         if (manifest?.files && manifest.files.length > 0) {
           setSourceState({ item: item.name, status: 'ready', files: manifest.files, error: null });
         } else {
@@ -137,20 +138,19 @@ export function ComponentDetailPage() {
         }
       })
       .catch((err) => {
-        if (active) {
-          setSourceState({
-            item: item.name,
-            status: 'error',
-            files: [],
-            error:
-              err instanceof Error
-                ? err.message
-                : 'No se pudo cargar el código fuente del registry.',
-          });
-        }
+        if (controller.signal.aborted) return;
+        setSourceState({
+          item: item.name,
+          status: 'error',
+          files: [],
+          error:
+            err instanceof Error
+              ? err.message
+              : 'No se pudo cargar el código fuente del registry.',
+        });
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [item, sourceRetry]);
 
@@ -175,6 +175,17 @@ export function ComponentDetailPage() {
   const activeFiles = isCurrentSource ? sourceState.files : [];
   const sourceError = isCurrentSource && sourceState.status === 'error' ? sourceState.error : null;
 
+  const tocLinks = [
+    { href: '#instalacion', label: 'Instalación' },
+    { href: '#editor-en-vivo', label: 'Editor & Responsive' },
+    { href: '#playground-comparador', label: 'Playground & Comparador' },
+    ...(item.examples.length > 0 ? [{ href: '#ejemplos', label: 'Ejemplos' }] : []),
+    { href: '#codigo-fuente', label: 'Código fuente' },
+    { href: '#api', label: 'API & Eventos' },
+    ...(item.cssVars.length > 0 ? [{ href: '#variables-css', label: 'Variables CSS' }] : []),
+    ...(item.a11y.length > 0 ? [{ href: '#accesibilidad', label: 'Accesibilidad' }] : []),
+  ];
+
   return (
     <Stack key={item.name} gap={6}>
       <Breadcrumb>
@@ -191,13 +202,23 @@ export function ComponentDetailPage() {
         <Flex gap={2} align="center" wrap="wrap">
           <Badge tone="primary">{CATEGORY_LABELS[item.category]}</Badge>
           <Badge tone="neutral">{item.name}</Badge>
+          {item.dependencies.length === 0 && <Badge tone="success">0 deps npm</Badge>}
         </Flex>
         <h1 className="docs-h1">{item.title}</h1>
         <p className="docs-lead">{item.description}</p>
       </Stack>
 
+      {/* Índice rápido de la ficha */}
+      <nav aria-label="Contenido de esta ficha" className="docs-toc">
+        {tocLinks.map((lnk) => (
+          <a key={lnk.href} href={lnk.href} className="docs-toc__link">
+            {lnk.label}
+          </a>
+        ))}
+      </nav>
+
       {/* 1. Instalación */}
-      <Stack gap={2}>
+      <Stack gap={2} id="instalacion">
         <h2 className="docs-h2">Instalación</h2>
         <Tabs defaultValue="cli">
           <TabList aria-label="Método de instalación">
@@ -216,36 +237,35 @@ export function ComponentDetailPage() {
         </Tabs>
       </Stack>
 
-      {/* 2. Editor en tiempo real (TSX + CSS) */}
+      {/* 2. Editor en tiempo real (TSX + CSS + Responsive Preview) */}
       <Stack gap={2} id="editor-en-vivo">
-        <h2 className="docs-h2">Editor en tiempo real (TSX + CSS)</h2>
+        <h2 className="docs-h2">Editor en tiempo real y Responsive Preview</h2>
         <p style={{ margin: 0, fontSize: 14, color: 'var(--ms-color-text-muted)' }}>
-          Modificá props, contenido, hooks de React o variables CSS y mirá el resultado al instante.
+          Modificá props, hooks de React o variables CSS y probá el componente en móvil, tablet,
+          escritorio o un ancho personalizado sin salir de la ficha.
         </p>
         <LiveEditor
-          key={`${item.name}-${liveSeed.key}`}
+          key={item.name}
           item={item}
-          initialOverride={liveSeed.code}
+          externalSeed={liveSeed.itemName === item.name ? liveSeed : undefined}
         />
       </Stack>
 
-      {/* 3. Controles rápidos de propiedades */}
-      {item.playground && (
-        <Stack gap={2}>
-          <h2 className="docs-h2">Controles rápidos de propiedades</h2>
-          <ComponentPlayground
-            item={item}
-            onSendToEditor={(generated) => {
-              setLiveSeed((prev) => ({ key: prev.key + 1, code: generated }));
-              document.getElementById('editor-en-vivo')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-          />
-        </Stack>
-      )}
+      {/* 3. Playground interactivo + Comparador visual 2D */}
+      <Stack gap={2} id="playground-comparador">
+        <h2 className="docs-h2">Playground interactivo y comparador de variantes</h2>
+        <ComponentPlayground
+          item={item}
+          onSendToEditor={(generated) => {
+            setLiveSeed((prev) => ({ itemName: item.name, key: prev.key + 1, code: generated }));
+            document.getElementById('editor-en-vivo')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
+      </Stack>
 
       {/* 4. Demostraciones y ejemplos */}
       {item.examples.length > 0 && (
-        <Stack gap={4}>
+        <Stack gap={4} id="ejemplos">
           <h2 className="docs-h2">Demostraciones y ejemplos</h2>
           {item.examples.map((ex) => (
             <Stack key={ex.name} gap={2}>
@@ -269,7 +289,7 @@ export function ComponentDetailPage() {
       )}
 
       {/* 5. Código fuente completo del Registry (cargado bajo demanda) */}
-      <Stack gap={2}>
+      <Stack gap={2} id="codigo-fuente">
         <Flex align="center" justify="between" wrap="wrap" gap={2}>
           <h2 className="docs-h2" style={{ margin: 0 }}>
             Código fuente completo
@@ -277,10 +297,11 @@ export function ComponentDetailPage() {
               ? ` (${activeFiles.length} archivo${activeFiles.length > 1 ? 's' : ''})`
               : ''}
           </h2>
-          <Flex gap={1}>
+          <Flex gap={1} role="group" aria-label="Lenguaje del código fuente">
             <Button
               size="sm"
               variant={sourceLang === 'ts' ? 'primary' : 'outline'}
+              aria-pressed={sourceLang === 'ts'}
               onClick={() => setSourceLang('ts')}
             >
               TypeScript
@@ -288,6 +309,7 @@ export function ComponentDetailPage() {
             <Button
               size="sm"
               variant={sourceLang === 'js' ? 'primary' : 'outline'}
+              aria-pressed={sourceLang === 'js'}
               onClick={() => setSourceLang('js')}
             >
               JavaScript
@@ -370,53 +392,105 @@ export function ComponentDetailPage() {
         </Flex>
       </Stack>
 
-      {/* 7. Referencia de API */}
-      <Stack gap={4}>
-        <h2 className="docs-h2">Referencia de API (Props)</h2>
-        {item.api.map((compApi) => (
-          <Stack key={compApi.name} gap={2}>
-            <Flex gap={2} align="center">
-              <strong style={{ fontFamily: 'var(--ms-font-display)', fontSize: 14 }}>
-                &lt;{compApi.name}&gt;
-              </strong>
-              {compApi.extends && <Badge tone="neutral">extiende &lt;{compApi.extends}&gt;</Badge>}
-            </Flex>
-            <Table caption={`Propiedades de ${compApi.name}`} hideCaption striped compact>
-              <TableHead>
-                <TableRow>
-                  <TableHeaderCell>Prop</TableHeaderCell>
-                  <TableHeaderCell>Tipo</TableHeaderCell>
-                  <TableHeaderCell>Por defecto</TableHeaderCell>
-                  <TableHeaderCell>Descripción</TableHeaderCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {compApi.props.map((prop) => (
-                  <TableRow key={prop.name}>
-                    <TableCell>
-                      <code>
-                        {prop.name}
-                        {prop.required ? '*' : ''}
-                      </code>
-                    </TableCell>
-                    <TableCell>
-                      <code>{prop.type}</code>
-                    </TableCell>
-                    <TableCell>
-                      <code>{prop.default ?? '—'}</code>
-                    </TableCell>
-                    <TableCell>{prop.description}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Stack>
-        ))}
+      {/* 7. Referencia de API (Propiedades + Eventos y callbacks) */}
+      <Stack gap={4} id="api">
+        <h2 className="docs-h2">Referencia de API (Props y Eventos)</h2>
+        {item.api.map((compApi) => {
+          const regularProps = compApi.props.filter((p) => !/^on[A-Z]/.test(p.name));
+          const eventProps = compApi.props.filter((p) => /^on[A-Z]/.test(p.name));
+
+          return (
+            <Stack key={compApi.name} gap={2}>
+              <Flex gap={2} align="center" wrap="wrap">
+                <strong style={{ fontFamily: 'var(--ms-font-display)', fontSize: 14 }}>
+                  &lt;{compApi.name}&gt;
+                </strong>
+                {compApi.extends && <Badge tone="neutral">extiende &lt;{compApi.extends}&gt;</Badge>}
+                {eventProps.length > 0 && (
+                  <Badge tone="info">
+                    {eventProps.length} evento{eventProps.length > 1 ? 's' : ''}
+                  </Badge>
+                )}
+              </Flex>
+
+              {regularProps.length > 0 && (
+                <Table caption={`Propiedades de ${compApi.name}`} hideCaption striped compact>
+                  <TableHead>
+                    <TableRow>
+                      <TableHeaderCell>Prop</TableHeaderCell>
+                      <TableHeaderCell>Tipo</TableHeaderCell>
+                      <TableHeaderCell>Por defecto</TableHeaderCell>
+                      <TableHeaderCell>Descripción</TableHeaderCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {regularProps.map((prop) => (
+                      <TableRow key={prop.name}>
+                        <TableCell>
+                          <code>
+                            {prop.name}
+                            {prop.required ? '*' : ''}
+                          </code>
+                        </TableCell>
+                        <TableCell>
+                          <code>{prop.type}</code>
+                        </TableCell>
+                        <TableCell>
+                          <code>{prop.default ?? '—'}</code>
+                        </TableCell>
+                        <TableCell>{prop.description}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              )}
+
+              {eventProps.length > 0 && (
+                <Stack gap={1}>
+                  <span
+                    style={{
+                      fontFamily: 'var(--ms-font-display)',
+                      fontSize: 11,
+                      color: 'var(--ms-color-text-muted)',
+                    }}
+                  >
+                    EVENTOS Y CALLBACKS
+                  </span>
+                  <Table caption={`Eventos de ${compApi.name}`} hideCaption compact>
+                    <TableHead>
+                      <TableRow>
+                        <TableHeaderCell>Callback</TableHeaderCell>
+                        <TableHeaderCell>Firma</TableHeaderCell>
+                        <TableHeaderCell>Cuándo se dispara</TableHeaderCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {eventProps.map((ev) => (
+                        <TableRow key={ev.name}>
+                          <TableCell>
+                            <code>
+                              {ev.name}
+                              {ev.required ? '*' : ''}
+                            </code>
+                          </TableCell>
+                          <TableCell>
+                            <code>{ev.type}</code>
+                          </TableCell>
+                          <TableCell>{ev.description}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </Stack>
+              )}
+            </Stack>
+          );
+        })}
       </Stack>
 
       {/* 8. Variables CSS y Accesibilidad */}
       {item.cssVars.length > 0 && (
-        <Stack gap={2}>
+        <Stack gap={2} id="variables-css">
           <h2 className="docs-h2">Variables CSS de personalización</h2>
           <Table caption={`Variables CSS de ${item.title}`} hideCaption compact>
             <TableHead>
@@ -440,13 +514,15 @@ export function ComponentDetailPage() {
       )}
 
       {item.a11y.length > 0 && (
-        <Alert tone="info" title="Accesibilidad garantizada">
-          <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
-            {item.a11y.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        </Alert>
+        <div id="accesibilidad">
+          <Alert tone="info" title="Accesibilidad garantizada">
+            <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+              {item.a11y.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </Alert>
+        </div>
       )}
 
       <Divider variant="solid" />

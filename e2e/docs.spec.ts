@@ -129,4 +129,59 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
 
     await context.close();
   });
+
+  test('Responsive Preview, Comparador 2D, galería /ejemplos (8 blocks) y nuevas guías v1.1.0', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    // Responsive Preview + Comparador 2D en /componentes/button
+    await page.goto('/componentes/button');
+    await expect(page.locator('.docs-live__bar .ms-badge').first()).toHaveText(/SANDBOX ACTIVO/i, {
+      timeout: 10000,
+    });
+    await page.getByRole('button', { name: 'Móvil (375px)', exact: true }).click();
+    await expect(page.locator('iframe.docs-live__iframe')).toHaveCSS('width', '375px');
+
+    await page.getByRole('button', { name: /Comparar variantes, estados y temas/i }).click();
+    await expect(page.locator('.docs-matrix-2d')).toBeVisible();
+
+    // Galería de 8 blocks en /ejemplos
+    await page.goto('/ejemplos');
+    await expect(page.getByRole('heading', { name: /Ejemplos Prácticos y Blocks CLI/i })).toBeVisible();
+    await page.getByRole('button', { name: 'E-commerce', exact: true }).click();
+    await expect(page.getByText('Ficha de Producto E-commerce')).toBeVisible();
+    await expect(page.getByText('Checkout y Carrito E-commerce')).toBeVisible();
+
+    // Nuevas guías profesionales
+    for (const [route, heading] of [
+      ['/guia', /Patrones y buenas prácticas/i],
+      ['/tokens', /Design Tokens y Personalización CSS/i],
+      ['/responsive', /Diseño Responsive en MasitasUI/i],
+      ['/accesibilidad', /Accesibilidad en MasitasUI/i],
+      ['/hooks', /Hooks y Utilidades/i],
+      ['/arquitectura', /Arquitectura, Convenciones y Contribución/i],
+    ] as const) {
+      await page.goto(route);
+      await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    }
+
+    expect(errors).toHaveLength(0);
+  });
+
+  test('tablet (768x1024): botón de bordes sin texto duplicado ("Borde: Pixelpx")', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ viewport: { width: 768, height: 1024 } });
+    const page = await context.newPage();
+
+    await page.goto('/componentes');
+    const borderBtn = page.getByRole('button', { name: /Cambiar estilo de bordes/i });
+    await expect(borderBtn).toBeVisible();
+    const visibleText = (await borderBtn.innerText()).trim();
+    expect(visibleText).not.toContain('px');
+
+    await context.close();
+  });
 });

@@ -41,7 +41,7 @@ async function fetchWithLimits(url: string, maxBytes: number): Promise<Buffer> {
     res = await fetch(url, {
       signal: controller.signal,
       redirect: 'follow',
-      headers: { 'user-agent': 'masitasui-cli/0.2.0' },
+      headers: { 'user-agent': 'masitasui-cli/1.1.0' },
     });
   } catch (err) {
     clearTimeout(timer);

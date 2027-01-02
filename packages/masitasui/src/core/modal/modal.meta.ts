@@ -15,8 +15,11 @@ export default defineItem({
         { name: 'onClose', type: '() => void', required: true, description: 'Se ejecuta al cerrar con Esc, backdrop o botón.' },
         { name: 'title', type: 'ReactNode', description: 'Título principal enlazado con aria-labelledby.' },
         { name: 'description', type: 'ReactNode', description: 'Subtítulo enlazado con aria-describedby.' },
+        { name: 'footer', type: 'ReactNode', description: 'Zona inferior de acciones del modal.' },
         { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Ancho máximo del diálogo.' },
         { name: 'closeOnBackdrop', type: 'boolean', default: 'true', description: 'Habilita cierre al pulsar fuera del cuadro.' },
+        { name: 'showCloseButton', type: 'boolean', default: 'true', description: 'Muestra u oculta el botón de cierre superior.' },
+        { name: 'closeLabel', type: 'string', default: "'Cerrar diálogo'", description: 'Etiqueta accesible del botón de cierre.' },
         {
           name: 'corners',
           type: "'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle'",

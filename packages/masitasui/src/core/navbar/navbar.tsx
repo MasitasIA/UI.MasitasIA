@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useState, type AnchorHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
 import './navbar.css';
@@ -12,19 +12,23 @@ export interface NavbarProps extends HTMLAttributes<HTMLElement> {
   navLabel?: string;
 }
 
-export function Navbar({
-  brand,
-  actions,
-  sticky = false,
-  navLabel = 'Navegación principal',
-  className,
-  children,
-  ...rest
-}: NavbarProps) {
+export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
+  {
+    brand,
+    actions,
+    sticky = false,
+    navLabel = 'Navegación principal',
+    className,
+    children,
+    ...rest
+  },
+  ref,
+) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header
+      ref={ref}
       className={cx('ms-navbar', sticky && 'ms-navbar--sticky', className)}
       {...rest}
     >
@@ -61,9 +65,9 @@ export function Navbar({
       )}
     </header>
   );
-}
+});
 
-export interface NavbarLinkProps extends HTMLAttributes<HTMLAnchorElement> {
+export interface NavbarLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   active?: boolean;
 }

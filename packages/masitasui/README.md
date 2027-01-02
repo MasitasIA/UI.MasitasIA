@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./apps/docs/public/Logo.png" alt="Logo de MasitasUI" width="128" />
+  <img src="https://ui.masitasia.com.ar/Logo.png" alt="Logo de MasitasUI" width="128" />
 </p>
 
 # MasitasUI (`@masitasia/ui`)

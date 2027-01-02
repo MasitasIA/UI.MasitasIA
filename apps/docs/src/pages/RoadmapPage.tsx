@@ -229,7 +229,7 @@ export function RoadmapPage() {
           value={String(CATALOG_ITEMS.length)}
           delta={`v${CATALOG_VERSION} SemVer`}
           trend="up"
-          hint="8 categorías + 4 blocks CLI"
+          hint="8 categorías + 8 blocks CLI"
           icon={<PixelIcon name="check" size={18} />}
         />
         <StatCard
@@ -261,10 +261,10 @@ export function RoadmapPage() {
             segmented
             tone="primary"
           />
-          <Alert corners="pixel" tone="success" title="MasitasUI v1.0.0 lanzada">
-            Los {CATALOG_ITEMS.length} componentes, el empaquetado <code>npm pack</code>, el soporte{' '}
-            <code>forced-colors</code>, el editor CSS en vivo y la suite Playwright (escritorio +
-            móvil) están verificados bajo garantía SemVer 1.x.
+          <Alert corners="pixel" tone="success" title={`MasitasUI v${CATALOG_VERSION} en producción`}>
+            Los {CATALOG_ITEMS.length} componentes, 8 blocks SaaS/E-commerce/RPG, el Responsive
+            Preview, el Comparador 2D, el Personalizador Visual y la suite Playwright están
+            verificados bajo garantía SemVer 1.x.
           </Alert>
         </Stack>
       </PixelPanel>
@@ -328,8 +328,11 @@ export function RoadmapPage() {
       <Divider variant="pixel" label="ACCIONES" />
 
       <Flex gap={3} wrap="wrap">
-        <Button onClick={() => navigate('/bordes')}>
-          Explorar laboratorio de bordes v0.7.0
+        <Button onClick={() => navigate('/ejemplos')}>
+          Explorar galería de 8 Blocks
+        </Button>
+        <Button variant="outline" onClick={() => navigate('/bordes')}>
+          Laboratorio de bordes Pixel Art
         </Button>
         <Button variant="outline" onClick={() => navigate('/changelog')}>
           Ver Changelog completo
@@ -341,7 +344,7 @@ export function RoadmapPage() {
           style={{ textDecoration: 'none' }}
         >
           <Button variant="ghost" rightIcon={<PixelIcon name="external" size={14} />}>
-            Reportar un bug para v0.8.0
+            Proponer mejora o reportar issue
           </Button>
         </a>
       </Flex>

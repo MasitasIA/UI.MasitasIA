@@ -56,6 +56,24 @@ const fontFace = (weight: number) => `@font-face {
   font-display: swap;
 }`;
 
+const quicksandFaces = `@font-face {
+  font-family: 'Quicksand';
+  src: url('./fonts/quicksand-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Quicksand';
+  src: url('./fonts/quicksand-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}`;
+
 /**
  * Generador matemático de polígonos escalonados pixel art.
  * `profile` indica el desplazamiento X (en unidades de paso) por cada fila Y desde 0 hasta `profile.length - 1`,
@@ -566,11 +584,11 @@ function buildCornerCss(): string {
       --ms-color-bg: Canvas;
       --ms-color-bg-subtle: Canvas;
       --ms-color-surface: Canvas;
-      --ms-color-surface-elevated: Canvas;
+      --ms-color-surface-raised: Canvas;
       --ms-color-surface-sunken: Canvas;
       --ms-color-text: CanvasText;
       --ms-color-text-muted: GrayText;
-      --ms-color-text-subtle: GrayText;
+      --ms-color-text-inverse: Canvas;
       --ms-color-border: CanvasText;
       --ms-color-border-muted: GrayText;
       --ms-color-shadow: CanvasText;
@@ -587,8 +605,22 @@ function buildCornerCss(): string {
       --ms-color-accent-contrast: HighlightText;
       --ms-color-neutral: ButtonFace;
       --ms-color-neutral-contrast: ButtonText;
+      --ms-color-success: Highlight;
+      --ms-color-success-contrast: HighlightText;
+      --ms-color-success-subtle: Canvas;
+      --ms-color-success-text: CanvasText;
+      --ms-color-warning: Mark;
+      --ms-color-warning-contrast: MarkText;
+      --ms-color-warning-subtle: Canvas;
+      --ms-color-warning-text: CanvasText;
       --ms-color-danger: Mark;
       --ms-color-danger-contrast: MarkText;
+      --ms-color-danger-subtle: Canvas;
+      --ms-color-danger-text: CanvasText;
+      --ms-color-info: Highlight;
+      --ms-color-info-contrast: HighlightText;
+      --ms-color-info-subtle: Canvas;
+      --ms-color-info-text: LinkText;
     }
 
     :is(.ms-corners-pixel, .ms-corners-pixel-lg, .ms-corners-pixel-xl, .ms-corners-pill, .ms-corners-circle),
@@ -633,12 +665,14 @@ const css = `/*
  *
  * Solo declara custom properties (--ms-*), fuente pixel y utilidades de esquinas pixel art.
  * Modo de color: agregá data-theme="light" | "dark" | "system" en <html> o en cualquier contenedor.
- * Fuente: Silkscreen (SIL Open Font License 1.1, ver fonts/OFL.txt).
+ * Fuentes: Silkscreen (display) y Quicksand (texto), SIL Open Font License 1.1 (ver fonts/OFL.txt).
  */
 
 ${fontFace(400)}
 
 ${fontFace(700)}
+
+${quicksandFaces}
 
 @layer masitas {
 ${block(':root', [...scaleVars, ...rawVars])}

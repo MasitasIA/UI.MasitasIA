@@ -2,7 +2,7 @@
 
 export { composeRefs } from './lib/compose-refs';
 export { CORNER_STYLES, PIXEL_BORDER_STYLES, isCornerStyle, isPixelBorderStyle, cornerClasses, type CornerStyle, type PixelBorderStyle, type CornersScope } from './lib/corners';
-export { createTheme, themeToCss, type ThemeVars, type ThemeOptions } from './lib/create-theme';
+export { createTheme, themeToCss, type ThemeVars, type SpaceScaleKey, type ThemeOptions } from './lib/create-theme';
 export { cx } from './lib/cx';
 export { palette, semanticColors, scales, type ColorPair, type SemanticColor } from './lib/design-tokens';
 export { matrixSize, matrixToPath, matrixToLayers, mirrorMatrix, rotateMatrix, type PixelMatrix } from './lib/pixel-matrix';

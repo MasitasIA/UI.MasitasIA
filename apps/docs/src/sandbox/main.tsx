@@ -10,11 +10,23 @@ const CHANNEL = params.get('channel') ?? '';
 const REACT_HOOKS = {
   useState: React.useState,
   useEffect: React.useEffect,
+  useLayoutEffect: React.useLayoutEffect,
   useMemo: React.useMemo,
   useRef: React.useRef,
   useCallback: React.useCallback,
+  useReducer: React.useReducer,
+  useContext: React.useContext,
   useId: React.useId,
+  useTransition: React.useTransition,
+  useDeferredValue: React.useDeferredValue,
+  createContext: React.createContext,
+  forwardRef: React.forwardRef,
+  memo: React.memo,
+  startTransition: React.startTransition,
   Fragment: React.Fragment,
+  Children: React.Children,
+  cloneElement: React.cloneElement,
+  isValidElement: React.isValidElement,
 };
 
 interface RenderPayload {
@@ -119,11 +131,10 @@ function scheduleResizeMeasure() {
   if (resizeRaf) cancelAnimationFrame(resizeRaf);
   resizeRaf = requestAnimationFrame(() => {
     resizeRaf = 0;
-    let maxBottom = Math.max(
-      240,
-      Math.ceil(rootEl.getBoundingClientRect().bottom),
-      Math.ceil(document.body.scrollHeight),
-    );
+    // Medimos únicamente el contenido de #sandbox-root (no document.body.scrollHeight)
+    // para que el iframe pueda encogerse limpiamente al cerrar popovers/menús.
+    const rootRect = rootEl.getBoundingClientRect();
+    let maxBottom = Math.max(240, Math.ceil(rootRect.bottom + 16), Math.ceil(rootEl.scrollHeight + 16));
     const floating = document.querySelectorAll<HTMLElement>(FLOATING_SELECTOR);
     for (const el of floating) {
       const rect = el.getBoundingClientRect();
@@ -142,7 +153,7 @@ if (typeof ResizeObserver !== 'undefined') {
 
 if (typeof MutationObserver !== 'undefined') {
   const mo = new MutationObserver(() => scheduleResizeMeasure());
-  mo.observe(document.body, { childList: true, subtree: true, attributes: true });
+  mo.observe(document.body, { childList: true, subtree: true });
 }
 
 function renderCompiled(payload: RenderPayload) {
@@ -184,20 +195,29 @@ function renderCompiled(payload: RenderPayload) {
     }
 
     root.render(
-      <MasitasUI.ToastProvider>
-        <SandboxErrorBoundary
-          runId={payload.runId}
-          onError={(msg) => postToParent({ type: 'error', runId: payload.runId, message: msg })}
-        >
-          <LiveComp />
-        </SandboxErrorBoundary>
-      </MasitasUI.ToastProvider>,
+      <MasitasUI.MasitasProvider
+        scope="local"
+        defaultTheme={payload.theme}
+        defaultCorners={payload.corners ?? 'sharp'}
+        defaultCornersScope={payload.cornersScope ?? 'buttons'}
+      >
+        <MasitasUI.ToastProvider>
+          <SandboxErrorBoundary
+            runId={payload.runId}
+            onError={(msg) => postToParent({ type: 'error', runId: payload.runId, message: msg })}
+          >
+            <LiveComp />
+          </SandboxErrorBoundary>
+        </MasitasUI.ToastProvider>
+      </MasitasUI.MasitasProvider>,
     );
 
-    requestAnimationFrame(() => {
+    // Usamos setTimeout(0) en lugar de depender solo de requestAnimationFrame
+    // porque Chromium pausa rAF en iframes de origen opaco que están fuera del viewport inicial.
+    window.setTimeout(() => {
       scheduleResizeMeasure();
       postToParent({ type: 'rendered', runId: payload.runId });
-    });
+    }, 0);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     root.render(

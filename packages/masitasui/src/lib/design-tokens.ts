@@ -218,7 +218,7 @@ export const scales = {
   },
   font: {
     display: "'Masitas Pixel', 'Courier New', ui-monospace, monospace",
-    body: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    body: "'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
     mono: "ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace",
   },
   text: {

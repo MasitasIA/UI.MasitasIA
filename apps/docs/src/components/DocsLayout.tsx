@@ -20,17 +20,13 @@ import {
 import { CATEGORIES, CATEGORY_LABELS } from '@masitasui/meta';
 import masitasConfig from '@masitasui/config';
 import { CATALOG_ITEMS, CATALOG_VERSION } from '../generated/catalog';
+import { useDocsSettings } from '../lib/docs-settings';
 import { matchesCatalogItem, normalizeSearchText } from '../lib/search';
 import { CommandPalette } from './CommandPalette';
 
-export function DocsLayout({
-  pxScale,
-  onPxScaleChange,
-}: {
-  pxScale: string;
-  onPxScaleChange: (val: string) => void;
-}) {
+export function DocsLayout() {
   const { resolvedTheme, toggleTheme, corners, setCorners } = useTheme();
+  const { pxScale, setPxScale } = useDocsSettings();
   const location = useLocation();
   const navigate = useNavigate();
   const [filter, setFilter] = useState('');
@@ -110,7 +106,7 @@ export function DocsLayout({
         />
       }
     >
-      <SidebarSection title="Guía">
+      <SidebarSection title="Empezar">
         <SidebarItem
           active={location.pathname === '/filosofia'}
           icon={<PixelIcon name="star" size={14} />}
@@ -126,20 +122,53 @@ export function DocsLayout({
           Instalación y CLI
         </SidebarItem>
         <SidebarItem
+          active={location.pathname === '/guia'}
+          icon={<PixelIcon name="code" size={14} />}
+          onClick={() => goTo('/guia')}
+        >
+          Guía de uso
+        </SidebarItem>
+      </SidebarSection>
+
+      <SidebarSection title="Sistema de diseño">
+        <SidebarItem
           active={location.pathname === '/temas'}
           icon={<PixelIcon name="settings" size={14} />}
           onClick={() => goTo('/temas')}
         >
-          Sistema de Temas
+          Personalizador y Temas
+        </SidebarItem>
+        <SidebarItem
+          active={location.pathname === '/tokens'}
+          icon={<PixelIcon name="sparkles" size={14} />}
+          onClick={() => goTo('/tokens')}
+        >
+          Design Tokens &amp; CSS
         </SidebarItem>
         <SidebarItem
           active={location.pathname === '/bordes'}
           icon={<PixelIcon name="sparkles" size={14} />}
-          badge={<span className="docs-sidebar-ver docs-sidebar-ver--current">Nuevo</span>}
           onClick={() => goTo('/bordes')}
         >
           Bordes Pixel Art
         </SidebarItem>
+        <SidebarItem
+          active={location.pathname === '/responsive'}
+          icon={<PixelIcon name="home" size={14} />}
+          onClick={() => goTo('/responsive')}
+        >
+          Diseño Responsive
+        </SidebarItem>
+        <SidebarItem
+          active={location.pathname === '/accesibilidad'}
+          icon={<PixelIcon name="check" size={14} />}
+          onClick={() => goTo('/accesibilidad')}
+        >
+          Accesibilidad
+        </SidebarItem>
+      </SidebarSection>
+
+      <SidebarSection title="Catálogo y Proyecto">
         <SidebarItem
           active={location.pathname === '/componentes'}
           icon={<PixelIcon name="sparkles" size={14} />}
@@ -149,17 +178,39 @@ export function DocsLayout({
           Catálogo completo
         </SidebarItem>
         <SidebarItem
+          active={location.pathname === '/ejemplos'}
+          icon={<PixelIcon name="star" size={14} />}
+          badge={<Badge tone="accent">8</Badge>}
+          onClick={() => goTo('/ejemplos')}
+        >
+          Ejemplos y Blocks
+        </SidebarItem>
+        <SidebarItem
+          active={location.pathname === '/hooks'}
+          icon={<PixelIcon name="code" size={14} />}
+          onClick={() => goTo('/hooks')}
+        >
+          Hooks y Utilidades
+        </SidebarItem>
+        <SidebarItem
+          active={location.pathname === '/arquitectura'}
+          icon={<PixelIcon name="settings" size={14} />}
+          onClick={() => goTo('/arquitectura')}
+        >
+          Arquitectura y Contribuir
+        </SidebarItem>
+        <SidebarItem
           active={location.pathname === '/changelog'}
           icon={<PixelIcon name="code" size={14} />}
           badge={<span className="docs-sidebar-ver docs-sidebar-ver--current">v{CATALOG_VERSION}</span>}
           onClick={() => goTo('/changelog')}
         >
-          Changelog
+          Changelog y Migración
         </SidebarItem>
         <SidebarItem
           active={location.pathname === '/roadmap'}
           icon={<PixelIcon name="arrow-right" size={14} />}
-          badge={<span className="docs-sidebar-ver">v1.0.0</span>}
+          badge={<span className="docs-sidebar-ver">v{CATALOG_VERSION}</span>}
           onClick={() => goTo('/roadmap')}
         >
           Roadmap
@@ -254,7 +305,7 @@ export function DocsLayout({
                 size="sm"
                 aria-label="Tamaño del pixel base"
                 value={pxScale}
-                onChange={(e) => onPxScaleChange(e.target.value)}
+                onChange={(e) => setPxScale(e.target.value)}
                 options={masitasConfig.ui.pixelScaleOptions}
               />
             </div>
@@ -267,7 +318,7 @@ export function DocsLayout({
                 aria-label={`Cambiar estilo de bordes (${cornersLabel})`}
               >
                 <span className="docs-navbar-desktop-only">{cornersLabel}</span>
-                <span className="docs-mobile-menu-btn">px</span>
+                <span className="docs-navbar-compact-only">px</span>
               </Button>
             </Tooltip>
             <Tooltip
@@ -285,18 +336,11 @@ export function DocsLayout({
         }
       >
         <Link
-          to="/filosofia"
-          className={navLinkClass('/filosofia')}
-          aria-current={isNavActive('/filosofia') ? 'page' : undefined}
-        >
-          Filosofía
-        </Link>
-        <Link
           to="/instalacion"
           className={navLinkClass('/instalacion')}
           aria-current={isNavActive('/instalacion') ? 'page' : undefined}
         >
-          Instalación y CLI
+          Instalación
         </Link>
         <Link
           to="/componentes"
@@ -304,6 +348,13 @@ export function DocsLayout({
           aria-current={isNavActive('/componentes') ? 'page' : undefined}
         >
           Componentes ({CATALOG_ITEMS.length})
+        </Link>
+        <Link
+          to="/ejemplos"
+          className={navLinkClass('/ejemplos')}
+          aria-current={isNavActive('/ejemplos') ? 'page' : undefined}
+        >
+          Ejemplos
         </Link>
         <Link
           to="/temas"
@@ -315,6 +366,7 @@ export function DocsLayout({
       </Navbar>
 
       <Drawer
+        id="docs-mobile-drawer"
         open={mobileMenuOpen}
         side="left"
         size="sm"
@@ -350,7 +402,7 @@ export function DocsLayout({
             </span>
             <nav aria-label="Enlaces del pie de página" className="docs-footer__links">
               <Link to="/roadmap" className="docs-footer__link">
-                Roadmap (v0.8.0)
+                Roadmap (v{CATALOG_VERSION})
               </Link>
               <Link to="/changelog" className="docs-footer__link">
                 Changelog (v{CATALOG_VERSION})

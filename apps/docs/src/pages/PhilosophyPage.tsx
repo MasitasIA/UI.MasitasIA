@@ -17,8 +17,9 @@ export function PhilosophyPage() {
         <Badge tone="primary">CONCEPTO Y SISTEMA</Badge>
         <h1 className="docs-h1">Filosofía visual de MasitasUI</h1>
         <p className="docs-lead">
-          Un sistema de diseño que combina la calidez táctil de los videojuegos clásicos con la
-          claridad, accesibilidad y orden que exige una aplicación moderna en producción.
+          Un sistema de diseño que combina la calidez táctil del Pixel Art con la claridad,
+          accesibilidad y consistencia que exige una aplicación SaaS o e-commerce moderna en
+          producción.
         </p>
       </Stack>
 
@@ -32,11 +33,12 @@ export function PhilosophyPage() {
           </CardBody>
         </Card>
         <Card>
-          <CardHeader title="2. Par tipográfico equilibrado" />
+          <CardHeader title="2. Par tipográfico: Silkscreen + Quicksand" />
           <CardBody>
-            Elijo <strong>Masitas Pixel (Silkscreen)</strong> exclusivamente para títulos, botones,
-            insignias y marcadores numéricos. El cuerpo de texto, tablas y formularios emplea una
-            pila sans-serif del sistema para lectura extensa sin fatiga.
+            Uso <strong>Masitas Pixel (Silkscreen)</strong> exclusivamente para títulos, botones,
+            insignias y marcadores numéricos. El cuerpo de texto, tablas, formularios y párrafos
+            emplean <strong>Quicksand</strong> autoalojada (con respaldo del sistema) para ofrecer
+            lectura amigable y descansada sin perder personalidad.
           </CardBody>
         </Card>
         <Card>
@@ -60,19 +62,25 @@ export function PhilosophyPage() {
 
       <PixelPanel notched rivets>
         <Stack gap={2}>
-          <h2 className="docs-h2">Por qué evito clip-path en bordes escalonados</h2>
+          <h2 className="docs-h2">Motor CSS puro de bordes escalonados sin fugas subpixel</h2>
           <p style={{ margin: 0 }}>
-            Muchos kits retro recortan esquinas con <code>clip-path: polygon(...)</code>, lo que
-            mutila tanto las sombras proyectadas como el anillo de foco <code>:focus-visible</code>.
-            En MasitasUI construyo las esquinas escalonadas con <code>box-shadow</code> multicapa,
-            manteniendo intacta la accesibilidad por teclado.
+            Los bordes rectos (<code>sharp</code>) emplean bordes sólidos y sombras duras
+            múltiplos de <code>--ms-px</code>. Cuando elegís geometrías redondeadas (
+            <code>pixel</code>, <code>pixel-lg</code>, <code>pixel-xl</code>, <code>pill</code> o{' '}
+            <code>circle</code>), el motor matemático genera polígonos Bresenham con{' '}
+            <code>clip-path: polygon(...)</code> y un pseudo-elemento <code>::after</code> con{' '}
+            <code>polygon(evenodd)</code> que recorta únicamente el hueco interior, eliminando
+            cualquier sangrado subpixel. En modo Alto Contraste (<code>forced-colors: active</code>),
+            el motor restaura bordes nativos del sistema y anillos de foco <code>Highlight</code>{' '}
+            automáticamente.
           </p>
         </Stack>
       </PixelPanel>
 
       <Alert tone="info" title="Independencia real por diseño">
-        Ningún componente importa un archivo barril ni exige un reset CSS global: instalar un botón
-        en un dashboard existente jamás altera tus estilos base.
+        Todos los estilos viven dentro de <code>@layer masitas</code> y ningún componente importa un
+        archivo barril ni exige un reset CSS global: instalar un botón en un proyecto existente jamás
+        altera tus estilos base ni compite con Tailwind CSS v4.
       </Alert>
     </Stack>
   );

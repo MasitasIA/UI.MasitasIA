@@ -1,0 +1,37 @@
+# Changelog — MasitasUI (`@masitasia/ui`)
+
+Todas las modificaciones relevantes de **MasitasUI** siguen [Semantic Versioning](https://semver.org/).
+
+## [1.1.0] — Evolución integral: Responsive Preview, Comparador 2D, Personalizador, Quicksand y 8 Blocks
+
+### Agregado
+- **Tipografía Quicksand autoalojada** (`quicksand-latin.woff2` + `quicksand-latin-ext.woff2`, SIL OFL 1.1) integrada como tipografía secundaria de texto (`--ms-font-body`) junto a Silkscreen (`--ms-font-display`).
+- **Responsive Preview en LiveEditor**: vista previa en iframe con presets `Fluido`, `Móvil (375px)`, `Tablet (768px)`, `Escritorio (1280px)`, ancho personalizado (`280–1440px`) y modo apilado.
+- **Editor de código liviano (`CodeEditor`)** con resaltado de sintaxis TSX/CSS, números de línea, soporte de `Tab`/`Shift+Tab` y validación de sintaxis CSS en vivo (`validateLiveCss`).
+- **Comparador visual 2D** en `ComponentPlayground` (cruce configurable de variantes × tamaños × estados × modo claro/oscuro × `--ms-px`) y comparador de entorno Claro/Oscuro para el 100% del catálogo (82/82 componentes).
+- **Personalizador Visual Centralizado** en `/temas`: color pickers claro/oscuro, verificador de contraste WCAG 2.2 AA/AAA, tipografía, espaciado, grosor de borde, sombras, aplicación global persistida en `localStorage` y exportación a CSS/TS/CLI.
+- **`createTheme()` ampliado** (100% retrocompatible): soporta `borderWidth`, `spacing` (multiplicador o mapa), `shadows` y `focus`.
+- **4 nuevos Blocks CLI enfocados en SaaS y E-commerce** (`ecommerce-product`, `ecommerce-checkout`, `saas-settings`, `saas-crm-table`), sumando **8 blocks** totales, todos con vista interactiva en la nueva galería `/ejemplos`.
+- **Documentación profesional ampliada**: nuevas guías `/guia`, `/tokens`, `/responsive`, `/accesibilidad`, `/hooks`, `/arquitectura`, índice rápido (TOC) y separación de Eventos/Callbacks en fichas, `CONTRIBUTING.md`, `CHANGELOG.md` y metadatos SEO unificados.
+- **Cabeceras de seguridad** en `apps/docs/public/_headers` (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+
+### Corregido
+- `ToastProvider`: corregido desalojo cuando `maxVisible={1}` y limpieza de timers de toasts desalojados.
+- `Textarea`: ahora envuelve siempre en `.ms-textarea-wrap` para respetar `<MasitasProvider cornersScope="all">`.
+- `SidebarItem`: conserva `...rest` (incluyendo `onClick`, `target`, `rel`) cuando usa `href` y elimina `aria-label` duplicado.
+- `NavbarLinkProps`: tipado corregido con `AnchorHTMLAttributes<HTMLAnchorElement>`.
+- `Input` y `Select`: `style` ahora se aplica al contenedor externo igual que `className`.
+- `Tabs`: `defaultValue` ahora es opcional cuando se usa en modo controlado (`value`).
+- `Modal`: título renderizado como `<h2>` para respetar la jerarquía de encabezados del documento.
+- `tokens.css` (`forced-colors: active`): corregidos nombres de tokens (`--ms-color-surface-raised` y tokens de estado `success`/`warning`/`info`/`text-inverse`).
+- `LiveEditor` y `sandbox`: sincronización reactiva de `--ms-px`, `<MasitasProvider>` dentro del sandbox, auto-resize que vuelve a encoger al cerrar popovers, debounce de compilación, `transform-live-css` seguro con strings y selectores `.live-scope-*`, y transferencia de código desde Playground sin destruir el iframe ni borrar CSS en vivo.
+- `ComponentPlayground`: `serializeFullDemo()` ahora incluye `options`, `children` e imports completos para los 18+ componentes compuestos.
+- Documentación y publicación: corregido solapamiento `"Borde: Pixelpx"` en tablet (`561–960px`), `aria-controls` del drawer móvil, contradicción de `clip-path` en `/filosofia`, logo roto en `packages/masitasui/README.md` para npmjs.com y textos obsoletos `v0.6–v0.8`.
+
+## [1.0.0] — Lanzamiento estable público
+
+- Versión estable con garantía SemVer 1.x, 82 componentes en 8 categorías, 4 blocks CLI, 91 rutas SEO prerenderizadas y verificación completa en React 18/19 y Next.js App Router.
+
+## [0.1.0 – 0.9.0]
+
+- Historial completo de hitos disponible en `/changelog` dentro de la web de documentación (`https://ui.masitasia.com.ar/changelog`).

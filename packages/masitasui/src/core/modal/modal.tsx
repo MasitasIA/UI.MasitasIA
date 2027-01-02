@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  forwardRef,
   useEffect,
   useId,
   useRef,
@@ -8,6 +9,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
+import { composeRefs } from '../../lib/compose-refs';
 import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
@@ -29,22 +31,25 @@ export interface ModalProps
   borderStyle?: PixelBorderStyle;
 }
 
-export function Modal({
-  open,
-  onClose,
-  title,
-  description,
-  footer,
-  size = 'md',
-  closeOnBackdrop = true,
-  showCloseButton = true,
-  closeLabel = 'Cerrar diálogo',
-  corners,
-  borderStyle,
-  className,
-  children,
-  ...rest
-}: ModalProps) {
+export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal(
+  {
+    open,
+    onClose,
+    title,
+    description,
+    footer,
+    size = 'md',
+    closeOnBackdrop = true,
+    showCloseButton = true,
+    closeLabel = 'Cerrar diálogo',
+    corners,
+    borderStyle,
+    className,
+    children,
+    ...rest
+  },
+  forwardedRef,
+) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const pressedOutsideRef = useRef(false);
   const titleId = useId();
@@ -68,7 +73,7 @@ export function Modal({
 
   return (
     <dialog
-      ref={dialogRef}
+      ref={composeRefs(dialogRef, forwardedRef)}
       aria-labelledby={title ? titleId : undefined}
       aria-describedby={description ? descId : undefined}
       {...({ closedby: closeOnBackdrop ? 'any' : 'closerequest' } as Record<string, unknown>)}
@@ -94,9 +99,9 @@ export function Modal({
         <div className="ms-modal__header">
           <div className="ms-modal__titles">
             {title && (
-              <h1 id={titleId} className="ms-modal__title">
+              <h2 id={titleId} className="ms-modal__title">
                 {title}
-              </h1>
+              </h2>
             )}
             {description && (
               <p id={descId} className="ms-modal__desc">
@@ -120,4 +125,4 @@ export function Modal({
       {footer && <div className="ms-modal__footer">{footer}</div>}
     </dialog>
   );
-}
+});

@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CATEGORY_LABELS } from '@masitasui/meta';
 import masitasConfig from '@masitasui/config';
-import { CATALOG_BY_NAME, CATALOG_ITEMS } from '../generated/catalog';
+import { CATALOG_BY_NAME, CATALOG_ITEMS, CATALOG_VERSION } from '../generated/catalog';
+import { getStaticRoutesMeta } from './route-meta';
 
 interface RouteSeo {
   title: string;
@@ -32,83 +33,14 @@ function setCanonical(href: string) {
 
 function resolveRouteSeo(pathname: string): RouteSeo {
   const clean = pathname.replace(/\/+$/, '') || '/';
+  const staticRoutes = getStaticRoutesMeta(CATALOG_ITEMS.length, CATALOG_VERSION);
+  const foundStatic = staticRoutes.find((r) => r.path === clean);
 
-  if (clean === '/') {
+  if (foundStatic) {
     return {
-      title: masitasConfig.ui.docsTitle,
-      description: `${masitasConfig.name} (${masitasConfig.packageName}): ${CATALOG_ITEMS.length} componentes React y Next.js en TypeScript con estética pixel art, instalación selectiva vía CLI + Registry y paquete npm sin dependencias externas.`,
-      canonicalPath: '/',
-    };
-  }
-
-  if (clean === '/filosofia') {
-    return {
-      title: `Filosofía visual — ${masitasConfig.name}`,
-      description:
-        'Principios de diseño pixel art moderno, tokens CSS en @layer masitas, accesibilidad y legibilidad en MasitasUI.',
-      canonicalPath: '/filosofia',
-    };
-  }
-
-  if (clean === '/instalacion') {
-    return {
-      title: `Instalación, CLI y compatibilidad — ${masitasConfig.name}`,
-      description:
-        'Guía de instalación de MasitasUI mediante CLI + Registry o paquete npm, y matriz de compatibilidad con React 18/19, Next.js y TypeScript.',
-      canonicalPath: '/instalacion',
-    };
-  }
-
-  if (clean === '/temas') {
-    return {
-      title: `Sistema de temas y tokens — ${masitasConfig.name}`,
-      description:
-        'Explorá presets, variables CSS --ms-*, modo claro/oscuro y personalización de escala pixel en MasitasUI.',
-      canonicalPath: '/temas',
-    };
-  }
-
-  if (clean === '/componentes') {
-    return {
-      title: `Catálogo de ${CATALOG_ITEMS.length} componentes — ${masitasConfig.name}`,
-      description: `Explorá los ${CATALOG_ITEMS.length} componentes React pixel art de MasitasUI por categoría, copiá comandos CLI y probá cada componente en vivo.`,
-      canonicalPath: '/componentes',
-    };
-  }
-
-  if (clean === '/changelog') {
-    return {
-      title: `Changelog y versiones — ${masitasConfig.name}`,
-      description:
-        'Historial de lanzamientos, nuevos componentes y mejoras por versión en MasitasUI (@masitasia/ui).',
-      canonicalPath: '/changelog',
-    };
-  }
-
-  if (clean === '/roadmap') {
-    return {
-      title: `Roadmap y pendientes — ${masitasConfig.name}`,
-      description:
-        'Seguimiento público de MasitasUI: foco v0.8.0 (Gran Auditoría Integral y estabilización rumbo a v1.0.0) e hitos entregados hasta v0.7.0.',
-      canonicalPath: '/roadmap',
-    };
-  }
-
-  if (clean === '/licencia') {
-    return {
-      title: `Licencia ${masitasConfig.license} — ${masitasConfig.name}`,
-      description:
-        'Licencia MIT open source de MasitasUI y atribución SIL OFL 1.1 de la tipografía Silkscreen.',
-      canonicalPath: '/licencia',
-    };
-  }
-
-  if (clean === '/bordes') {
-    return {
-      title: `Bordes redondeados y círculos Pixel Art — ${masitasConfig.name}`,
-      description:
-        'Laboratorio interactivo con 6 formas escalonadas Pixel Art (sharp, pixel, pixel-lg, pixel-xl, pill y circle Bresenham), 5 estilos de contorno y <PixelFrame>.',
-      canonicalPath: '/bordes',
+      title: foundStatic.title,
+      description: foundStatic.description,
+      canonicalPath: foundStatic.path,
     };
   }
 

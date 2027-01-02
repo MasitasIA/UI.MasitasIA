@@ -4,7 +4,7 @@
  * y sincroniza automáticamente el conteo/listado de componentes en README.md, packages/masitasui/README.md
  * y apps/docs/index.html.
  */
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import masitasConfig from '../masitas.config';
 import { CATEGORIES, CATEGORY_LABELS } from '../packages/masitasui/meta';
@@ -125,7 +125,11 @@ export const DEFAULT_PATHS = ${JSON.stringify(masitasConfig.cli.defaultPaths, nu
       tableBlock,
     );
     writeFileSync(rootReadmePath, readme);
-    copyFileSync(rootReadmePath, join(PKG, 'README.md'));
+    const npmReadme = readme.replace(
+      './apps/docs/public/Logo.png',
+      `${masitasConfig.urls.homepage}${masitasConfig.ui.logo}`,
+    );
+    writeFileSync(join(PKG, 'README.md'), npmReadme);
   }
 
   // Sincronizar conteo base en apps/docs/index.html para evitar números obsoletos

@@ -69,9 +69,10 @@ export function LicensePage() {
         </Card>
       </Grid>
 
-      <Alert tone="info" title="Atribución de tipografía">
-        {masitasConfig.name} autoaloja la fuente pixel <strong>Silkscreen</strong> (pesos 400 y 700
-        en formato <code>.woff2</code>), distribuida bajo la licencia{' '}
+      <Alert tone="info" title="Atribución tipográfica">
+        {masitasConfig.name} autoaloja la fuente display <strong>Silkscreen</strong> (pesos 400 y
+        700) y la fuente de texto <strong>Quicksand</strong> (variable 400–700 en formato{' '}
+        <code>.woff2</code>), ambas distribuidas bajo la licencia{' '}
         <strong>SIL Open Font License 1.1 (OFL-1.1)</strong>. Al ejecutar{' '}
         <code>{masitasConfig.cliCommand} init</code>, el archivo <code>OFL.txt</code> se copia junto
         a las fuentes.

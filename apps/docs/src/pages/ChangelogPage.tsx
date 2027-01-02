@@ -22,10 +22,26 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '1.0.0',
+    version: '1.1.0',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Evolución integral de MasitasUI: tipografía Quicksand autoalojada, Responsive Preview, Comparador visual 2D, Personalizador Visual Centralizado con contraste WCAG, 4 nuevos blocks SaaS/E-commerce (8 blocks totales) y documentación profesional ampliada.',
+    highlights: [
+      'Tipografía Quicksand autoalojada (.woff2 latin + latin-ext, SIL OFL 1.1) integrada como fuente secundaria de texto (--ms-font-body) junto a Silkscreen (--ms-font-display).',
+      'LiveEditor renovado con Responsive Preview (Móvil 375px / Tablet 768px / Escritorio 1280px / personalizado), editor con resaltado de sintaxis + números de línea + Tab, validación de sintaxis CSS en vivo, debounce y sincronización reactiva de --ms-px.',
+      'Comparador visual 2D (variante × tamaño × estado × modo claro/oscuro × --ms-px) y cobertura de Playground/Comparador en los 82/82 componentes.',
+      'Personalizador Visual Centralizado en /temas con color pickers claro/oscuro, verificador de contraste WCAG 2.2, espaciado, grosor de borde, sombras, aplicación global en localStorage y createTheme() ampliado.',
+      '4 nuevos blocks CLI enfocados en SaaS y E-commerce (ecommerce-product, ecommerce-checkout, saas-settings, saas-crm-table) + galería interactiva /ejemplos.',
+      'Documentación profesional completa: nuevas guías /guia, /tokens, /responsive, /accesibilidad, /hooks, /arquitectura, CONTRIBUTING.md, CHANGELOG.md y correcciones P0 en Toast, Textarea, Sidebar, Navbar, Input, Select, Tabs, Modal y forced-colors.',
+    ],
+  },
+  {
+    version: '1.0.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Lanzamiento oficial estable de MasitasUI (@masitasia/ui v1.0.0): 82 componentes en 8 categorías, 4 blocks CLI, garantía de estabilidad SemVer 1.x, cero dependencias de runtime y documentación interactiva en producción.',
     highlights: [
@@ -278,6 +294,31 @@ export function ChangelogPage() {
           </Card>
         ))}
       </Stack>
+
+      <Divider variant="pixel" label="GUÍA DE MIGRACIÓN" />
+
+      <Card>
+        <CardHeader
+          title="Actualizar desde v0.x o v1.0.0 a v1.1.0"
+          subtitle="100% retrocompatible bajo SemVer 1.x"
+        />
+        <CardBody>
+          <Stack gap={2}>
+            <p style={{ margin: 0, fontSize: 14 }}>
+              <strong>Con npm:</strong> actualizá el paquete con{' '}
+              <code>npm install @masitasia/ui@^1.1.0</code>. Todas las props y exports existentes
+              siguen funcionando sin cambios de ruptura.
+            </p>
+            <p style={{ margin: 0, fontSize: 14 }}>
+              <strong>Con CLI + Registry:</strong> ejecutá <code>npx @masitasia/ui diff</code> para
+              inspeccionar diferencias sin perder tus ediciones locales y luego{' '}
+              <code>npx @masitasia/ui update</code>. Para instalar la tipografía Quicksand en
+              proyectos existentes, corré <code>npx @masitasia/ui init</code> o descargá{' '}
+              <code>tokens.css</code> actualizado.
+            </p>
+          </Stack>
+        </CardBody>
+      </Card>
     </Stack>
   );
 }

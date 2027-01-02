@@ -121,7 +121,13 @@ function writeChannel(channel: string, allItems: ScannedItem[]) {
     schemaVersion: 1,
     version,
     channel,
-    fonts: ['fonts/silkscreen-400.woff2', 'fonts/silkscreen-700.woff2', 'fonts/OFL.txt'],
+    fonts: [
+      'fonts/silkscreen-400.woff2',
+      'fonts/silkscreen-700.woff2',
+      'fonts/quicksand-latin.woff2',
+      'fonts/quicksand-latin-ext.woff2',
+      'fonts/OFL.txt',
+    ],
     categories: CATEGORY_LABELS,
     items: allItems.map((item) => ({
       name: item.name,

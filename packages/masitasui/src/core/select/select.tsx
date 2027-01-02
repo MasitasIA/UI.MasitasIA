@@ -35,6 +35,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
     required,
     'aria-describedby': ariaDescribedBy,
     className,
+    style,
     children,
     ...rest
   },
@@ -56,6 +57,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         cornerClasses(corners, borderStyle),
         className,
       )}
+      style={style}
     >
       <select
         ref={ref}

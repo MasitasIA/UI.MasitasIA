@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import {
+  Alert,
   Badge,
   Button,
   Card,
@@ -8,27 +10,37 @@ import {
   createTheme,
   Divider,
   Flex,
+  FormField,
   Grid,
+  Input,
   MasitasProvider,
   PixelIcon,
   Progress,
   Select,
+  Slider,
   Stack,
+  Switch,
   Tab,
   TabList,
   TabPanel,
   Tabs,
   themeToCss,
+  useTheme,
   useToast,
-  type ButtonCorners,
+  type CornerStyle,
 } from 'masitasui';
 import masitasConfig from '@masitasui/config';
 import { CodeBlock } from '../components/CodeBlock';
+import {
+  buildThemeOptionsFromState,
+  useDocsSettings,
+  type DocsCustomThemeState,
+} from '../lib/docs-settings';
 
 const PRESETS = masitasConfig.themePresets;
 const { palette } = masitasConfig.tokens;
 
-const CORNERS_OPTIONS: Array<{ value: ButtonCorners; label: string }> = [
+const CORNERS_OPTIONS: Array<{ value: CornerStyle; label: string }> = [
   { value: 'sharp', label: 'Recto (sharp)' },
   { value: 'pixel', label: 'Pixel (1 escalón)' },
   { value: 'pixel-lg', label: 'Pixel+ (2 escalones)' },
@@ -43,30 +55,144 @@ const PX_OPTIONS = [
   { value: '4', label: '4px (Retro marcado)' },
 ];
 
+const SPACING_OPTIONS = [
+  { value: '0.85', label: 'Compacto (0.85×)' },
+  { value: '1', label: 'Normal (1×)' },
+  { value: '1.15', label: 'Amplio (1.15×)' },
+];
+
+const BODY_FONT_OPTIONS = [
+  {
+    value: masitasConfig.tokens.scales.font.body,
+    label: 'Quicksand (predeterminada)',
+  },
+  {
+    value: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    label: 'System UI sans-serif',
+  },
+  {
+    value: masitasConfig.tokens.scales.font.mono,
+    label: 'Monospace técnica',
+  },
+];
+
+const DISPLAY_FONT_OPTIONS = [
+  {
+    value: masitasConfig.tokens.scales.font.display,
+    label: 'Masitas Pixel (Silkscreen)',
+  },
+  {
+    value: masitasConfig.tokens.scales.font.body,
+    label: 'Quicksand (suave)',
+  },
+  {
+    value: masitasConfig.tokens.scales.font.mono,
+    label: 'Monospace',
+  },
+];
+
+function hexToRgb(hex: string): [number, number, number] | null {
+  const clean = hex.trim().replace(/^#/, '');
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+  return [
+    Number.parseInt(clean.slice(0, 2), 16),
+    Number.parseInt(clean.slice(2, 4), 16),
+    Number.parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function relativeLuminance(rgb: [number, number, number]): number {
+  const [r, g, b] = rgb.map((ch) => {
+    const s = ch / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  }) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(hexA: string, hexB: string): number | null {
+  const a = hexToRgb(hexA);
+  const b = hexToRgb(hexB);
+  if (!a || !b) return null;
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  const [hi, lo] = la >= lb ? [la, lb] : [lb, la];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+function ColorPairField({
+  label,
+  lightVal,
+  darkVal,
+  onLightChange,
+  onDarkChange,
+}: {
+  label: string;
+  lightVal: string;
+  darkVal: string;
+  onLightChange: (val: string) => void;
+  onDarkChange: (val: string) => void;
+}) {
+  return (
+    <div className="docs-color-pair">
+      <span className="docs-color-pair__label">{label}</span>
+      <Flex gap={2} align="center">
+        <label className="docs-color-chip" title={`${label} (Modo claro)`}>
+          <input
+            type="color"
+            value={lightVal}
+            aria-label={`${label} modo claro`}
+            onChange={(e) => onLightChange(e.target.value)}
+          />
+          <span>Claro</span>
+        </label>
+        <label className="docs-color-chip" title={`${label} (Modo oscuro)`}>
+          <input
+            type="color"
+            value={darkVal}
+            aria-label={`${label} modo oscuro`}
+            onChange={(e) => onDarkChange(e.target.value)}
+          />
+          <span>Oscuro</span>
+        </label>
+      </Flex>
+    </div>
+  );
+}
+
 export function ThemesPage() {
   const { toast } = useToast();
-  const [presetId, setPresetId] = useState('masitas');
-  const [pxSize, setPxSize] = useState<number>(2);
-  const [corners, setCorners] = useState<ButtonCorners>('pixel');
+  const { corners, setCorners } = useTheme();
+  const { customThemeState: state, setCustomThemeState, resetCustomTheme } = useDocsSettings();
 
-  const active = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0]!;
-
-  const handlePresetChange = (nextId: string) => {
-    setPresetId(nextId);
-    const found = PRESETS.find((p) => p.id === nextId);
-    if (found) setPxSize(found.px);
+  const update = (patch: Partial<DocsCustomThemeState>) => {
+    setCustomThemeState((prev) => ({ ...prev, ...patch }));
   };
 
-  const customVars = createTheme({
-    colors: {
-      primary: active.primary,
-      secondary: active.secondary,
-      accent: active.accent,
-    },
-    px: pxSize,
-  });
+  const handlePresetChange = (nextId: string) => {
+    const found = PRESETS.find((p) => p.id === nextId);
+    if (!found) return;
+    update({
+      presetId: found.id,
+      primaryLight: found.primary[0],
+      primaryDark: found.primary[1],
+      secondaryLight: found.secondary[0],
+      secondaryDark: found.secondary[1],
+      accentLight: found.accent[0],
+      accentDark: found.accent[1],
+      px: found.px,
+      borderWidth: found.px,
+    });
+  };
 
-  const overrideCss = `/* tokens.override.css — Generado desde MasitasUI /temas (preset: ${active.id}) */
+  const themeOptions = useMemo(() => buildThemeOptionsFromState(state), [state]);
+  const customVars = useMemo(() => createTheme(themeOptions), [themeOptions]);
+
+  const lightTextContrast = contrastRatio(state.textLight, state.bgLight);
+  const darkTextContrast = contrastRatio(state.textDark, state.bgDark);
+  const lightPrimaryContrast = contrastRatio(state.primaryLight, state.bgLight);
+  const darkPrimaryContrast = contrastRatio(state.primaryDark, state.bgDark);
+
+  const overrideCss = `/* tokens.override.css — Generado desde MasitasUI /temas (preset: ${state.presetId}) */
 /* Importalo inmediatamente después de tokens.css */
 
 @layer masitas {
@@ -80,17 +206,26 @@ ${themeToCss('  :root', customVars)}
 
 export const myTheme = createTheme({
   colors: {
-    primary: ['${active.primary[0]}', '${active.primary[1]}'],
-    secondary: ['${active.secondary[0]}', '${active.secondary[1]}'],
-    accent: ['${active.accent[0]}', '${active.accent[1]}'],
+    primary: ['${state.primaryLight}', '${state.primaryDark}'],
+    secondary: ['${state.secondaryLight}', '${state.secondaryDark}'],
+    accent: ['${state.accentLight}', '${state.accentDark}'],
+    bg: ['${state.bgLight}', '${state.bgDark}'],
+    surface: ['${state.surfaceLight}', '${state.surfaceDark}'],
+    text: ['${state.textLight}', '${state.textDark}'],
+    border: ['${state.borderLight}', '${state.borderDark}'],
   },
-  px: ${pxSize},
+  px: ${state.px},
+  borderWidth: ${state.borderWidth},${state.spacingScale !== 1 ? `\n  spacing: ${state.spacingScale},` : ''}
+  fonts: {
+    display: "${state.displayFont}",
+    body: "${state.bodyFont}",
+  },
 });
 
 // Uso en tu app:
 // <MasitasProvider customTheme={myTheme} defaultCorners="${corners}">...</MasitasProvider>`;
 
-  const cliCommand = `${masitasConfig.cliCommand} theme --preset ${active.id} --px ${pxSize} --corners ${corners}`;
+  const cliCommand = `${masitasConfig.cliCommand} theme --preset ${state.presetId} --px ${state.px} --corners ${corners}`;
 
   const handleDownloadCss = () => {
     try {
@@ -117,15 +252,27 @@ export const myTheme = createTheme({
     }
   };
 
+  const renderContrastBadge = (label: string, ratio: number | null) => {
+    if (ratio === null) return null;
+    const tone = ratio >= 7 ? 'success' : ratio >= 4.5 ? 'accent' : ratio >= 3 ? 'warning' : 'danger';
+    const level = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA grande' : 'Bajo';
+    return (
+      <Badge tone={tone}>
+        {label}: {ratio.toFixed(1)}:1 ({level})
+      </Badge>
+    );
+  };
+
   const renderPreviewBox = (mode: 'light' | 'dark', heading: string) => (
     <MasitasProvider scope="local" theme={mode} defaultCorners={corners} customTheme={customVars}>
       <div
         style={{
-          padding: 20,
+          padding: 'var(--ms-space-5)',
           background: 'var(--ms-color-bg)',
           color: 'var(--ms-color-text)',
           border: 'var(--ms-border-width) solid var(--ms-color-border)',
-          boxShadow: 'var(--ms-shadow-sm)',
+          boxShadow: 'var(--ms-shadow-md)',
+          fontFamily: 'var(--ms-font-body)',
         }}
       >
         <Stack gap={3}>
@@ -134,9 +281,12 @@ export const myTheme = createTheme({
               {heading}
             </strong>
             <Badge tone="primary" variant="solid">
-              px: {pxSize}px · {corners}
+              px: {state.px}px · {corners}
             </Badge>
           </Flex>
+          <p style={{ margin: 0, fontSize: 13 }}>
+            Texto secundario con Quicksand y contraste verificado sobre la superficie activa.
+          </p>
           <Flex gap={2} wrap="wrap" align="center">
             <Button size="sm" corners={corners} variant="primary">
               Primary
@@ -151,6 +301,7 @@ export const myTheme = createTheme({
               Outline
             </Button>
           </Flex>
+          <Input size="sm" aria-label={`Campo de prueba ${heading}`} placeholder="Input temático…" />
           <Progress label="Contraste y escala" value={72} showValue tone="primary" />
         </Stack>
       </div>
@@ -161,56 +312,208 @@ export const myTheme = createTheme({
     <Stack gap={6}>
       <Stack gap={2}>
         <Flex gap={2} wrap="wrap" align="center">
-          <Badge tone="accent">TOKENS &amp; TEMAS</Badge>
-          <Badge tone="primary">EXPORTADOR v0.6.0</Badge>
+          <Badge tone="accent">PERSONALIZADOR VISUAL</Badge>
+          <Badge tone="primary">TOKENS &amp; TEMAS v1.1</Badge>
         </Flex>
-        <h1 className="docs-h1">Sistema de Diseño y Exportador de Temas</h1>
+        <h1 className="docs-h1">Personalizador Visual y Exportador de Temas</h1>
         <p className="docs-lead">
-          Personalizá el preset, la escala <code>--ms-px</code> y el estilo de esquinas, compará el
-          contraste simultáneamente en modo claro y oscuro, y descargá{' '}
-          <code>tokens.override.css</code> o ejecutá el comando del CLI.
+          Ajustá colores semánticos, tipografías (Silkscreen + Quicksand), escala{' '}
+          <code>--ms-px</code>, bordes, espaciados y sombras en tiempo real. Podés aplicar el tema a
+          toda la documentación o exportar <code>tokens.override.css</code> y{' '}
+          <code>createTheme()</code>.
         </p>
       </Stack>
 
       <Card>
         <CardHeader
-          title="Laboratorio de Tema en Vivo (Claro + Oscuro)"
-          subtitle="Aislado mediante <MasitasProvider scope='local'>"
+          title="Personalizador Centralizado (Claro + Oscuro)"
+          subtitle="Cambios aislados en la vista previa o aplicados globalmente a toda la web"
           action={
-            <Button
-              size="sm"
-              leftIcon={<PixelIcon name="arrow-down" size={14} />}
-              onClick={handleDownloadCss}
-            >
-              Descargar tokens.override.css
-            </Button>
+            <Flex gap={2} wrap="wrap" align="center">
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  resetCustomTheme();
+                  toast({
+                    tone: 'info',
+                    title: 'Tema restaurado',
+                    description: 'Se restablecieron los tokens por defecto de MasitasUI.',
+                  });
+                }}
+              >
+                Restaurar
+              </Button>
+              <Button
+                size="sm"
+                leftIcon={<PixelIcon name="arrow-down" size={14} />}
+                onClick={handleDownloadCss}
+              >
+                Descargar tokens.override.css
+              </Button>
+            </Flex>
           }
         />
         <CardBody>
-          <Stack gap={4}>
+          <Stack gap={5}>
+            <Flex justify="between" align="center" wrap="wrap" gap={3}>
+              <Switch
+                label="Aplicar este tema a toda la documentación (persiste en localStorage)"
+                checked={state.enabled}
+                onChange={(e) => update({ enabled: e.target.checked })}
+              />
+              <Link to="/bordes" style={{ fontSize: 13 }}>
+                Abrir laboratorio avanzado de bordes Pixel Art →
+              </Link>
+            </Flex>
+
             <Grid columns={3} gap={3}>
-              <Select
-                size="sm"
-                aria-label="Seleccionar preset de tema"
-                value={presetId}
-                onChange={(e) => handlePresetChange(e.target.value)}
-                options={PRESETS.map((p) => ({ value: p.id, label: p.label }))}
+              <FormField label="Preset base">
+                <Select
+                  size="sm"
+                  aria-label="Seleccionar preset de tema"
+                  value={state.presetId}
+                  onChange={(e) => handlePresetChange(e.target.value)}
+                  options={PRESETS.map((p) => ({ value: p.id, label: p.label }))}
+                />
+              </FormField>
+              <FormField label="Escala --ms-px">
+                <Select
+                  size="sm"
+                  aria-label="Seleccionar escala --ms-px"
+                  value={String(state.px)}
+                  onChange={(e) => update({ px: Number(e.target.value) })}
+                  options={PX_OPTIONS}
+                />
+              </FormField>
+              <FormField label="Esquinas (corners)">
+                <Select
+                  size="sm"
+                  aria-label="Seleccionar estilo de esquinas"
+                  value={corners}
+                  onChange={(e) => setCorners(e.target.value as CornerStyle)}
+                  options={CORNERS_OPTIONS}
+                />
+              </FormField>
+            </Grid>
+
+            <Grid columns={3} gap={3}>
+              <FormField label="Tipografía display">
+                <Select
+                  size="sm"
+                  aria-label="Tipografía display"
+                  value={state.displayFont}
+                  onChange={(e) => update({ displayFont: e.target.value })}
+                  options={DISPLAY_FONT_OPTIONS}
+                />
+              </FormField>
+              <FormField label="Tipografía de texto (body)">
+                <Select
+                  size="sm"
+                  aria-label="Tipografía de texto"
+                  value={state.bodyFont}
+                  onChange={(e) => update({ bodyFont: e.target.value })}
+                  options={BODY_FONT_OPTIONS}
+                />
+              </FormField>
+              <FormField label="Densidad de espaciado">
+                <Select
+                  size="sm"
+                  aria-label="Densidad de espaciado"
+                  value={String(state.spacingScale)}
+                  onChange={(e) => update({ spacingScale: Number(e.target.value) })}
+                  options={SPACING_OPTIONS}
+                />
+              </FormField>
+            </Grid>
+
+            <Grid columns={2} gap={4}>
+              <Slider
+                label={`Grosor de borde (--ms-border-width: ${state.borderWidth}px)`}
+                min={1}
+                max={4}
+                step={1}
+                value={state.borderWidth}
+                onValueChange={(v) => update({ borderWidth: v })}
               />
-              <Select
-                size="sm"
-                aria-label="Seleccionar escala --ms-px"
-                value={String(pxSize)}
-                onChange={(e) => setPxSize(Number(e.target.value))}
-                options={PX_OPTIONS}
-              />
-              <Select
-                size="sm"
-                aria-label="Seleccionar estilo de esquinas"
-                value={corners}
-                onChange={(e) => setCorners(e.target.value as ButtonCorners)}
-                options={CORNERS_OPTIONS}
+              <Slider
+                label={`Desplazamiento de sombra (${state.shadowOffset}px)`}
+                min={0}
+                max={6}
+                step={1}
+                value={state.shadowOffset}
+                onValueChange={(v) => update({ shadowOffset: v })}
               />
             </Grid>
+
+            <Divider variant="solid" />
+
+            <Stack gap={2}>
+              <strong style={{ fontFamily: 'var(--ms-font-display)', fontSize: 12 }}>
+                COLORES SEMÁNTICOS (CLARO / OSCURO)
+              </strong>
+              <div className="docs-color-grid">
+                <ColorPairField
+                  label="Primary"
+                  lightVal={state.primaryLight}
+                  darkVal={state.primaryDark}
+                  onLightChange={(v) => update({ primaryLight: v })}
+                  onDarkChange={(v) => update({ primaryDark: v })}
+                />
+                <ColorPairField
+                  label="Secondary"
+                  lightVal={state.secondaryLight}
+                  darkVal={state.secondaryDark}
+                  onLightChange={(v) => update({ secondaryLight: v })}
+                  onDarkChange={(v) => update({ secondaryDark: v })}
+                />
+                <ColorPairField
+                  label="Accent"
+                  lightVal={state.accentLight}
+                  darkVal={state.accentDark}
+                  onLightChange={(v) => update({ accentLight: v })}
+                  onDarkChange={(v) => update({ accentDark: v })}
+                />
+                <ColorPairField
+                  label="Fondo (bg)"
+                  lightVal={state.bgLight}
+                  darkVal={state.bgDark}
+                  onLightChange={(v) => update({ bgLight: v })}
+                  onDarkChange={(v) => update({ bgDark: v })}
+                />
+                <ColorPairField
+                  label="Superficie"
+                  lightVal={state.surfaceLight}
+                  darkVal={state.surfaceDark}
+                  onLightChange={(v) => update({ surfaceLight: v })}
+                  onDarkChange={(v) => update({ surfaceDark: v })}
+                />
+                <ColorPairField
+                  label="Texto"
+                  lightVal={state.textLight}
+                  darkVal={state.textDark}
+                  onLightChange={(v) => update({ textLight: v })}
+                  onDarkChange={(v) => update({ textDark: v })}
+                />
+                <ColorPairField
+                  label="Borde"
+                  lightVal={state.borderLight}
+                  darkVal={state.borderDark}
+                  onLightChange={(v) => update({ borderLight: v })}
+                  onDarkChange={(v) => update({ borderDark: v })}
+                />
+              </div>
+            </Stack>
+
+            {/* Verificador de contraste WCAG */}
+            <Alert tone="info" title="Verificador de contraste WCAG 2.2">
+              <Flex gap={2} wrap="wrap" style={{ marginTop: 6 }}>
+                {renderContrastBadge('Texto/Fondo Claro', lightTextContrast)}
+                {renderContrastBadge('Texto/Fondo Oscuro', darkTextContrast)}
+                {renderContrastBadge('Primary Claro', lightPrimaryContrast)}
+                {renderContrastBadge('Primary Oscuro', darkPrimaryContrast)}
+              </Flex>
+            </Alert>
 
             <Grid columns={2} gap={4}>
               {renderPreviewBox('light', 'MODO CLARO')}

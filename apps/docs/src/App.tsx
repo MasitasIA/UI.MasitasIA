@@ -1,9 +1,10 @@
-import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { Alert, Button, createTheme, MasitasProvider, Spinner, Stack, ToastProvider } from 'masitasui';
+import { Alert, Button, MasitasProvider, Spinner, Stack, ToastProvider } from 'masitasui';
 import masitasConfig from '@masitasui/config';
 import { DocsLayout } from './components/DocsLayout';
 import { HomePage } from './pages/HomePage';
+import { DocsSettingsProvider, useDocsSettings } from './lib/docs-settings';
 import { useRouteSeo } from './lib/seo';
 import './docs.css';
 
@@ -13,26 +14,47 @@ const PhilosophyPage = lazy(() =>
 const InstallPage = lazy(() =>
   import('./pages/InstallPage').then((m) => ({ default: m.InstallPage })),
 );
+const GuidePage = lazy(() =>
+  import('./pages/GuidePage').then((m) => ({ default: m.GuidePage })),
+);
 const ThemesPage = lazy(() =>
   import('./pages/ThemesPage').then((m) => ({ default: m.ThemesPage })),
 );
-const CatalogPage = lazy(() =>
-  import('./pages/CatalogPage').then((m) => ({ default: m.CatalogPage })),
-);
-const ComponentDetailPage = lazy(() =>
-  import('./pages/ComponentDetailPage').then((m) => ({ default: m.ComponentDetailPage })),
-);
-const ChangelogPage = lazy(() =>
-  import('./pages/ChangelogPage').then((m) => ({ default: m.ChangelogPage })),
-);
-const LicensePage = lazy(() =>
-  import('./pages/LicensePage').then((m) => ({ default: m.LicensePage })),
+const TokensPage = lazy(() =>
+  import('./pages/TokensPage').then((m) => ({ default: m.TokensPage })),
 );
 const BordersPage = lazy(() =>
   import('./pages/BordersPage').then((m) => ({ default: m.BordersPage })),
 );
+const ResponsivePage = lazy(() =>
+  import('./pages/ResponsivePage').then((m) => ({ default: m.ResponsivePage })),
+);
+const AccessibilityPage = lazy(() =>
+  import('./pages/AccessibilityPage').then((m) => ({ default: m.AccessibilityPage })),
+);
+const CatalogPage = lazy(() =>
+  import('./pages/CatalogPage').then((m) => ({ default: m.CatalogPage })),
+);
+const ExamplesPage = lazy(() =>
+  import('./pages/ExamplesPage').then((m) => ({ default: m.ExamplesPage })),
+);
+const ComponentDetailPage = lazy(() =>
+  import('./pages/ComponentDetailPage').then((m) => ({ default: m.ComponentDetailPage })),
+);
+const HooksPage = lazy(() =>
+  import('./pages/HooksPage').then((m) => ({ default: m.HooksPage })),
+);
+const ArchitecturePage = lazy(() =>
+  import('./pages/ArchitecturePage').then((m) => ({ default: m.ArchitecturePage })),
+);
+const ChangelogPage = lazy(() =>
+  import('./pages/ChangelogPage').then((m) => ({ default: m.ChangelogPage })),
+);
 const RoadmapPage = lazy(() =>
   import('./pages/RoadmapPage').then((m) => ({ default: m.RoadmapPage })),
+);
+const LicensePage = lazy(() =>
+  import('./pages/LicensePage').then((m) => ({ default: m.LicensePage })),
 );
 
 function ScrollToTop() {
@@ -122,13 +144,7 @@ function RouteFallback() {
   );
 }
 
-function AppRoutes({
-  pxScale,
-  onPxScaleChange,
-}: {
-  pxScale: string;
-  onPxScaleChange: (val: string) => void;
-}) {
+function AppRoutes() {
   const location = useLocation();
   return (
     <>
@@ -138,17 +154,24 @@ function AppRoutes({
       <RouteErrorBoundary resetKey={location.pathname}>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
-            <Route element={<DocsLayout pxScale={pxScale} onPxScaleChange={onPxScaleChange} />}>
+            <Route element={<DocsLayout />}>
               <Route index element={<HomePage />} />
               <Route path="filosofia" element={<PhilosophyPage />} />
               <Route path="instalacion" element={<InstallPage />} />
+              <Route path="guia" element={<GuidePage />} />
               <Route path="temas" element={<ThemesPage />} />
+              <Route path="tokens" element={<TokensPage />} />
+              <Route path="bordes" element={<BordersPage />} />
+              <Route path="responsive" element={<ResponsivePage />} />
+              <Route path="accesibilidad" element={<AccessibilityPage />} />
               <Route path="componentes" element={<CatalogPage />} />
               <Route path="componentes/:name" element={<ComponentDetailPage />} />
+              <Route path="ejemplos" element={<ExamplesPage />} />
+              <Route path="hooks" element={<HooksPage />} />
+              <Route path="arquitectura" element={<ArchitecturePage />} />
               <Route path="changelog" element={<ChangelogPage />} />
               <Route path="roadmap" element={<RoadmapPage />} />
               <Route path="licencia" element={<LicensePage />} />
-              <Route path="bordes" element={<BordersPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
@@ -158,9 +181,8 @@ function AppRoutes({
   );
 }
 
-export function App() {
-  const [pxScale, setPxScale] = useState<string>(masitasConfig.ui.defaultPixelSize);
-  const rootCustomTheme = createTheme({ px: pxScale });
+function AppShell() {
+  const { activeRootThemeVars } = useDocsSettings();
   const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
 
   return (
@@ -169,13 +191,21 @@ export function App() {
       storageKey={masitasConfig.ui.themeStorageKey}
       defaultCorners={masitasConfig.ui.defaultCorners}
       cornersStorageKey={masitasConfig.ui.cornersStorageKey}
-      customTheme={rootCustomTheme}
+      customTheme={activeRootThemeVars}
     >
       <ToastProvider>
         <BrowserRouter basename={basename}>
-          <AppRoutes pxScale={pxScale} onPxScaleChange={setPxScale} />
+          <AppRoutes />
         </BrowserRouter>
       </ToastProvider>
     </MasitasProvider>
+  );
+}
+
+export function App() {
+  return (
+    <DocsSettingsProvider>
+      <AppShell />
+    </DocsSettingsProvider>
   );
 }

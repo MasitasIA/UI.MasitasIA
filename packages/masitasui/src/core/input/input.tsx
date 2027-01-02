@@ -30,6 +30,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     required,
     'aria-describedby': ariaDescribedBy,
     className,
+    style,
     ...rest
   },
   ref,
@@ -50,6 +51,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         cornerClasses(corners, borderStyle),
         className,
       )}
+      style={style}
     >
       {leftAddon && <span className="ms-input__addon">{leftAddon}</span>}
       <input

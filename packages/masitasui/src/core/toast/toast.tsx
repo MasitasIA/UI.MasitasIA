@@ -75,7 +75,22 @@ export function ToastProvider({
       const id = input.id ?? `ms-toast-${seqRef.current}`;
       const duration = input.duration ?? 4000;
       const entry: ToastEntry = { ...input, id };
-      setToasts((prev) => [...prev.slice(-(maxVisible - 1)), entry]);
+      const limit = Math.max(1, maxVisible);
+      setToasts((prev) => {
+        const keepCount = Math.max(0, limit - 1);
+        const evicted = keepCount === 0 ? prev : prev.slice(0, Math.max(0, prev.length - keepCount));
+        if (typeof window !== 'undefined') {
+          for (const old of evicted) {
+            const oldTimer = timersRef.current.get(old.id);
+            if (oldTimer !== undefined) {
+              window.clearTimeout(oldTimer);
+              timersRef.current.delete(old.id);
+            }
+          }
+        }
+        const kept = keepCount === 0 ? [] : prev.slice(-keepCount);
+        return [...kept, entry];
+      });
 
       if (duration > 0 && typeof window !== 'undefined') {
         const handle = window.setTimeout(() => dismiss(id), duration);

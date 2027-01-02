@@ -25,6 +25,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
     required,
     'aria-describedby': ariaDescribedBy,
     className,
+    style,
     ...rest
   },
   ref,
@@ -35,38 +36,33 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   const isRequired = required ?? field?.required ?? false;
   const describedBy = [ariaDescribedBy, field?.describedBy].filter(Boolean).join(' ') || undefined;
 
-  const hasCustomCorners = Boolean(corners || borderStyle);
-  const textareaEl = (
-    <textarea
-      ref={ref}
-      id={id ?? field?.id}
-      rows={rows}
-      disabled={isDisabled}
-      required={isRequired}
-      aria-invalid={isInvalid || undefined}
-      aria-describedby={describedBy}
-      className={cx(
-        'ms-textarea',
-        `ms-textarea--resize-${resize}`,
-        isInvalid && 'ms-textarea--invalid',
-        hasCustomCorners ? 'ms-textarea--embedded' : className,
-      )}
-      {...rest}
-    />
-  );
-
-  if (!hasCustomCorners) return textareaEl;
-
   return (
     <div
       className={cx(
         'ms-textarea-wrap',
         isInvalid && 'ms-textarea-wrap--invalid',
+        isDisabled && 'ms-textarea-wrap--disabled',
         cornerClasses(corners, borderStyle),
         className,
       )}
+      style={style}
     >
-      {textareaEl}
+      <textarea
+        ref={ref}
+        id={id ?? field?.id}
+        rows={rows}
+        disabled={isDisabled}
+        required={isRequired}
+        aria-invalid={isInvalid || undefined}
+        aria-describedby={describedBy}
+        className={cx(
+          'ms-textarea',
+          'ms-textarea--embedded',
+          `ms-textarea--resize-${resize}`,
+          isInvalid && 'ms-textarea--invalid',
+        )}
+        {...rest}
+      />
     </div>
   );
 });

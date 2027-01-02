@@ -37,7 +37,7 @@ export const masitasConfig = {
   description:
     'Componentes React con identidad pixel art. Instalalos de a uno con el CLI o usalos como paquete npm.',
   license: 'MIT',
-  fontAttribution: 'Tipografía Silkscreen (SIL OFL 1.1)',
+  fontAttribution: 'Tipografías Silkscreen y Quicksand (SIL OFL 1.1)',
 
   /** Dominio, repositorio y URLs públicas */
   domain: DOMAIN,
@@ -72,7 +72,7 @@ export const masitasConfig = {
     themeStorageKey: 'masitas-theme',
     defaultTheme: 'system' as 'light' | 'dark' | 'system',
     cornersStorageKey: 'masitas-corners',
-    defaultCorners: 'pixel' as 'sharp' | 'pixel' | 'pixel-lg',
+    defaultCorners: 'pixel' as 'sharp' | 'pixel' | 'pixel-lg' | 'pixel-xl' | 'pill' | 'circle',
     defaultPixelSize: scales.px,
     pixelScaleOptions: [
       { value: '2px', label: 'px: 2px' },

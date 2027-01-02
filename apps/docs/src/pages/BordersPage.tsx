@@ -88,7 +88,7 @@ export function BordersPage() {
   // Para contenedores rectangulares grandes evitamos forzar aspect-ratio: 1 cuando el usuario prueba 'circle'
   const boxCorner: CornerStyle = corner === 'circle' ? 'pixel-xl' : corner;
 
-  const usageCode = `// 1. Prop nativa \`corners\` y \`borderStyle\` en 27 componentes clave:
+  const usageCode = `// 1. Prop nativa \`corners\` y \`borderStyle\` en 33 componentes clave:
 <Button corners="${corner}" borderStyle="${borderStyle}">Iniciar partida</Button>
 <Card corners="${boxCorner}" borderStyle="${borderStyle}">...</Card>
 <Avatar name="MasitasIA" corners="circle" borderStyle="${borderStyle}" />
@@ -109,7 +109,7 @@ export function BordersPage() {
       <Stack gap={2}>
         <Flex gap={2} wrap="wrap" align="center">
           <Badge tone="primary" corners={boxCorner} borderStyle={borderStyle}>
-            LABORATORIO DE BORDES v0.7.0
+            LABORATORIO DE BORDES PIXEL ART
           </Badge>
           <Badge tone="secondary" corners="pill">
             6 FORMAS · 5 ESTILOS · 100% CSS PURO

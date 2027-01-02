@@ -162,7 +162,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             />
             <Alert tone="info" title="Next.js Pages Router">
               Si usás el antiguo <strong>Pages Router</strong>, inicializá con{' '}
-              <code>npx masitasui init --no-css-auto-import</code> e importá{' '}
+              <code>{masitasConfig.cliCommand} init --no-css-auto-import</code> e importá{' '}
               <code>tokens.css</code> y <code>components.css</code> en <code>pages/_app.tsx</code>{' '}
               para respetar la regla de CSS global de Next.js.
             </Alert>
@@ -343,14 +343,20 @@ import { Starfield } from '${masitasConfig.packageName}/starfield';`}
           variante JSX pre-formateada con Prettier de cada componente y utilidad.
         </AccordionItem>
         <AccordionItem title="¿Cómo concentro todo el CSS en un único archivo?">
-          Inicializá con <code>npx masitasui init --no-css-auto-import</code> (o poné{' '}
+          Inicializá con <code>{masitasConfig.cliCommand} init --no-css-auto-import</code> (o poné{' '}
           <code>&quot;autoImport&quot;: false</code> en <code>masitas.json</code>). El CLI quitará
           los imports locales de CSS en los componentes y agregará cada hoja a{' '}
           <code>styles/masitas/components.css</code>.
         </AccordionItem>
         <AccordionItem title="¿Cómo verifico actualizaciones sin perder mis cambios?">
-          Ejecutá <code>npx masitasui diff</code>: compara el hash de tus archivos en disco contra
+          Ejecutá <code>{masitasConfig.cliCommand} diff</code>: compara el hash de tus archivos en disco contra
           la versión instalada y contra la última versión publicada en el registry.
+        </AccordionItem>
+        <AccordionItem title="¿Qué requisitos de Node.js y navegadores tiene?">
+          El paquete <code>{masitasConfig.packageName}</code> requiere <strong>React ≥ 18</strong>,{' '}
+          <strong>Node.js ≥ 18.17</strong> (recomendado Node 20/22 LTS para el CLI) y funciona en
+          todos los navegadores modernos con degradación progresiva automática para{' '}
+          <code>light-dark()</code>, <code>@layer</code> y <code>&lt;dialog&gt;</code>.
         </AccordionItem>
       </Accordion>
 

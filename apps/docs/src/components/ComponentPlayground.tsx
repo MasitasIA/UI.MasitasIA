@@ -5,8 +5,10 @@ import {
   BentoItem,
   Button,
   DropdownItem,
+  Flex,
   FormField,
   Input,
+  MasitasProvider,
   PixelBarChart,
   PixelIcon,
   Radio,
@@ -21,6 +23,7 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
+  createTheme,
 } from 'masitasui';
 import masitasConfig from '@masitasui/config';
 import type { DocsCatalogItem } from '../generated/catalog';
@@ -264,12 +267,14 @@ function buildExtraProps(
   }
 }
 
-function serializeJsx(
+/** Genera código JSX y módulo completo (con imports y props compuestas) sin omitir children/options. */
+function serializeFullDemo(
+  itemName: string,
   componentName: string,
   values: Record<string, string | number | boolean>,
   defaults: Record<string, string | number | boolean>,
   childrenProp?: string,
-): string {
+): { snippet: string; fullModule: string } {
   const attrParts: string[] = [];
   let childValue: string | undefined;
 
@@ -288,11 +293,247 @@ function serializeJsx(
     }
   }
 
-  const attrs = attrParts.length > 0 ? ` ${attrParts.join(' ')}` : '';
-  if (childValue !== undefined) {
-    return `<${componentName}${attrs}>${childValue}</${componentName}>`;
+  const imports = new Set<string>([componentName]);
+  let extraAttrs = '';
+  let bodyChildren = childValue;
+  let preamble = '';
+
+  switch (itemName) {
+    case 'icon-button':
+      imports.add('PixelIcon');
+      extraAttrs = ' icon={<PixelIcon name="heart" size={16} />}';
+      break;
+    case 'select':
+      extraAttrs =
+        ' aria-label="Selector" options={[{ value: "casual", label: "Casual" }, { value: "normal", label: "Normal" }, { value: "hardcore", label: "Hardcore" }]}';
+      break;
+    case 'tooltip':
+      imports.add('Button');
+      bodyChildren = '\n      <Button variant="outline" size="sm">Pasá el cursor o enfocá</Button>\n    ';
+      break;
+    case 'form-field':
+      imports.add('Input');
+      bodyChildren = '\n      <Input placeholder="masita_99" />\n    ';
+      break;
+    case 'accordion':
+      imports.add('AccordionItem');
+      bodyChildren =
+        '\n      <AccordionItem title="¿Qué incluye?" open>Código fuente limpio listo para editar.</AccordionItem>\n      <AccordionItem title="¿Tiene dependencias?">Ninguna. Solo React y CSS puro.</AccordionItem>\n    ';
+      break;
+    case 'pagination':
+      preamble = '  const [page, setPage] = useState(3);\n';
+      extraAttrs = ' page={page} onPageChange={setPage}';
+      break;
+    case 'sidebar':
+      imports.add('SidebarSection');
+      imports.add('SidebarItem');
+      imports.add('PixelIcon');
+      bodyChildren =
+        '\n      <SidebarSection title="Navegación">\n        <SidebarItem active icon={<PixelIcon name="home" size={14} />}>Inicio</SidebarItem>\n        <SidebarItem icon={<PixelIcon name="sparkles" size={14} />}>Catálogo</SidebarItem>\n      </SidebarSection>\n    ';
+      break;
+    case 'table':
+      ['TableHead', 'TableBody', 'TableRow', 'TableHeaderCell', 'TableCell', 'Badge'].forEach((s) =>
+        imports.add(s),
+      );
+      bodyChildren =
+        '\n      <TableHead><TableRow><TableHeaderCell>Jugador</TableHeaderCell><TableHeaderCell>Rango</TableHeaderCell></TableRow></TableHead>\n      <TableBody><TableRow><TableCell>Ada_8bit</TableCell><TableCell><Badge tone="primary">S+</Badge></TableCell></TableRow></TableBody>\n    ';
+      break;
+    case 'heatmap-grid':
+      preamble =
+        '  const cells = Array.from({ length: 28 }, (_, i) => ({ label: `Día ${i + 1}`, value: (i * 5) % 9 }));\n';
+      extraAttrs = ' cells={cells}';
+      break;
+    case 'charts-container':
+      imports.add('PixelBarChart');
+      bodyChildren =
+        '\n      <PixelBarChart data={[{ label: "Lun", value: 42 }, { label: "Mar", value: 68 }, { label: "Mié", value: 91 }]} height={140} />\n    ';
+      break;
+    case 'click-particles':
+      imports.add('Button');
+      bodyChildren = '\n      <Button variant="secondary">¡Hacé clic acá!</Button>\n    ';
+      break;
+    case 'flex':
+    case 'stack':
+    case 'grid':
+      imports.add('Badge');
+      bodyChildren =
+        '\n      <Badge tone="primary">Bloque A</Badge>\n      <Badge tone="secondary">Bloque B</Badge>\n      <Badge tone="accent">Bloque C</Badge>\n    ';
+      break;
+    case 'bento-grid':
+      imports.add('BentoItem');
+      bodyChildren =
+        '\n      <BentoItem title="Celda 1" description="Resumen rápido" />\n      <BentoItem title="Celda 2" description="Métricas clave" tone="primary" />\n      <BentoItem title="Celda 3" description="Acciones" tone="accent" />\n    ';
+      break;
+    case 'radio':
+      imports.add('Radio');
+      extraAttrs = ' defaultValue="cli"';
+      bodyChildren =
+        '\n      <Radio value="cli" label="CLI + Registry" />\n      <Radio value="npm" label="Paquete npm" />\n    ';
+      break;
+    case 'dropdown-menu':
+      imports.add('DropdownItem');
+      imports.add('PixelIcon');
+      bodyChildren =
+        '\n      <DropdownItem icon={<PixelIcon name="copy" size={14} />}>Duplicar</DropdownItem>\n      <DropdownItem icon={<PixelIcon name="settings" size={14} />}>Preferencias</DropdownItem>\n    ';
+      break;
+    case 'pixel-sprite':
+      preamble =
+        '  const frames = [["..###..",".#CCC#.","#CRCRC#",".#CCC#.","..###.."]];\n  const colors = { "#": "var(--ms-color-border)", C: "var(--ms-color-secondary)", R: "var(--ms-color-primary)" };\n';
+      extraAttrs = ' frames={frames} colors={colors} label="Masita animada"';
+      break;
+    default:
+      break;
   }
-  return `<${componentName}${attrs} />`;
+
+  const attrs = `${attrParts.length > 0 ? ` ${attrParts.join(' ')}` : ''}${extraAttrs}`;
+  const snippet =
+    bodyChildren !== undefined
+      ? `<${componentName}${attrs}>${bodyChildren}</${componentName}>`
+      : `<${componentName}${attrs} />`;
+
+  const importList = Array.from(imports).join(', ');
+  const reactImport = preamble.includes('useState') ? "import { useState } from 'react';\n" : '';
+  const fullModule = `${reactImport}import { ${importList} } from '${masitasConfig.packageName}';\n\nexport default function Demo() {\n${preamble}  return (\n    ${snippet}\n  );\n}`;
+
+  return { snippet, fullModule };
+}
+
+interface AxisValue {
+  label: string;
+  propOverride?: Record<string, unknown>;
+  themeOverride?: 'light' | 'dark';
+  pxOverride?: number;
+}
+
+function resolveAxisValues(
+  axisId: string,
+  selectControls: ReadonlyArray<readonly [string, readonly string[]]>,
+  booleanControls: readonly string[],
+): AxisValue[] {
+  if (axisId === '__none__') return [{ label: 'Base' }];
+  if (axisId === '__theme__') {
+    return [
+      { label: 'Claro', themeOverride: 'light' },
+      { label: 'Oscuro', themeOverride: 'dark' },
+    ];
+  }
+  if (axisId === '__px__') {
+    return [
+      { label: 'px: 2px', pxOverride: 2 },
+      { label: 'px: 3px', pxOverride: 3 },
+      { label: 'px: 4px', pxOverride: 4 },
+    ];
+  }
+  if (axisId === '__states__') {
+    const states: AxisValue[] = [{ label: 'normal', propOverride: {} }];
+    for (const b of booleanControls.slice(0, 4)) {
+      states.push({ label: `${b}={true}`, propOverride: { [b]: true } });
+    }
+    return states;
+  }
+  const found = selectControls.find(([k]) => k === axisId);
+  if (found) {
+    return found[1].slice(0, 6).map((opt) => ({
+      label: `${axisId}="${opt}"`,
+      propOverride: { [axisId]: opt },
+    }));
+  }
+  return [{ label: 'Base' }];
+}
+
+/** Comparador de entorno para componentes sin `item.playground` (cubre el 100% del catálogo). */
+function EnvironmentComparatorFallback({
+  item,
+  onSendToEditor,
+}: {
+  item: DocsCatalogItem;
+  onSendToEditor?: (code: string) => void;
+}) {
+  const [ExampleComp, setExampleComp] = useState<ComponentType | null>(null);
+  const [px, setPx] = useState<number>(2);
+  const firstExample = item.examples[0];
+
+  useEffect(() => {
+    if (!firstExample) return;
+    let active = true;
+    firstExample
+      .load()
+      .then((mod) => {
+        if (active) setExampleComp(() => mod.default);
+      })
+      .catch(() => {
+        // Silencioso: el ejemplo principal ya maneja errores en la sección de demostraciones
+      });
+    return () => {
+      active = false;
+    };
+  }, [firstExample]);
+
+  const customTheme = useMemo(() => createTheme({ px }), [px]);
+
+  return (
+    <div className="docs-env-compare">
+      <Flex align="center" justify="between" wrap="wrap" gap={2} style={{ marginBottom: 12 }}>
+        <Flex align="center" gap={2} wrap="wrap">
+          <Badge tone="info">COMPARADOR CLARO / OSCURO</Badge>
+          <span style={{ fontSize: 13, color: 'var(--ms-color-text-muted)' }}>
+            Compará <strong>{item.title}</strong> en modo claro y oscuro ajustando la escala{' '}
+            <code>--ms-px</code>.
+          </span>
+        </Flex>
+        <Flex align="center" gap={2} wrap="wrap">
+          <div style={{ width: 120 }}>
+            <Select
+              size="sm"
+              aria-label="Escala de píxel para comparar"
+              value={String(px)}
+              onChange={(e) => setPx(Number(e.target.value))}
+              options={[
+                { value: '2', label: 'px: 2px' },
+                { value: '3', label: 'px: 3px' },
+                { value: '4', label: 'px: 4px' },
+              ]}
+            />
+          </div>
+          {onSendToEditor && firstExample && (
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => onSendToEditor(firstExample.code.trim())}
+            >
+              Abrir en el editor en tiempo real ↑
+            </Button>
+          )}
+        </Flex>
+      </Flex>
+
+      <div className="docs-compare-split">
+        <MasitasProvider scope="local" defaultTheme="light" customTheme={customTheme}>
+          <div className="docs-compare-split__pane">
+            <div className="docs-compare-split__head">
+              <span>MODO CLARO</span>
+              <code>--ms-px: {px}px</code>
+            </div>
+            <div className="docs-compare-split__body">
+              {ExampleComp ? <ExampleComp /> : <Spinner label="Cargando vista…" />}
+            </div>
+          </div>
+        </MasitasProvider>
+
+        <MasitasProvider scope="local" defaultTheme="dark" customTheme={customTheme}>
+          <div className="docs-compare-split__pane">
+            <div className="docs-compare-split__head">
+              <span>MODO OSCURO</span>
+              <code>--ms-px: {px}px</code>
+            </div>
+            <div className="docs-compare-split__body">
+              {ExampleComp ? <ExampleComp /> : <Spinner label="Cargando vista…" />}
+            </div>
+          </div>
+        </MasitasProvider>
+      </div>
+    </div>
+  );
 }
 
 export function ComponentPlayground({
@@ -311,6 +552,30 @@ export function ComponentPlayground({
   const [loadedComp, setLoadedComp] = useState<ComponentType<Record<string, unknown>> | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [showMatrix, setShowMatrix] = useState(false);
+
+  const selectControls = useMemo(() => {
+    if (!pg) return [] as Array<[string, readonly string[]]>;
+    return Object.entries(pg.controls)
+      .filter(([, c]) => c.type === 'select')
+      .map(([k, c]) => [k, (c as { type: 'select'; options: readonly string[] }).options] as const);
+  }, [pg]);
+
+  const booleanControls = useMemo(() => {
+    if (!pg) return [] as string[];
+    return Object.entries(pg.controls)
+      .filter(([, c]) => c.type === 'boolean')
+      .map(([k]) => k);
+  }, [pg]);
+
+  const defaultXAxis = selectControls[0]?.[0] ?? '__theme__';
+  const defaultYAxis =
+    selectControls[1]?.[0] ?? (booleanControls.length > 0 ? '__states__' : '__theme__');
+
+  const [xAxis, setXAxis] = useState<string>(defaultXAxis);
+  const [yAxis, setYAxis] = useState<string>(
+    defaultYAxis === defaultXAxis ? '__none__' : defaultYAxis,
+  );
+
   const isAnimation = item.category === 'animations';
 
   useEffect(() => {
@@ -334,38 +599,23 @@ export function ComponentPlayground({
     };
   }, [item, pg]);
 
-  const matrixCells = useMemo<Array<{ label: string; overrides: Record<string, unknown> }>>(() => {
-    if (!pg) return [];
-    const cells: Array<{ label: string; overrides: Record<string, unknown> }> = [];
-    const entries = Object.entries(pg.controls);
-    const primarySelect =
-      entries.find(([k, c]) => c.type === 'select' && ['variant', 'tone', 'rarity'].includes(k)) ??
-      entries.find(([, c]) => c.type === 'select');
+  const xValues = useMemo(
+    () => resolveAxisValues(xAxis, selectControls, booleanControls),
+    [xAxis, selectControls, booleanControls],
+  );
+  const yValues = useMemo(
+    () => resolveAxisValues(yAxis, selectControls, booleanControls),
+    [yAxis, selectControls, booleanControls],
+  );
 
-    if (primarySelect && primarySelect[1].type === 'select') {
-      const [propName, ctrl] = primarySelect;
-      for (const opt of ctrl.options.slice(0, 6)) {
-        cells.push({ label: `${propName}="${opt}"`, overrides: { [propName]: opt } });
-      }
-    }
+  const serialized = useMemo(() => {
+    if (!pg) return { snippet: '', fullModule: '' };
+    return serializeFullDemo(item.name, pg.component, values, pg.defaults, pg.childrenProp);
+  }, [item.name, pg, values]);
 
-    const stateBooleans = entries.filter(
-      ([k, c]) =>
-        c.type === 'boolean' &&
-        ['disabled', 'loading', 'invalid', 'checked', 'dot', 'interactive', 'striped'].includes(k),
-    );
-    for (const [propName] of stateBooleans.slice(0, 4)) {
-      cells.push({ label: `${propName}={true}`, overrides: { [propName]: true } });
-    }
-    return cells.slice(0, 10);
-  }, [pg]);
-
-  const snippet = useMemo(() => {
-    if (!pg) return '';
-    return serializeJsx(pg.component, values, pg.defaults, pg.childrenProp);
-  }, [pg, values]);
-
-  if (!pg) return null;
+  if (!pg) {
+    return <EnvironmentComparatorFallback item={item} onSendToEditor={onSendToEditor} />;
+  }
 
   const TargetComponent = loadedComp;
 
@@ -381,6 +631,40 @@ export function ComponentPlayground({
     ...(fallbackChildren !== undefined && values.children === undefined
       ? { children: fallbackChildren }
       : {}),
+  };
+
+  const axisOptions = [
+    ...selectControls.map(([k]) => ({ value: k, label: `Prop: ${k}` })),
+    ...(booleanControls.length > 0 ? [{ value: '__states__', label: 'Estados (booleanos)' }] : []),
+    { value: '__theme__', label: 'Tema (Claro / Oscuro)' },
+    { value: '__px__', label: 'Escala (--ms-px)' },
+  ];
+
+  const yAxisOptions = [{ value: '__none__', label: 'Sin eje Y (1D)' }, ...axisOptions];
+
+  const renderCell = (xv: AxisValue, yv: AxisValue) => {
+    if (!TargetComponent) return null;
+    const cellProps = {
+      ...mergedProps,
+      ...(xv.propOverride ?? {}),
+      ...(yv.propOverride ?? {}),
+    };
+    const theme = yv.themeOverride ?? xv.themeOverride;
+    const px = yv.pxOverride ?? xv.pxOverride;
+    const node = <TargetComponent {...cellProps} />;
+
+    if (theme || px) {
+      return (
+        <MasitasProvider
+          scope="local"
+          defaultTheme={theme ?? 'light'}
+          customTheme={px ? createTheme({ px }) : undefined}
+        >
+          <div className="docs-matrix-cell__themed">{node}</div>
+        </MasitasProvider>
+      );
+    }
+    return node;
   };
 
   return (
@@ -506,23 +790,20 @@ export function ComponentPlayground({
           })}
         </div>
       </div>
+
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <CodeBlock label="JSX GENERADO" code={snippet} />
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <CodeBlock label="JSX GENERADO (SINCRONIZADO)" code={serialized.snippet} />
+        <Flex wrap="wrap" gap={2} align="center">
           {onSendToEditor && (
             <Button
               size="sm"
               variant="secondary"
-              onClick={() =>
-                onSendToEditor(
-                  `import { ${pg.component} } from '${masitasConfig.packageName}';\n\nexport default function Demo() {\n  return (\n    ${snippet}\n  );\n}`,
-                )
-              }
+              onClick={() => onSendToEditor(serialized.fullModule)}
             >
               Abrir en el editor en tiempo real ↑
             </Button>
           )}
-          {matrixCells.length > 1 && TargetComponent && (
+          {TargetComponent && (
             <Button
               size="sm"
               variant={showMatrix ? 'primary' : 'outline'}
@@ -530,21 +811,87 @@ export function ComponentPlayground({
               onClick={() => setShowMatrix((v) => !v)}
             >
               {showMatrix
-                ? 'Ocultar comparativa de variantes y estados'
-                : `Comparar variantes y estados (${matrixCells.length})`}
+                ? 'Ocultar comparador visual 2D'
+                : `Comparar variantes, estados y temas (${xValues.length * yValues.length})`}
             </Button>
           )}
-        </div>
-        {showMatrix && TargetComponent && matrixCells.length > 1 && (
-          <div className="docs-matrix-grid">
-            {matrixCells.map((cell) => (
-              <div key={cell.label} className="docs-matrix-cell">
-                <div className="docs-matrix-cell__label">{cell.label}</div>
-                <div className="docs-matrix-cell__stage">
-                  <TargetComponent {...mergedProps} {...cell.overrides} />
+        </Flex>
+
+        {showMatrix && TargetComponent && (
+          <div className="docs-comparator">
+            <Flex
+              gap={3}
+              wrap="wrap"
+              align="end"
+              justify="between"
+              className="docs-comparator__bar"
+            >
+              <Flex gap={3} wrap="wrap" align="end">
+                <div style={{ minWidth: 180 }}>
+                  <FormField label="Eje X (columnas)">
+                    <Select
+                      size="sm"
+                      value={xAxis}
+                      onChange={(e) => setXAxis(e.target.value)}
+                      options={axisOptions}
+                    />
+                  </FormField>
                 </div>
+                <div style={{ minWidth: 180 }}>
+                  <FormField label="Eje Y (filas)">
+                    <Select
+                      size="sm"
+                      value={yAxis}
+                      onChange={(e) => setYAxis(e.target.value)}
+                      options={yAxisOptions}
+                    />
+                  </FormField>
+                </div>
+              </Flex>
+              <Badge tone="neutral">
+                {xValues.length} × {yValues.length} = {xValues.length * yValues.length} vistas
+              </Badge>
+            </Flex>
+
+            {yAxis === '__none__' ? (
+              <div className="docs-matrix-grid">
+                {xValues.map((xv) => (
+                  <div key={xv.label} className="docs-matrix-cell">
+                    <div className="docs-matrix-cell__label">{xv.label}</div>
+                    <div className="docs-matrix-cell__stage">
+                      {renderCell(xv, { label: 'Base' })}
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            ) : (
+              <div className="docs-matrix-2d-wrap">
+                <table className="docs-matrix-2d">
+                  <thead>
+                    <tr>
+                      <th scope="col">Eje Y \ Eje X</th>
+                      {xValues.map((xv) => (
+                        <th key={xv.label} scope="col">
+                          {xv.label}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {yValues.map((yv) => (
+                      <tr key={yv.label}>
+                        <th scope="row">{yv.label}</th>
+                        {xValues.map((xv) => (
+                          <td key={`${yv.label}-${xv.label}`}>
+                            <div className="docs-matrix-cell__stage">{renderCell(xv, yv)}</div>
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         )}
       </div>

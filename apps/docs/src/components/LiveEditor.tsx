@@ -1,6 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Alert, Badge, Button, Flex, PixelIcon, Select, useTheme, useToast } from 'masitasui';
+import { Alert, Badge, Button, Flex, PixelIcon, Select, useTheme } from 'masitasui';
 import type { DocsCatalogItem } from '../generated/catalog';
+import { useDocsSettings } from '../lib/docs-settings';
+import { useCopyToClipboard } from '../lib/useCopyToClipboard';
+import { validateLiveCss } from '../sandbox/transform-live-css';
+import { CodeEditor } from './CodeEditor';
 
 type TransformFn = (
   code: string,
@@ -14,13 +18,22 @@ type TransformFn = (
 
 type SandboxStatus = 'booting' | 'compiling' | 'running' | 'error' | 'resetting';
 
+type ViewportPreset = 'fluid' | 'mobile' | 'tablet' | 'desktop' | 'custom';
+
+const VIEWPORT_WIDTHS: Record<Exclude<ViewportPreset, 'fluid' | 'custom'>, number> = {
+  mobile: 375,
+  tablet: 768,
+  desktop: 1280,
+};
+
 const EXECUTION_TIMEOUT_MS = 3500;
+const COMPILE_DEBOUNCE_MS = 180;
 
 function prepareSource(raw: string): string {
-  const withoutImports = raw.replace(
-    /^\s*import\s+(?:type\s+)?[\s\S]*?\s+from\s+['"][^'"]+['"];?\s*$/gm,
-    '',
-  );
+  // Quita imports de módulos y side-effect imports (`import './x.css';`)
+  const withoutImports = raw
+    .replace(/^\s*import\s+(?:type\s+)?[\s\S]*?\s+from\s+['"][^'"]+['"];?\s*$/gm, '')
+    .replace(/^\s*import\s+['"][^'"]+['"];?\s*$/gm, '');
 
   if (/export\s+default\s+function\s+[A-Za-z0-9_$]+/.test(withoutImports)) {
     return withoutImports.replace(
@@ -31,6 +44,11 @@ function prepareSource(raw: string): string {
   if (/export\s+default\s+/.test(withoutImports)) {
     return withoutImports.replace(/export\s+default\s+/, 'const __LiveDefault = ');
   }
+  // Soporte para `export function Demo() { ... }`
+  const namedFn = withoutImports.match(/export\s+function\s+([A-Za-z0-9_$]+)/);
+  if (namedFn) {
+    return `${withoutImports.replace(/export\s+function\s+/, 'function ')}\nconst __LiveDefault = ${namedFn[1]};`;
+  }
   return `const __LiveDefault = () => (${withoutImports.trim()});`;
 }
 
@@ -40,7 +58,7 @@ function buildInitialCss(item: DocsCatalogItem): string {
       ? `\n/* Variables propias de ${item.title}: ${item.cssVars.map((v) => v.name).join(', ')} */\n`
       : '';
   return `/* Editá cualquier valor para ver el cambio al instante */${varList}.live-scope {
-  --ms-px: 2px;
+  /* --ms-px: 3px; */
 }
 `;
 }
@@ -49,6 +67,8 @@ function defaultValueForCssVar(varName: string): string {
   if (/(depth|width|size|radius|px|gap|pad)/.test(varName)) return '4px';
   if (/(fg|text|contrast)/.test(varName)) return '#ffffff';
   if (/(border)/.test(varName)) return '#6f3bbf';
+  if (/(opacity)/.test(varName)) return '0.85';
+  if (/(duration|speed)/.test(varName)) return '240ms';
   return '#6f3bbf';
 }
 
@@ -76,13 +96,14 @@ function createChannelId(baseId: string): string {
 
 export function LiveEditor({
   item,
-  initialOverride,
+  externalSeed,
 }: {
   item: DocsCatalogItem;
-  initialOverride?: string | null;
+  externalSeed?: { key: number; code: string | null };
 }) {
-  const { toast } = useToast();
+  const { copy } = useCopyToClipboard();
   const { resolvedTheme, corners, cornersScope } = useTheme();
+  const { pxScale } = useDocsSettings();
   const rawId = useId().replace(/:/g, '');
   const scopeId = `ms-live-${rawId}`;
 
@@ -91,10 +112,16 @@ export function LiveEditor({
     item.examples[exampleIdx]?.code.trim() ??
     `import { ${item.api[0]?.name ?? item.title} } from 'masitasui';\n\nexport default function Demo() {\n  return <${item.api[0]?.name ?? item.title} />;\n}`;
 
-  const [code, setCode] = useState(() => initialOverride?.trim() || defaultExampleCode);
+  const [code, setCode] = useState(() => defaultExampleCode);
+  const [debouncedCode, setDebouncedCode] = useState(() => defaultExampleCode);
+  const [appliedSeedKey, setAppliedSeedKey] = useState(0);
   const [cssCode, setCssCode] = useState(() => buildInitialCss(item));
   const [activeTab, setActiveTab] = useState<'tsx' | 'css'>('tsx');
   const [previewTheme, setPreviewTheme] = useState<'inherit' | 'light' | 'dark'>('inherit');
+  const [viewportPreset, setViewportPreset] = useState<ViewportPreset>('fluid');
+  const [customWidth, setCustomWidth] = useState<number>(480);
+  const [stackedLayout, setStackedLayout] = useState(false);
+
   const [transformFn, setTransformFn] = useState<TransformFn | null>(null);
   const [compilerError, setCompilerError] = useState<string | null>(null);
 
@@ -109,6 +136,22 @@ export function LiveEditor({
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const runCounterRef = useRef(0);
   const timeoutRef = useRef<number | null>(null);
+
+  // Recibe código desde ComponentPlayground sin destruir el iframe ni perder el CSS en vivo
+  if (externalSeed && externalSeed.key > 0 && externalSeed.key !== appliedSeedKey && externalSeed.code) {
+    setAppliedSeedKey(externalSeed.key);
+    setCode(externalSeed.code);
+    setDebouncedCode(externalSeed.code);
+    setActiveTab('tsx');
+  }
+
+  // Debounce en edición de TSX para evitar recompilar en cada tecla
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedCode(code);
+    }, COMPILE_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [code]);
 
   useEffect(() => {
     let mounted = true;
@@ -128,11 +171,13 @@ export function LiveEditor({
     };
   }, []);
 
+  const cssError = useMemo(() => validateLiveCss(cssCode), [cssCode]);
+
   const compiled = useMemo<{ js: string | null; error: string | null }>(() => {
     if (compilerError) return { js: null, error: compilerError };
     if (!transformFn) return { js: null, error: null };
     try {
-      const prepared = prepareSource(code);
+      const prepared = prepareSource(debouncedCode);
       const { code: js } = transformFn(prepared, {
         transforms: ['typescript', 'jsx'],
         jsxRuntime: 'classic',
@@ -146,10 +191,10 @@ export function LiveEditor({
         error: err instanceof Error ? err.message : String(err),
       };
     }
-  }, [code, compilerError, transformFn]);
+  }, [debouncedCode, compilerError, transformFn]);
 
   const effectiveTheme = previewTheme === 'inherit' ? resolvedTheme : previewTheme;
-  const renderKey = `${sandboxEpoch}:${effectiveTheme}:${corners}:${cornersScope}:${code}`;
+  const renderKey = `${sandboxEpoch}:${effectiveTheme}:${corners}:${cornersScope}:${debouncedCode}`;
   const renderKeyRef = useRef(renderKey);
   const cssCodeRef = useRef(cssCode);
 
@@ -216,8 +261,6 @@ export function LiveEditor({
 
     const nextRunId = ++runCounterRef.current;
     const expectedKey = renderKey;
-    const pxScale =
-      getComputedStyle(document.documentElement).getPropertyValue('--ms-px').trim() || '2px';
 
     iframeRef.current.contentWindow.postMessage(
       {
@@ -250,13 +293,21 @@ export function LiveEditor({
         timeoutRef.current = null;
       }
     };
-  }, [channelId, compiled.error, compiled.js, corners, cornersScope, effectiveTheme, renderKey, sandboxReady]);
+  }, [
+    channelId,
+    compiled.error,
+    compiled.js,
+    corners,
+    cornersScope,
+    effectiveTheme,
+    pxScale,
+    renderKey,
+    sandboxReady,
+  ]);
 
-  // Actualización instantánea de CSS en vivo sin re-montar el árbol React del sandbox
+  // Actualización instantánea de CSS en vivo y `--ms-px` sin re-montar React en el sandbox
   useEffect(() => {
-    if (!sandboxReady || !iframeRef.current?.contentWindow) return;
-    const pxScale =
-      getComputedStyle(document.documentElement).getPropertyValue('--ms-px').trim() || '2px';
+    if (!sandboxReady || !iframeRef.current?.contentWindow || cssError) return;
     iframeRef.current.contentWindow.postMessage(
       {
         type: 'css',
@@ -266,10 +317,12 @@ export function LiveEditor({
       },
       '*',
     );
-  }, [channelId, cssCode, sandboxReady]);
+  }, [channelId, cssCode, cssError, pxScale, sandboxReady]);
 
   const activeError =
-    compiled.error ?? (runtimeError?.key === renderKey ? runtimeError.message : null);
+    compiled.error ??
+    (activeTab === 'css' && cssError ? cssError : null) ??
+    (runtimeError?.key === renderKey ? runtimeError.message : null);
 
   const status: SandboxStatus = isResetting
     ? 'resetting'
@@ -292,28 +345,18 @@ export function LiveEditor({
 
   const handleReset = () => {
     setCode(defaultExampleCode);
+    setDebouncedCode(defaultExampleCode);
     setCssCode(buildInitialCss(item));
+    setViewportPreset('fluid');
     restartSandbox();
   };
 
-  const handleCopy = async () => {
+  const handleCopy = () => {
     const text = activeTab === 'tsx' ? code : cssCode;
-    try {
-      await navigator.clipboard.writeText(text);
-      toast({
-        tone: 'success',
-        title: 'Código copiado',
-        description: `${activeTab.toUpperCase()} copiado desde el editor en vivo.`,
-        duration: 2000,
-      });
-    } catch {
-      toast({
-        tone: 'danger',
-        title: 'No se pudo copiar',
-        description: 'Tu navegador bloqueó el acceso al portapapeles. Copiá el texto manualmente.',
-        duration: 3000,
-      });
-    }
+    void copy(text, {
+      title: 'Código copiado',
+      description: `${activeTab.toUpperCase()} copiado desde el editor en vivo.`,
+    });
   };
 
   const statusMeta: Record<
@@ -330,16 +373,26 @@ export function LiveEditor({
   const activeStatus = statusMeta[status];
   const sandboxSrc = `${import.meta.env.BASE_URL}sandbox.html?channel=${encodeURIComponent(channelId)}`;
 
+  const targetWidthPx: number | null =
+    viewportPreset === 'fluid'
+      ? null
+      : viewportPreset === 'custom'
+        ? Math.min(1440, Math.max(280, customWidth))
+        : VIEWPORT_WIDTHS[viewportPreset];
+
+  const isWideViewport = targetWidthPx !== null && targetWidthPx >= 768;
+
   return (
     <div className="docs-live">
       <div className="docs-live__bar">
-        <Flex gap={2} align="center" wrap="wrap">
+        <Flex gap={2} align="center" wrap="wrap" role="group" aria-label="Modo del editor">
           <Badge tone={activeStatus.tone} dot>
             {activeStatus.label}
           </Badge>
           <Button
             size="sm"
             variant={activeTab === 'tsx' ? 'primary' : 'outline'}
+            aria-pressed={activeTab === 'tsx'}
             onClick={() => setActiveTab('tsx')}
           >
             TSX / JSX
@@ -347,6 +400,7 @@ export function LiveEditor({
           <Button
             size="sm"
             variant={activeTab === 'css' ? 'primary' : 'outline'}
+            aria-pressed={activeTab === 'css'}
             onClick={() => setActiveTab('css')}
           >
             CSS en vivo
@@ -361,7 +415,10 @@ export function LiveEditor({
                   const idx = Number(e.target.value);
                   setExampleIdx(idx);
                   const next = item.examples[idx]?.code.trim();
-                  if (next) setCode(next);
+                  if (next) {
+                    setCode(next);
+                    setDebouncedCode(next);
+                  }
                 }}
                 options={item.examples.map((ex, i) => ({ value: String(i), label: ex.title }))}
               />
@@ -384,6 +441,14 @@ export function LiveEditor({
           </Button>
           <Button
             size="sm"
+            variant="ghost"
+            aria-pressed={stackedLayout || isWideViewport}
+            onClick={() => setStackedLayout((v) => !v)}
+          >
+            {stackedLayout ? 'Lado a lado' : 'Apilar'}
+          </Button>
+          <Button
+            size="sm"
             variant="outline"
             leftIcon={<PixelIcon name="copy" size={13} />}
             onClick={handleCopy}
@@ -399,33 +464,96 @@ export function LiveEditor({
         </Flex>
       </div>
 
-      <div className="docs-live__grid">
+      {/* Barra de Responsive Preview */}
+      <div className="docs-live__viewport-bar" role="group" aria-label="Vista previa responsive">
+        <Flex gap={1} align="center" wrap="wrap">
+          <span className="docs-live__css-tools-label">Viewport:</span>
+          {(
+            [
+              { id: 'fluid', label: 'Fluido' },
+              { id: 'mobile', label: 'Móvil (375px)' },
+              { id: 'tablet', label: 'Tablet (768px)' },
+              { id: 'desktop', label: 'Escritorio (1280px)' },
+              { id: 'custom', label: 'Personalizado' },
+            ] as const
+          ).map((vp) => (
+            <Button
+              key={vp.id}
+              size="sm"
+              variant={viewportPreset === vp.id ? 'secondary' : 'ghost'}
+              aria-pressed={viewportPreset === vp.id}
+              onClick={() => setViewportPreset(vp.id)}
+            >
+              {vp.label}
+            </Button>
+          ))}
+          {viewportPreset === 'custom' && (
+            <label className="docs-live__custom-width">
+              <span className="docs-live__sr">Ancho personalizado en píxeles</span>
+              <input
+                type="number"
+                min={280}
+                max={1440}
+                step={10}
+                value={customWidth}
+                onChange={(e) => {
+                  const val = Number(e.target.value);
+                  if (Number.isFinite(val)) setCustomWidth(val);
+                }}
+                aria-label="Ancho personalizado (px)"
+                className="docs-live__width-input"
+              />
+              <span>px</span>
+            </label>
+          )}
+        </Flex>
+        <Badge tone="neutral">
+          {targetWidthPx ? `${targetWidthPx}px × ${iframeHeight}px` : `100% × ${iframeHeight}px`}
+        </Badge>
+      </div>
+
+      <div
+        className={`docs-live__grid${stackedLayout || isWideViewport ? ' docs-live__grid--stacked' : ''}`}
+      >
         <div className="docs-live__preview docs-live__preview--sandbox">
           {activeError && (
             <div className="docs-live__error-banner">
               <Alert
                 tone="danger"
-                title={compiled.error ? 'Error de compilación' : 'Error en sandbox'}
+                title={
+                  compiled.error
+                    ? 'Error de compilación TSX'
+                    : cssError
+                      ? 'Error de sintaxis CSS'
+                      : 'Error en sandbox'
+                }
               >
                 <code>{activeError}</code>
               </Alert>
             </div>
           )}
-          <iframe
-            key={sandboxEpoch}
-            ref={iframeRef}
-            title={`Vista previa aislada de ${item.title}`}
-            src={sandboxSrc}
-            sandbox="allow-scripts"
-            className="docs-live__iframe"
-            style={{ height: iframeHeight }}
-            onLoad={() => {
-              iframeRef.current?.contentWindow?.postMessage(
-                { type: 'ping', channel: channelId },
-                '*',
-              );
-            }}
-          />
+          <div
+            className={`docs-live__viewport-stage${targetWidthPx ? ' docs-live__viewport-stage--framed' : ''}`}
+          >
+            <iframe
+              key={sandboxEpoch}
+              ref={iframeRef}
+              title={`Vista previa aislada de ${item.title}`}
+              src={sandboxSrc}
+              sandbox="allow-scripts"
+              className="docs-live__iframe"
+              style={{
+                height: iframeHeight,
+                width: targetWidthPx ? `${targetWidthPx}px` : '100%',
+              }}
+              onLoad={() => {
+                iframeRef.current?.contentWindow?.postMessage(
+                  { type: 'ping', channel: channelId },
+                  '*',
+                );
+              }}
+            />
+          </div>
         </div>
 
         <div className="docs-live__editor-pane">
@@ -479,21 +607,16 @@ export function LiveEditor({
               ))}
             </div>
           )}
-          <label htmlFor={`${scopeId}-editor`} className="docs-live__sr">
-            {activeTab === 'tsx'
-              ? 'Editor de código TSX en tiempo real'
-              : 'Editor de CSS en tiempo real'}
-          </label>
-          <textarea
+          <CodeEditor
             id={`${scopeId}-editor`}
-            spellCheck={false}
-            autoCapitalize="off"
-            autoCorrect="off"
-            value={activeTab === 'tsx' ? code : cssCode}
-            onChange={(e) =>
-              activeTab === 'tsx' ? setCode(e.target.value) : setCssCode(e.target.value)
+            language={activeTab}
+            ariaLabel={
+              activeTab === 'tsx'
+                ? 'Editor de código TSX en tiempo real'
+                : 'Editor de CSS en tiempo real'
             }
-            className="docs-live__textarea"
+            value={activeTab === 'tsx' ? code : cssCode}
+            onChange={(val) => (activeTab === 'tsx' ? setCode(val) : setCssCode(val))}
           />
         </div>
       </div>

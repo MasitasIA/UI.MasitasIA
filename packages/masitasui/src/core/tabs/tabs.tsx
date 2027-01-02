@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  forwardRef,
   useContext,
   useId,
   useMemo,
@@ -29,18 +30,14 @@ function useTabsContext(): TabsContextValue {
 
 export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> {
   value?: string;
-  defaultValue: string;
+  defaultValue?: string;
   onValueChange?: (value: string) => void;
 }
 
-export function Tabs({
-  value,
-  defaultValue,
-  onValueChange,
-  className,
-  children,
-  ...rest
-}: TabsProps) {
+export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
+  { value, defaultValue = '', onValueChange, className, children, ...rest },
+  ref,
+) {
   const baseId = useId();
   const [active, setActive] = useControllableState({
     value,
@@ -55,12 +52,12 @@ export function Tabs({
 
   return (
     <TabsContext.Provider value={ctx}>
-      <div className={cx('ms-tabs', className)} {...rest}>
+      <div ref={ref} className={cx('ms-tabs', className)} {...rest}>
         {children}
       </div>
     </TabsContext.Provider>
   );
-}
+});
 
 export function TabList({ className, onKeyDown, ...rest }: HTMLAttributes<HTMLDivElement>) {
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import { forwardRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import {
   cornerClasses,
   type CornerStyle,
@@ -27,19 +27,22 @@ export interface PixelFrameProps extends HTMLAttributes<HTMLDivElement> {
   size?: number | string;
 }
 
-export function PixelFrame({
-  children,
-  corners = 'pixel',
-  borderStyle = 'solid',
-  shadow = true,
-  padding = 'md',
-  tone = 'surface',
-  borderColor,
-  size,
-  className,
-  style,
-  ...rest
-}: PixelFrameProps) {
+export const PixelFrame = forwardRef<HTMLDivElement, PixelFrameProps>(function PixelFrame(
+  {
+    children,
+    corners = 'pixel',
+    borderStyle = 'solid',
+    shadow = true,
+    padding = 'md',
+    tone = 'surface',
+    borderColor,
+    size,
+    className,
+    style,
+    ...rest
+  },
+  ref,
+) {
   const dimension = typeof size === 'number' ? `${size}px` : size;
   const innerStyle: CSSProperties = {
     ...(borderColor ? ({ ['--ms-corner-border' as string]: borderColor } as CSSProperties) : {}),
@@ -48,6 +51,7 @@ export function PixelFrame({
 
   return (
     <div
+      ref={ref}
       className={cx(
         'ms-frame-wrap',
         shadow && borderStyle !== 'none' && 'ms-frame-wrap--shadow',
@@ -70,4 +74,4 @@ export function PixelFrame({
       </div>
     </div>
   );
-}
+});

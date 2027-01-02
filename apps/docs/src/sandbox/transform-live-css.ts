@@ -1,16 +1,82 @@
 /**
- * Transforma el CSS escrito por el usuario en el editor en vivo del sandbox:
- * 1. Reemplaza `.live-scope` por `#sandbox-root`.
+ * Transforma y valida el CSS escrito por el usuario en el editor en vivo del sandbox:
+ * 1. Reemplaza `.live-scope` (sin corromper `.live-scope-foo`) por `#sandbox-root`.
  * 2. Extrae custom properties (`--*: valor;`) declaradas dentro de bloques `.live-scope` / `:root`
  *    y las propaga en un bloque unlayered hacia `:root`, `html[data-theme]`, `#sandbox-root`,
  *    los elementos `.ms-*` internos y los portales directos en `body`.
- *    Esto permite que variables locales de componente (como `--ms-btn-bg` o `--ms-badge-bg`)
- *    y tokens globales (como `--ms-px` o `--ms-color-primary`) funcionen en tiempo real
- *    venciendo a las declaraciones dentro de `@layer masitas`.
+ * 3. Valida llaves balanceadas y comentarios/strings cerrados para dar feedback inmediato.
  */
 
 function stripCssComments(css: string): string {
   return css.replace(/\/\*[\s\S]*?\*\//g, '');
+}
+
+/** Valida errores estructurales básicos en CSS en vivo. Devuelve `null` si es válido. */
+export function validateLiveCss(css: string): string | null {
+  let depth = 0;
+  let inSingle = false;
+  let inDouble = false;
+  let inComment = false;
+
+  for (let i = 0; i < css.length; i++) {
+    const ch = css[i]!;
+    const next = css[i + 1];
+
+    if (inComment) {
+      if (ch === '*' && next === '/') {
+        inComment = false;
+        i++;
+      }
+      continue;
+    }
+
+    if (inSingle) {
+      if (ch === '\\') {
+        i++;
+      } else if (ch === "'") {
+        inSingle = false;
+      }
+      continue;
+    }
+
+    if (inDouble) {
+      if (ch === '\\') {
+        i++;
+      } else if (ch === '"') {
+        inDouble = false;
+      }
+      continue;
+    }
+
+    if (ch === '/' && next === '*') {
+      inComment = true;
+      i++;
+      continue;
+    }
+    if (ch === "'") {
+      inSingle = true;
+      continue;
+    }
+    if (ch === '"') {
+      inDouble = true;
+      continue;
+    }
+    if (ch === '{') {
+      depth++;
+    } else if (ch === '}') {
+      depth--;
+      if (depth < 0) {
+        return 'Hay una llave de cierre `}` sin su apertura correspondiente `{`.';
+      }
+    }
+  }
+
+  if (inComment) return 'Hay un comentario CSS `/* ... */` sin cerrar.';
+  if (inSingle || inDouble) return 'Hay una cadena de texto entre comillas sin cerrar en el CSS.';
+  if (depth > 0) {
+    return `Falta cerrar ${depth} bloque${depth > 1 ? 's' : ''} CSS (\`}\`).`;
+  }
+  return null;
 }
 
 function isScopeSelector(selectorList: string): boolean {
@@ -29,7 +95,7 @@ function isScopeSelector(selectorList: string): boolean {
 
 /**
  * Extrae las declaraciones `--prop: value;` de bloques de nivel superior dirigidos a
- * `.live-scope`, `#sandbox-root`, `:root` o `html`.
+ * `.live-scope`, `#sandbox-root`, `:root` o `html`, respetando strings entre comillas.
  */
 export function extractScopedCustomProperties(css: string): string[] {
   const clean = stripCssComments(css);
@@ -38,14 +104,33 @@ export function extractScopedCustomProperties(css: string): string[] {
   let i = 0;
   const len = clean.length;
 
+  const advanceString = (quote: string) => {
+    i++;
+    while (i < len) {
+      if (clean[i] === '\\') {
+        i += 2;
+        continue;
+      }
+      if (clean[i] === quote) {
+        i++;
+        break;
+      }
+      i++;
+    }
+  };
+
   while (i < len) {
-    // Saltar espacios en blanco
     while (i < len && /\s/.test(clean[i]!)) i++;
     if (i >= len) break;
 
-    // Leer selector o regla @ hasta '{' o ';'
     const start = i;
-    while (i < len && clean[i] !== '{' && clean[i] !== ';') i++;
+    while (i < len && clean[i] !== '{' && clean[i] !== ';') {
+      if (clean[i] === "'" || clean[i] === '"') {
+        advanceString(clean[i]!);
+      } else {
+        i++;
+      }
+    }
     if (i >= len) break;
 
     if (clean[i] === ';') {
@@ -56,21 +141,24 @@ export function extractScopedCustomProperties(css: string): string[] {
     const header = clean.slice(start, i).trim();
     i++; // saltar '{'
 
-    // Encontrar '}' correspondiente manejando llaves anidadas
     const bodyStart = i;
     let depth = 1;
     while (i < len && depth > 0) {
-      if (clean[i] === '{') depth++;
-      else if (clean[i] === '}') depth--;
+      const ch = clean[i]!;
+      if (ch === "'" || ch === '"') {
+        advanceString(ch);
+        continue;
+      }
+      if (ch === '{') depth++;
+      else if (ch === '}') depth--;
       i++;
     }
     const body = clean.slice(bodyStart, Math.max(bodyStart, i - 1));
 
-    // Ignorar @-rules (@media, @keyframes, etc.) para no alterar su contexto condicional
     if (header.startsWith('@')) continue;
 
     if (isScopeSelector(header)) {
-      const matches = body.matchAll(/(--[A-Za-z0-9_-]+)\s*:\s*([^;{}]+);?/g);
+      const matches = body.matchAll(/(--[A-Za-z0-9_-]+)\s*:\s*((?:[^;{}'"]|'[^']*'|"[^"]*")+);?/g);
       for (const match of matches) {
         const prop = match[1]?.trim();
         const val = match[2]?.trim();
@@ -85,7 +173,7 @@ export function extractScopedCustomProperties(css: string): string[] {
 }
 
 export function transformLiveCss(rawCss: string): string {
-  const rewritten = rawCss.replace(/\.live-scope\b/g, '#sandbox-root');
+  const rewritten = rawCss.replace(/\.live-scope(?![A-Za-z0-9_-])/g, '#sandbox-root');
   const customProps = extractScopedCustomProperties(rawCss);
 
   if (customProps.length === 0) {

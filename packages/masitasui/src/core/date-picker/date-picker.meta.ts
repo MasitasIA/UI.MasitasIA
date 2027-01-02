@@ -23,6 +23,10 @@ export default defineItem({
         { name: 'disabledDates', type: 'readonly string[] | ((iso: string) => boolean)', description: 'Fechas específicas bloqueadas.' },
         { name: 'locale', type: 'string', default: "'es-ES'", description: 'Idioma regional para nombres de meses, días y primer día de la semana.' },
         { name: 'firstDayOfWeek', type: '0 | 1', description: 'Sobrescribe el primer día de la semana (0 = domingo, 1 = lunes).' },
+        { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Tamaño visual del control de entrada.' },
+        { name: 'placeholder', type: 'string', description: 'Texto guía cuando no hay fecha seleccionada.' },
+        { name: 'disabled', type: 'boolean', default: 'false', description: 'Deshabilita la interacción con el selector.' },
+        { name: 'invalid', type: 'boolean', default: 'false', description: 'Marca visualmente el control como inválido.' },
         { name: 'onInvalid', type: '(reason: string) => void', description: 'Notifica props con fechas inexistentes o rangos invertidos.' },
         {
           name: 'corners',

@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  forwardRef,
   useEffect,
   useId,
   useRef,
@@ -8,6 +9,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
+import { composeRefs } from '../../lib/compose-refs';
 import { cornerClasses, type CornerStyle, type PixelBorderStyle } from '../../lib/corners';
 import { cx } from '../../lib/cx';
 import { PixelIcon } from '../../pixel-art/pixel-icon/pixel-icon';
@@ -31,23 +33,26 @@ export interface DrawerProps
   borderStyle?: PixelBorderStyle;
 }
 
-export function Drawer({
-  open,
-  onClose,
-  side = 'right',
-  size = 'md',
-  title,
-  description,
-  footer,
-  closeOnBackdrop = true,
-  showCloseButton = true,
-  closeLabel = 'Cerrar panel',
-  corners,
-  borderStyle,
-  className,
-  children,
-  ...rest
-}: DrawerProps) {
+export const Drawer = forwardRef<HTMLDialogElement, DrawerProps>(function Drawer(
+  {
+    open,
+    onClose,
+    side = 'right',
+    size = 'md',
+    title,
+    description,
+    footer,
+    closeOnBackdrop = true,
+    showCloseButton = true,
+    closeLabel = 'Cerrar panel',
+    corners,
+    borderStyle,
+    className,
+    children,
+    ...rest
+  },
+  forwardedRef,
+) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const pressedOutsideRef = useRef(false);
   const titleId = useId();
@@ -71,7 +76,7 @@ export function Drawer({
 
   return (
     <dialog
-      ref={dialogRef}
+      ref={composeRefs(dialogRef, forwardedRef)}
       aria-labelledby={title ? titleId : undefined}
       aria-describedby={description ? descId : undefined}
       {...({ closedby: closeOnBackdrop ? 'any' : 'closerequest' } as Record<string, unknown>)}
@@ -129,4 +134,4 @@ export function Drawer({
       {footer && <div className="ms-drawer__footer">{footer}</div>}
     </dialog>
   );
-}
+});
