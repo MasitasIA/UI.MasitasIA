@@ -133,6 +133,14 @@ export function DocsLayout() {
         >
           Guía de uso
         </SidebarItem>
+        <SidebarItem
+          active={location.pathname === '/agentes'}
+          icon={<PixelIcon name="sparkles" size={14} />}
+          badge={<Badge tone="accent">SKILL</Badge>}
+          onClick={() => goTo('/agentes')}
+        >
+          Agentes y Skill IA
+        </SidebarItem>
       </SidebarSection>
 
       <SidebarSection title="Sistema de diseño">
@@ -156,6 +164,13 @@ export function DocsLayout() {
           onClick={() => goTo('/bordes')}
         >
           Bordes Pixel Art
+        </SidebarItem>
+        <SidebarItem
+          active={location.pathname === '/recursos'}
+          icon={<PixelIcon name="star" size={14} />}
+          onClick={() => goTo('/recursos')}
+        >
+          Fuentes, Paletas e Íconos
         </SidebarItem>
         <SidebarItem
           active={location.pathname === '/responsive'}

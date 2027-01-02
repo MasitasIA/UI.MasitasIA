@@ -56,6 +56,12 @@ const RoadmapPage = lazy(() =>
 const LicensePage = lazy(() =>
   import('./pages/LicensePage').then((m) => ({ default: m.LicensePage })),
 );
+const AgentsSkillPage = lazy(() =>
+  import('./pages/AgentsSkillPage').then((m) => ({ default: m.AgentsSkillPage })),
+);
+const ResourcesPage = lazy(() =>
+  import('./pages/ResourcesPage').then((m) => ({ default: m.ResourcesPage })),
+);
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -159,8 +165,10 @@ function AppRoutes() {
               <Route path="filosofia" element={<PhilosophyPage />} />
               <Route path="instalacion" element={<InstallPage />} />
               <Route path="guia" element={<GuidePage />} />
+              <Route path="agentes" element={<AgentsSkillPage />} />
               <Route path="temas" element={<ThemesPage />} />
               <Route path="tokens" element={<TokensPage />} />
+              <Route path="recursos" element={<ResourcesPage />} />
               <Route path="bordes" element={<BordersPage />} />
               <Route path="responsive" element={<ResponsivePage />} />
               <Route path="accesibilidad" element={<AccessibilityPage />} />

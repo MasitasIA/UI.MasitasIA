@@ -46,6 +46,15 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         onSelect: () => navigate('/guia'),
       },
       {
+        id: 'page-agentes',
+        group: 'Páginas y guías',
+        title: 'Agentes y Skill IA',
+        subtitle: 'SKILL.md descargable, llms.txt y prompts para Antigravity, Claude Code y Cursor',
+        badge: <Badge tone="accent">SKILL</Badge>,
+        keywords: ['agentes', 'ia', 'ai', 'skill', 'llms', 'claude', 'cursor', 'codex', 'antigravity', 'copilot'],
+        onSelect: () => navigate('/agentes'),
+      },
+      {
         id: 'page-temas',
         group: 'Páginas y guías',
         title: 'Personalizador Visual y Temas',
@@ -71,6 +80,15 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         badge: <Badge tone="primary">Lab</Badge>,
         keywords: ['bordes', 'borders', 'corners', 'redondeados', 'rounded', 'pixel', 'circle', 'pill', 'bevel'],
         onSelect: () => navigate('/bordes'),
+      },
+      {
+        id: 'page-recursos',
+        group: 'Páginas y guías',
+        title: 'Fuentes, Paletas e Íconos recomendados',
+        subtitle: 'Pairings tipográficos, paletas --ms-color-*, PixelIcon nativos y packs recomendados',
+        badge: <Badge tone="secondary">Recursos</Badge>,
+        keywords: ['fuentes', 'fonts', 'tipografia', 'paletas', 'colores', 'iconos', 'icons', 'pixelarticons', 'lucide'],
+        onSelect: () => navigate('/recursos'),
       },
       {
         id: 'page-responsive',

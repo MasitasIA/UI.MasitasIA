@@ -2,6 +2,16 @@
 
 Todas las modificaciones relevantes de **MasitasUI** siguen [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] — Skill IA para agentes (/agentes) y Fuentes, Paletas e Íconos (/recursos)
+
+### Agregado
+- **Skill pública para agentes de IA (`/SKILL.md` y `/llms.txt`)**: generada automáticamente por `scripts/generate-index.ts` con el catálogo completo (103 componentes, 11 categorías y 9 blocks), reglas de `@layer masitas`, tokens `--ms-*`, SSR y comandos CLI.
+- **Nueva sección `/agentes` (`Agentes y Skill IA`)**: prompts listos para pegar a tu agente, copia/descarga directa de `SKILL.md` y guías de instalación para Antigravity, Claude Code, Cursor, Codex y GitHub Copilot.
+- **Nueva sección `/recursos` (`Fuentes, Paletas e Íconos recomendados`)**:
+  - 6 pairings tipográficos gratuitos (OFL) con vista previa y CSS copiable.
+  - 6 paletas de color recomendadas con vista previa en vivo, swatches copiables y exportación `--ms-color-*`.
+  - Galería interactiva de los 32 `<PixelIcon />` nativos (con filtro y copia JSX) + 5 librerías externas recomendadas (`pixelarticons`, `lucide-react`, `@tabler/icons-react`, `@phosphor-icons/react`, `@hackernoon/pixel-icon-library`).
+
 ## [1.4.0] — Nueva categoría E-Commerce (6) y Storefront con fotos reales
 
 ### Agregado

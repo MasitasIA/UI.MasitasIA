@@ -1,6 +1,6 @@
 {
   "name": "@masitasia/ui",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Componentes React con identidad pixel art. Instalalos de a uno con el CLI o usalos como paquete npm.",
   "license": "MIT",
   "type": "module",

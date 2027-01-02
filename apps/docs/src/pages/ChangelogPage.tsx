@@ -1,13 +1,5 @@
 import { Link } from 'react-router-dom';
-import {
-  Badge,
-  Card,
-  CardBody,
-  CardHeader,
-  Divider,
-  Flex,
-  Stack,
-} from 'masitasui';
+import { Badge, Card, CardBody, CardHeader, Divider, Flex, Stack } from 'masitasui';
 import { CATALOG_VERSION } from '../generated/catalog';
 
 interface ReleaseEntry {
@@ -22,10 +14,24 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '1.4.0',
+    version: '1.4.1',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Nueva sección Agentes y Skill IA (/agentes) con SKILL.md y llms.txt públicos generados automáticamente, más nueva sección Fuentes, Paletas e Íconos recomendados (/recursos).',
+    highlights: [
+      'Skill pública para agentes de IA (/SKILL.md y /llms.txt) generada automáticamente desde el catálogo real en cada build, con cabeceras CORS abiertas para lectura directa por agentes.',
+      'Nueva página /agentes con prompts listos para copiar, descarga de SKILL.md e instrucciones paso a paso para Antigravity, Claude Code, Cursor, Codex y GitHub Copilot.',
+      'Nueva página /recursos con 6 combinaciones tipográficas gratuitas (OFL) listas para --ms-font-display / --ms-font-sans, 6 paletas de color con swatches copiables y vista previa en vivo.',
+      'Galería interactiva de los 32 <PixelIcon /> nativos integrados (con búsqueda y copia directa de JSX) + guía de 5 librerías externas de íconos recomendadas (Pixelarticons, Lucide, Tabler, Phosphor y HackerNoon).',
+    ],
+  },
+  {
+    version: '1.4.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Nueva categoría E-Commerce (6 componentes esenciales para tiendas online — 103 componentes totales en 11 categorías), 9.º block CLI ecommerce-storefront y ejemplos prácticos interactivos con fotografías de producto reales.',
     highlights: [

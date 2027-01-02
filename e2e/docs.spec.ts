@@ -192,6 +192,8 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
       '/',
       '/componentes',
       '/ejemplos',
+      '/agentes',
+      '/recursos',
       '/temas',
       '/bordes',
       '/tokens',
@@ -291,5 +293,38 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
         })
         .toBe(true);
     }
+  });
+
+  test('v1.4.1: sección Agentes y Skill IA (/agentes + /SKILL.md + /llms.txt) y Recursos (/recursos)', async ({
+    page,
+    request,
+  }) => {
+    const skillRes = await request.get('/SKILL.md');
+    expect(skillRes.status()).toBe(200);
+    const skillText = await skillRes.text();
+    expect(skillText).toContain('name: masitasui');
+    expect(skillText).toContain('103 componentes');
+
+    const llmsRes = await request.get('/llms.txt');
+    expect(llmsRes.status()).toBe(200);
+    expect(await llmsRes.text()).toContain('/SKILL.md');
+
+    await page.goto('/agentes');
+    await expect(page.getByRole('heading', { name: /Agentes de IA y Skill oficial/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Copiar SKILL\.md completo/i })).toBeVisible();
+
+    await page.goto('/recursos');
+    await expect(
+      page.getByRole('heading', { name: /Fuentes, Paletas e Íconos recomendados/i }),
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Silkscreen + Quicksand' })).toBeVisible();
+
+    await page.getByRole('tab', { name: /Paletas/i }).click();
+    await expect(page.getByText('Carmesí Storefront')).toBeVisible();
+
+    await page.getByRole('tab', { name: /Íconos/i }).click();
+    await expect(page.getByRole('heading', { name: 'Pixelarticons' })).toBeVisible();
+    await page.getByPlaceholder('Filtrar íconos…').fill('heart');
+    await expect(page.getByRole('button', { name: 'heart' })).toBeVisible();
   });
 });

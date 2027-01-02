@@ -34,6 +34,12 @@ export function getStaticRoutesMeta(componentCount: number, version: string): St
         'Patrones recomendados de MasitasUI: MasitasProvider, componentes controlados vs no controlados, composición de formularios, SSR y blocks CLI.',
     },
     {
+      path: '/agentes',
+      title: 'Agentes de IA y Skill oficial (SKILL.md) — MasitasUI',
+      description:
+        'Descargá o enlazá el SKILL.md y llms.txt oficiales de MasitasUI para que Antigravity, Claude Code, Cursor, Codex o Copilot construyan interfaces con la biblioteca.',
+    },
+    {
       path: '/componentes',
       title: `Catálogo de ${componentCount} componentes — MasitasUI`,
       description: `Explorá los ${componentCount} componentes de MasitasUI en 11 categorías: Core UI, Layouts, Pixel Art, Backgrounds, Animations, Transitions, Effects, Cursor Effects, Media & Content, E-Commerce y Data Viz.`,
@@ -61,6 +67,12 @@ export function getStaticRoutesMeta(componentCount: number, version: string): St
       title: 'Bordes redondeados y círculos Pixel Art — MasitasUI',
       description:
         'Laboratorio interactivo de 6 geometrías pixel art (sharp a circle) y 5 estilos de contorno en CSS puro.',
+    },
+    {
+      path: '/recursos',
+      title: 'Fuentes, Paletas e Íconos recomendados — MasitasUI',
+      description:
+        'Guía curada de combinaciones tipográficas, paletas compatibles con --ms-color-*, galería de PixelIcon nativos y librerías de íconos recomendadas.',
     },
     {
       path: '/responsive',

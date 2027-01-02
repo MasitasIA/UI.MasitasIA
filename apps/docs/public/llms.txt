@@ -1,0 +1,20 @@
+# MasitasUI (@masitasia/ui v1.4.1)
+
+> Biblioteca de 103 componentes React + TypeScript con estética SaaS moderna e identidad Pixel Art. Cero dependencias de runtime, CLI + Registry propio y paquete npm.
+
+## Skill para agentes de IA
+- [SKILL.md completo](https://ui.masitasia.com.ar/SKILL.md): Instrucciones listas para instalar como Skill en Antigravity, Claude Code, Cursor, Codex o Copilot.
+
+## Documentación principal
+- [Inicio](https://ui.masitasia.com.ar/): Presentación general y demostración interactiva.
+- [Instalación y CLI](https://ui.masitasia.com.ar/instalacion): React + Vite, Next.js App Router y Tailwind CSS v4.
+- [Guía de uso](https://ui.masitasia.com.ar/guia): MasitasProvider, formularios, SSR y patrones.
+- [Catálogo de 103 componentes](https://ui.masitasia.com.ar/componentes): Explorador por 11 categorías.
+- [Ejemplos y 9 Blocks CLI](https://ui.masitasia.com.ar/ejemplos): Pantallas SaaS, E-Commerce con fotos reales, Checkout, CRM y RPG.
+- [Personalizador y Temas](https://ui.masitasia.com.ar/temas): Editor visual de tokens y exportador CSS / createTheme().
+- [Design Tokens y CSS](https://ui.masitasia.com.ar/tokens): Variables --ms-*, escalas y @layer masitas.
+- [Fuentes, Paletas e Íconos recomendados](https://ui.masitasia.com.ar/recursos): Combinaciones tipográficas, paletas copiables e íconos.
+- [Agentes y Skill IA](https://ui.masitasia.com.ar/agentes): Cómo enseñar MasitasUI a tu agente de programación.
+
+## Registry JSON (máquina)
+- [Índice del registry](https://ui.masitasia.com.ar/r/latest/index.json): Metadatos y archivos de los 117 ítems.
