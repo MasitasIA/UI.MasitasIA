@@ -258,4 +258,38 @@ test.describe('MasitasUI Docs — E2E en navegador real', () => {
     await expect(page.getByRole('heading', { name: 'PixelImageCompare' })).toBeVisible();
     await expect(page.getByRole('slider', { name: /Comparador antes y después/i }).first()).toBeVisible();
   });
+
+  test('v1.4.0: categoría E-Commerce (6), ProductCard y Storefront con fotos reales', async ({
+    page,
+  }) => {
+    await page.goto('/componentes?cat=ecommerce');
+    await expect(page.getByRole('heading', { name: /Catálogo de Componentes \(6\)/i })).toBeVisible();
+
+    await page.goto('/componentes/product-card');
+    await expect(page.getByRole('heading', { name: 'ProductCard' })).toBeVisible();
+    const cardImg = page.locator('.ms-prod-card__img').first();
+    await expect(cardImg).toBeVisible();
+    await cardImg.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => cardImg.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), {
+        message: 'Foto de ProductCard cargada',
+      })
+      .toBe(true);
+
+    await page.goto('/ejemplos');
+    await expect(page.getByRole('heading', { name: /Tienda E-Commerce Completa/i })).toBeVisible();
+    const storefrontImgs = page.locator('.ms-prod-card__img');
+    await expect(storefrontImgs.first()).toBeVisible();
+    const count = await storefrontImgs.count();
+    expect(count).toBeGreaterThanOrEqual(4);
+    for (let i = 0; i < 4; i++) {
+      const img = storefrontImgs.nth(i);
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), {
+          message: `Foto de producto #${i + 1} cargada`,
+        })
+        .toBe(true);
+    }
+  });
 });

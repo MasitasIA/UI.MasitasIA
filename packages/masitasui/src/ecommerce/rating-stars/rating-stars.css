@@ -1,0 +1,59 @@
+@layer masitas {
+  .ms-rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-1);
+    max-width: 100%;
+  }
+
+  .ms-rating--interactive:focus-visible {
+    outline: var(--ms-focus-width) solid var(--ms-color-focus);
+    outline-offset: var(--ms-focus-offset);
+  }
+
+  .ms-rating__stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .ms-rating__star {
+    display: inline-flex;
+    color: var(--ms-color-border-muted);
+  }
+
+  .ms-rating__star--filled {
+    color: var(--ms-color-warning);
+  }
+
+  .ms-rating__star-btn {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform var(--ms-duration-fast) var(--ms-ease-steps);
+  }
+
+  .ms-rating__star-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .ms-rating__val {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text);
+  }
+
+  .ms-rating__count {
+    font-family: var(--ms-font-mono);
+    font-size: 11px;
+    color: var(--ms-color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-rating__star-btn {
+      transition: none;
+    }
+  }
+}

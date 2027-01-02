@@ -1,0 +1,71 @@
+@layer masitas {
+  .ms-cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-3);
+    padding: var(--ms-space-3);
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ms-cart-item__thumb {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: var(--ms-border-width) solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-surface-sunken);
+  }
+
+  .ms-cart-item__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ms-cart-item__info {
+    flex: 1 1 180px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-cart-item__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ms-space-2);
+  }
+
+  .ms-cart-item__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ms-cart-item__title {
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-xs);
+    line-height: 1.3;
+  }
+
+  .ms-cart-item__variant {
+    font-size: 12px;
+    color: var(--ms-color-text-muted);
+  }
+
+  .ms-cart-item__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-2);
+  }
+}

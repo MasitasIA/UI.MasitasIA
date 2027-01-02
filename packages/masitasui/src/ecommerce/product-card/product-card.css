@@ -1,0 +1,90 @@
+@layer masitas {
+  .ms-prod-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-surface);
+    color: var(--ms-color-text);
+    box-shadow: var(--ms-shadow-sm);
+    transition:
+      transform var(--ms-duration-fast) var(--ms-ease-steps),
+      box-shadow var(--ms-duration-fast) var(--ms-ease-steps);
+  }
+
+  .ms-prod-card:hover {
+    transform: translate(calc(var(--ms-px) * -1), calc(var(--ms-px) * -1));
+    box-shadow: var(--ms-shadow-md);
+  }
+
+  .ms-prod-card--out .ms-prod-card__img {
+    filter: grayscale(0.75);
+    opacity: 0.7;
+  }
+
+  .ms-prod-card__media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: var(--ms-border-width) solid var(--ms-color-border-muted);
+    background-color: var(--ms-color-surface-sunken);
+  }
+
+  .ms-prod-card__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ms-prod-card__badge {
+    position: absolute;
+    top: var(--ms-space-2);
+    left: var(--ms-space-2);
+  }
+
+  .ms-prod-card__soldout {
+    position: absolute;
+    bottom: var(--ms-space-2);
+    right: var(--ms-space-2);
+  }
+
+  .ms-prod-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+    padding: var(--ms-space-4);
+  }
+
+  .ms-prod-card__cat {
+    font-family: var(--ms-font-display);
+    font-size: 10px;
+    color: var(--ms-color-text-muted);
+    text-transform: uppercase;
+  }
+
+  .ms-prod-card__title {
+    margin: 0;
+    font-family: var(--ms-font-display);
+    font-size: var(--ms-text-sm);
+    line-height: var(--ms-leading-tight);
+  }
+
+  .ms-prod-card__actions {
+    margin-top: auto;
+    padding-top: var(--ms-space-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ms-space-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ms-prod-card {
+      transition: none;
+    }
+  }
+}

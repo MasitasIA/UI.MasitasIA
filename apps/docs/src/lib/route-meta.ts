@@ -36,13 +36,13 @@ export function getStaticRoutesMeta(componentCount: number, version: string): St
     {
       path: '/componentes',
       title: `Catálogo de ${componentCount} componentes — MasitasUI`,
-      description: `Explorá los ${componentCount} componentes de MasitasUI en 10 categorías: Core UI, Layouts, Pixel Art, Backgrounds, Animations, Transitions, Effects, Cursor Effects, Media & Content y Data Viz.`,
+      description: `Explorá los ${componentCount} componentes de MasitasUI en 11 categorías: Core UI, Layouts, Pixel Art, Backgrounds, Animations, Transitions, Effects, Cursor Effects, Media & Content, E-Commerce y Data Viz.`,
     },
     {
       path: '/ejemplos',
-      title: 'Ejemplos prácticos y 8 Blocks SaaS / E-commerce — MasitasUI',
+      title: 'Ejemplos prácticos y 9 Blocks SaaS / E-commerce — MasitasUI',
       description:
-        'Galería interactiva con 8 blocks instalables por CLI para SaaS, E-commerce, autenticación, precios y gamificación RPG.',
+        'Galería interactiva con 9 blocks instalables por CLI para SaaS, E-commerce con fotos reales, autenticación, precios y gamificación RPG.',
     },
     {
       path: '/temas',

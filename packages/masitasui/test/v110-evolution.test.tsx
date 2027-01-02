@@ -140,8 +140,8 @@ describe('MasitasUI v1.1.0 — correcciones P0 y evolución', () => {
     expect(vars['--ms-focus-width']).toBe('3px');
   });
 
-  it('CLI_BLOCKS incluye los 8 blocks (4 originales + 4 SaaS/E-commerce)', () => {
-    expect(CLI_BLOCKS).toHaveLength(8);
+  it('CLI_BLOCKS incluye los 9 blocks (4 originales + 4 SaaS/E-commerce + storefront)', () => {
+    expect(CLI_BLOCKS).toHaveLength(9);
     const names = CLI_BLOCKS.map((b) => b.name);
     expect(names).toEqual(
       expect.arrayContaining([
@@ -151,6 +151,7 @@ describe('MasitasUI v1.1.0 — correcciones P0 y evolución', () => {
         'rpg-profile',
         'ecommerce-product',
         'ecommerce-checkout',
+        'ecommerce-storefront',
         'saas-settings',
         'saas-crm-table',
       ]),

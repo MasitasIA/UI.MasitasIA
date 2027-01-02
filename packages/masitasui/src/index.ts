@@ -98,6 +98,12 @@ export { PixelImageCompare, type PixelImageCompareProps } from './media/pixel-im
 export { PixelMediaCard, type PixelMediaCardProps } from './media/pixel-media-card/pixel-media-card';
 export { PixelProse, type PixelProseProps } from './media/pixel-prose/pixel-prose';
 export { PixelVideoPlayer, type PixelVideoPlayerProps } from './media/pixel-video-player/pixel-video-player';
+export { CartItem, type CartItemProps } from './ecommerce/cart-item/cart-item';
+export { CartSummary, type CartSummaryProps } from './ecommerce/cart-summary/cart-summary';
+export { PriceTag, type PriceTagProps } from './ecommerce/price-tag/price-tag';
+export { ProductCard, type ProductCardProps } from './ecommerce/product-card/product-card';
+export { QuantityStepper, type QuantityStepperProps } from './ecommerce/quantity-stepper/quantity-stepper';
+export { RatingStars, type RatingStarsProps } from './ecommerce/rating-stars/rating-stars';
 export { AreaChart, type AreaChartSeries, type AreaChartPointInfo, type AreaChartProps } from './data-viz/area-chart/area-chart';
 export { ChartsContainer, PixelBarChart, PixelLineChart, PixelSparkline, type ChartLegendItem, type ChartsContainerProps, type ChartDatum, type PixelBarChartProps, type PixelLineChartProps } from './data-viz/charts-container/charts-container';
 export { DataTable, type DataTableColumn, type DataTableProps } from './data-viz/data-table/data-table';

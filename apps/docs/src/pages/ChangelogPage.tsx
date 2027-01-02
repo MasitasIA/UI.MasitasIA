@@ -22,10 +22,34 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: '1.3.0',
+    version: '1.4.0',
     date: '2027-01',
     tag: 'Actual',
     tone: 'primary',
+    summary:
+      'Nueva categoría E-Commerce (6 componentes esenciales para tiendas online — 103 componentes totales en 11 categorías), 9.º block CLI ecommerce-storefront y ejemplos prácticos interactivos con fotografías de producto reales.',
+    highlights: [
+      'PriceTag: formato monetario Intl.NumberFormat, precio tachado compareAtPrice, cálculo automático del porcentaje de descuento y soporte de cuotas o sufijo por período.',
+      'RatingStars: calificación de 5 estrellas pixel art en modo solo lectura (con medias estrellas) o selector interactivo por puntero y teclado accesible (role="slider").',
+      'QuantityStepper: selector numérico compacto de unidades con límites min/max, paso configurable, soporte de teclado y estado deshabilitado.',
+      'ProductCard: tarjeta de producto completa con fotografía 1:1, badges de oferta/estado, vista rápida, rating, PriceTag, botón de compra y soporte de stock agotado.',
+      'CartItem y CartSummary: fila de carrito con miniatura, variante, stepper y eliminación + resumen financiero con subtotal, descuentos, envío gratis, cupón promocional y barra de progreso hacia envío gratuito.',
+      'Nuevo block CLI ecommerce-storefront y galería /ejemplos actualizada con 4 fotografías de estudio reales y carrito interactivo con Drawer y cupón MASITA10.',
+    ],
+    newComponents: [
+      { name: 'price-tag', label: 'PriceTag' },
+      { name: 'rating-stars', label: 'RatingStars' },
+      { name: 'quantity-stepper', label: 'QuantityStepper' },
+      { name: 'product-card', label: 'ProductCard' },
+      { name: 'cart-item', label: 'CartItem' },
+      { name: 'cart-summary', label: 'CartSummary' },
+    ],
+  },
+  {
+    version: '1.3.0',
+    date: '2027-01',
+    tag: 'Estable',
+    tone: 'secondary',
     summary:
       'Nueva categoría Media & Content (6 componentes para imágenes, video y contenido editorial — 97 componentes totales en 10 categorías) y categorías del sidebar colapsadas por defecto para ahorrar espacio.',
     highlights: [

@@ -8,6 +8,8 @@ import {
   Card,
   CardBody,
   CardHeader,
+  CartItem,
+  CartSummary,
   Checkbox,
   DataTable,
   Dialog,
@@ -20,12 +22,15 @@ import {
   Input,
   PixelAvatar,
   PixelCard,
-  PixelFrame,
-  PixelIcon,
+  PixelImage,
   PixelInventory,
+  PriceTag,
+  ProductCard,
+  QuantityStepper,
   RadarChart,
   Radio,
   RadioGroup,
+  RatingStars,
   Stack,
   StatCard,
   Stepper,
@@ -69,6 +74,163 @@ function DashboardSaasDemo() {
   );
 }
 
+const STORE_PRODUCTS = [
+  {
+    id: 'hoodie',
+    title: 'Buzo Streetwear Carmesí',
+    category: 'Indumentaria',
+    price: 54,
+    compareAtPrice: 72,
+    rating: 4.9,
+    reviewCount: 128,
+    badge: 'TOP VENTAS',
+    image: '/demo/ecommerce/hoodie-crimson.jpg',
+  },
+  {
+    id: 'keyboard',
+    title: 'Teclado Mecánico 75% Retro',
+    category: 'Hardware',
+    price: 129,
+    compareAtPrice: 149,
+    rating: 4.8,
+    reviewCount: 84,
+    badge: 'NUEVO',
+    image: '/demo/ecommerce/keyboard-retro.jpg',
+  },
+  {
+    id: 'mug',
+    title: 'Taza Cerámica Artesanal',
+    category: 'Accesorios',
+    price: 24,
+    rating: 4.7,
+    reviewCount: 62,
+    image: '/demo/ecommerce/mug-ceramic.jpg',
+  },
+  {
+    id: 'headphones',
+    title: 'Auriculares Studio Wireless',
+    category: 'Audio',
+    price: 168,
+    compareAtPrice: 199,
+    rating: 5.0,
+    reviewCount: 51,
+    badge: '-16%',
+    image: '/demo/ecommerce/headphones-studio.jpg',
+  },
+];
+
+function EcommerceStorefrontDemo() {
+  const [cat, setCat] = useState('all');
+  const [query, setQuery] = useState('');
+  const [cartOpen, setCartOpen] = useState(false);
+  const [discount, setDiscount] = useState(0);
+  const [cart, setCart] = useState<Record<string, number>>({ hoodie: 1, mug: 1 });
+
+  const filtered = STORE_PRODUCTS.filter((p) => {
+    if (cat !== 'all' && p.category !== cat) return false;
+    return p.title.toLowerCase().includes(query.trim().toLowerCase());
+  });
+
+  const cartEntries = Object.entries(cart)
+    .map(([id, qty]) => ({ product: STORE_PRODUCTS.find((p) => p.id === id), qty }))
+    .filter(
+      (entry): entry is { product: (typeof STORE_PRODUCTS)[number]; qty: number } =>
+        Boolean(entry.product && entry.qty > 0),
+    );
+
+  const totalItems = cartEntries.reduce((sum, e) => sum + e.qty, 0);
+  const subtotal = cartEntries.reduce((sum, e) => sum + e.product.price * e.qty, 0);
+
+  return (
+    <Stack gap={4}>
+      <Flex justify="between" align="center" wrap="wrap" gap={2}>
+        <Flex gap={1} wrap="wrap">
+          {['all', 'Indumentaria', 'Hardware', 'Accesorios', 'Audio'].map((c) => (
+            <Button
+              key={c}
+              size="sm"
+              variant={cat === c ? 'primary' : 'outline'}
+              onClick={() => setCat(c)}
+            >
+              {c === 'all' ? 'Todos' : c}
+            </Button>
+          ))}
+        </Flex>
+        <Flex gap={2} align="center" wrap="wrap">
+          <Input
+            size="sm"
+            aria-label="Buscar productos en tienda"
+            placeholder="Buscar producto…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            style={{ width: 190 }}
+          />
+          <Button size="sm" variant="secondary" onClick={() => setCartOpen(true)}>
+            Carrito ({totalItems})
+          </Button>
+        </Flex>
+      </Flex>
+
+      <Grid columns={2} gap={4}>
+        {filtered.map((p) => (
+          <ProductCard
+            key={p.id}
+            image={p.image}
+            category={p.category}
+            title={p.title}
+            price={p.price}
+            compareAtPrice={p.compareAtPrice}
+            rating={p.rating}
+            reviewCount={p.reviewCount}
+            badge={p.badge}
+            corners="pixel"
+            onAddToCart={() => {
+              setCart((prev) => ({ ...prev, [p.id]: (prev[p.id] ?? 0) + 1 }));
+              setCartOpen(true);
+            }}
+          />
+        ))}
+      </Grid>
+
+      <Drawer
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        title={`Tu carrito (${totalItems})`}
+      >
+        <Stack gap={3}>
+          {cartEntries.map(({ product, qty }) => (
+            <CartItem
+              key={product.id}
+              image={product.image}
+              title={product.title}
+              variant={product.category}
+              unitPrice={product.price}
+              quantity={qty}
+              onQuantityChange={(next) => setCart((prev) => ({ ...prev, [product.id]: next }))}
+              onRemove={() =>
+                setCart((prev) => {
+                  const next = { ...prev };
+                  delete next[product.id];
+                  return next;
+                })
+              }
+            />
+          ))}
+          <CartSummary
+            subtotal={subtotal}
+            shipping={12}
+            discount={discount}
+            freeShippingThreshold={150}
+            couponPlaceholder="Probá MASITA10"
+            onApplyCoupon={(code) => setDiscount(code.toUpperCase() === 'MASITA10' ? 10 : 0)}
+            onCheckout={() => setCartOpen(false)}
+          />
+        </Stack>
+      </Drawer>
+    </Stack>
+  );
+}
+
 function EcommerceProductDemo() {
   const [size, setSize] = useState('M');
   const [color, setColor] = useState<'frutilla' | 'dulce' | 'menta'>('frutilla');
@@ -80,28 +242,26 @@ function EcommerceProductDemo() {
       <CardBody>
         <Grid columns={2} gap={5}>
           <Stack gap={3}>
-            <PixelFrame
-              corners="pixel-lg"
-              borderStyle="double"
-              tone={color === 'frutilla' ? 'primary' : color === 'dulce' ? 'secondary' : 'accent'}
-              style={{ minHeight: 200, display: 'grid', placeItems: 'center' }}
-            >
-              <Stack gap={2} align="center">
-                <PixelIcon name="star" size={44} />
-                <Badge tone="neutral">EDICIÓN PIXEL 2027</Badge>
-              </Stack>
-            </PixelFrame>
+            <PixelImage
+              src="/demo/ecommerce/hoodie-crimson.jpg"
+              alt="Buzo Streetwear Carmesí"
+              aspectRatio="1/1"
+              corners="pixel"
+              zoomable
+              caption="Fotografía de estudio real — tocá la lupa para ampliar."
+            />
             <Flex gap={2} wrap="wrap">
               <Badge tone="success">En stock (14 u.)</Badge>
               <Badge tone="info">Envío 24hs</Badge>
-              <Badge tone="secondary">4.9 ★ (128 reseñas)</Badge>
             </Flex>
           </Stack>
           <Stack gap={3}>
             <Badge tone="primary">NUEVO LANZAMIENTO</Badge>
             <strong style={{ fontFamily: 'var(--ms-font-display)', fontSize: 18 }}>
-              Buzo Arcade Masitas Pro — ${48 * qty} USD
+              Buzo Streetwear Carmesí
             </strong>
+            <RatingStars value={4.9} count={128} showValue readOnly />
+            <PriceTag price={54 * qty} compareAtPrice={72 * qty} currency="USD" size="lg" />
             <Flex gap={2} wrap="wrap">
               {(['frutilla', 'dulce', 'menta'] as const).map((c) => (
                 <Button
@@ -122,20 +282,14 @@ function EcommerceProductDemo() {
               ))}
             </Flex>
             <Flex gap={2} align="center" wrap="wrap">
-              <Button size="sm" variant="outline" onClick={() => setQty((n) => Math.max(1, n - 1))}>
-                −
-              </Button>
-              <strong>{qty}</strong>
-              <Button size="sm" variant="outline" onClick={() => setQty((n) => Math.min(10, n + 1))}>
-                +
-              </Button>
+              <QuantityStepper value={qty} onValueChange={setQty} min={1} max={10} size="sm" corners="pixel" />
               <Button size="sm" onClick={() => setAdded(true)}>
                 Agregar al carrito
               </Button>
             </Flex>
             {added && (
               <Alert tone="success" title="Agregado al carrito" onDismiss={() => setAdded(false)}>
-                {qty}× Buzo ({color}, talle {size}) — Total ${48 * qty} USD.
+                {qty}× Buzo ({color}, talle {size}) — Total ${54 * qty} USD.
               </Alert>
             )}
           </Stack>
@@ -450,6 +604,11 @@ const BLOCK_PREVIEWS: Record<string, { render: () => ReactNode; whenToUse: strin
   'dashboard-saas': {
     render: () => <DashboardSaasDemo />,
     whenToUse: 'Paneles de analítica SaaS, métricas de producto y seguimiento de KPIs semanales.',
+  },
+  'ecommerce-storefront': {
+    render: () => <EcommerceStorefrontDemo />,
+    whenToUse:
+      'Tiendas online completas con catálogo filtrable de fotos reales, ProductCard, Drawer de carrito y CartSummary.',
   },
   'ecommerce-product': {
     render: () => <EcommerceProductDemo />,

@@ -471,6 +471,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ui.masitasia.com.ar/componentes/cart-item</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/cart-summary</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/price-tag</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/product-card</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/quantity-stepper</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ui.masitasia.com.ar/componentes/rating-stars</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ui.masitasia.com.ar/componentes/area-chart</loc>
     <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>

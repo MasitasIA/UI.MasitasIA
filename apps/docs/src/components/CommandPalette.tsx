@@ -102,10 +102,10 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       {
         id: 'page-ejemplos',
         group: 'Páginas y guías',
-        title: 'Ejemplos prácticos y 8 Blocks CLI',
-        subtitle: 'Pantallas SaaS, E-commerce, Checkout, CRM, Configuración y RPG',
-        badge: <Badge tone="accent">8 Blocks</Badge>,
-        keywords: ['ejemplos', 'blocks', 'saas', 'ecommerce', 'checkout', 'crm', 'dashboard'],
+        title: 'Ejemplos prácticos y 9 Blocks CLI',
+        subtitle: 'Tienda E-Commerce con fotos reales, Checkout, SaaS, CRM, Configuración y RPG',
+        badge: <Badge tone="accent">9 Blocks</Badge>,
+        keywords: ['ejemplos', 'blocks', 'saas', 'ecommerce', 'storefront', 'checkout', 'crm', 'dashboard'],
         onSelect: () => navigate('/ejemplos'),
       },
       {

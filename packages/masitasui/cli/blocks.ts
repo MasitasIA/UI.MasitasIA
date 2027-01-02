@@ -843,6 +843,212 @@ export function SaasCrmTableBlock() {
 }
 `,
   },
+  {
+    name: 'ecommerce-storefront',
+    title: 'Tienda E-Commerce Completa',
+    category: 'E-commerce',
+    description:
+      'Catálogo filtrable con ProductCards de fotos reales, buscador, carrito lateral interactivo (Drawer + CartItem + CartSummary) y cupón de descuento.',
+    components: [
+      'product-card',
+      'cart-item',
+      'cart-summary',
+      'drawer',
+      'badge',
+      'button',
+      'input',
+      'grid',
+      'flex',
+      'stack',
+    ],
+    fileBaseName: 'EcommerceStorefrontBlock',
+    renderSource: (lang) => `'use client';
+
+import { useMemo, useState } from 'react';
+import { Badge } from '../badge/badge';
+import { Button } from '../button/button';
+import { CartItem } from '../cart-item/cart-item';
+import { CartSummary } from '../cart-summary/cart-summary';
+import { Drawer } from '../drawer/drawer';
+import { Flex } from '../flex/flex';
+import { Grid } from '../grid/grid';
+import { Input } from '../input/input';
+import { ProductCard } from '../product-card/product-card';
+import { Stack } from '../stack/stack';
+
+${lang === 'tsx' ? `interface StoreProduct {
+  id: string;
+  title: string;
+  category: string;
+  price: number;
+  compareAtPrice?: number;
+  rating: number;
+  reviewCount: number;
+  badge?: string;
+  image: string;
+}
+
+` : ''}const PRODUCTS${lang === 'tsx' ? ': StoreProduct[]' : ''} = [
+  {
+    id: 'hoodie',
+    title: 'Buzo Streetwear Carmesí',
+    category: 'Indumentaria',
+    price: 54,
+    compareAtPrice: 72,
+    rating: 4.9,
+    reviewCount: 128,
+    badge: 'TOP VENTAS',
+    image: '/demo/ecommerce/hoodie-crimson.jpg',
+  },
+  {
+    id: 'keyboard',
+    title: 'Teclado Mecánico 75% Retro',
+    category: 'Hardware',
+    price: 129,
+    compareAtPrice: 149,
+    rating: 4.8,
+    reviewCount: 84,
+    badge: 'NUEVO',
+    image: '/demo/ecommerce/keyboard-retro.jpg',
+  },
+  {
+    id: 'mug',
+    title: 'Taza Cerámica Artesanal',
+    category: 'Accesorios',
+    price: 24,
+    rating: 4.7,
+    reviewCount: 62,
+    image: '/demo/ecommerce/mug-ceramic.jpg',
+  },
+  {
+    id: 'headphones',
+    title: 'Auriculares Studio Wireless',
+    category: 'Audio',
+    price: 168,
+    compareAtPrice: 199,
+    rating: 5.0,
+    reviewCount: 51,
+    badge: '-16%',
+    image: '/demo/ecommerce/headphones-studio.jpg',
+  },
+];
+
+export function EcommerceStorefrontBlock() {
+  const [query, setQuery] = useState('');
+  const [cat, setCat] = useState('all');
+  const [cartOpen, setCartOpen] = useState(false);
+  const [discount, setDiscount] = useState(0);
+  const [cart, setCart] = useState${lang === 'tsx' ? '<Record<string, number>>' : ''}({ hoodie: 1 });
+
+  const filtered = useMemo(
+    () =>
+      PRODUCTS.filter((p) => {
+        if (cat !== 'all' && p.category !== cat) return false;
+        return p.title.toLowerCase().includes(query.trim().toLowerCase());
+      }),
+    [cat, query],
+  );
+
+  const cartEntries = Object.entries(cart)
+    .map(([id, qty]) => ({ product: PRODUCTS.find((p) => p.id === id), qty }))
+    .filter((entry)${lang === 'tsx' ? ': entry is { product: StoreProduct; qty: number }' : ''} => Boolean(entry.product && entry.qty > 0));
+
+  const totalItems = cartEntries.reduce((sum, e) => sum + e.qty, 0);
+  const subtotal = cartEntries.reduce((sum, e) => sum + e.product.price * e.qty, 0);
+
+  const addToCart = (id${lang === 'tsx' ? ': string' : ''}) => {
+    setCart((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+    setCartOpen(true);
+  };
+
+  return (
+    <Stack gap={4}>
+      <Flex justify="between" align="center" wrap="wrap" gap={2}>
+        <Flex gap={1} wrap="wrap">
+          {['all', 'Indumentaria', 'Hardware', 'Accesorios', 'Audio'].map((c) => (
+            <Button
+              key={c}
+              size="sm"
+              variant={cat === c ? 'primary' : 'outline'}
+              onClick={() => setCat(c)}
+            >
+              {c === 'all' ? 'Todos' : c}
+            </Button>
+          ))}
+        </Flex>
+        <Flex gap={2} align="center" wrap="wrap">
+          <Input
+            size="sm"
+            aria-label="Buscar productos"
+            placeholder="Buscar producto…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            style={{ width: 200 }}
+          />
+          <Button size="sm" variant="secondary" onClick={() => setCartOpen(true)}>
+            Carrito <Badge tone="primary">{totalItems}</Badge>
+          </Button>
+        </Flex>
+      </Flex>
+
+      <Grid columns={2} gap={4}>
+        {filtered.map((p) => (
+          <ProductCard
+            key={p.id}
+            image={p.image}
+            category={p.category}
+            title={p.title}
+            price={p.price}
+            compareAtPrice={p.compareAtPrice}
+            rating={p.rating}
+            reviewCount={p.reviewCount}
+            badge={p.badge}
+            corners="pixel"
+            onAddToCart={() => addToCart(p.id)}
+          />
+        ))}
+      </Grid>
+
+      <Drawer
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        title={\`Tu carrito (\${totalItems})\`}
+      >
+        <Stack gap={3}>
+          {cartEntries.map(({ product, qty }) => (
+            <CartItem
+              key={product.id}
+              image={product.image}
+              title={product.title}
+              variant={product.category}
+              unitPrice={product.price}
+              quantity={qty}
+              onQuantityChange={(next) => setCart((prev) => ({ ...prev, [product.id]: next }))}
+              onRemove={() =>
+                setCart((prev) => {
+                  const copy = { ...prev };
+                  delete copy[product.id];
+                  return copy;
+                })
+              }
+            />
+          ))}
+          <CartSummary
+            subtotal={subtotal}
+            shipping={12}
+            discount={discount}
+            freeShippingThreshold={150}
+            couponPlaceholder="Usá MASITA10"
+            onApplyCoupon={(code) => setDiscount(code.toUpperCase() === 'MASITA10' ? 10 : 0)}
+            onCheckout={() => setCartOpen(false)}
+          />
+        </Stack>
+      </Drawer>
+    </Stack>
+  );
+}
+`,
+  },
 ];
 
 export function findCliBlock(name: string): CliBlockDefinition | undefined {

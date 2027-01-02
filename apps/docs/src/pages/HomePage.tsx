@@ -49,6 +49,7 @@ const demoBars = [
       'effects',
       'cursor-effects',
       'media',
+      'ecommerce',
     ]),
     color: 'var(--ms-color-chart-4)',
   },

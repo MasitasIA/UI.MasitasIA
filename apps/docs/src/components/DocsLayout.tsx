@@ -185,7 +185,7 @@ export function DocsLayout() {
         <SidebarItem
           active={location.pathname === '/ejemplos'}
           icon={<PixelIcon name="star" size={14} />}
-          badge={<Badge tone="accent">8</Badge>}
+          badge={<Badge tone="accent">9</Badge>}
           onClick={() => goTo('/ejemplos')}
         >
           Ejemplos y Blocks

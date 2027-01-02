@@ -1,0 +1,55 @@
+@layer masitas {
+  .ms-price {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--ms-space-2);
+    max-width: 100%;
+  }
+
+  .ms-price__current {
+    font-family: var(--ms-font-display);
+    font-weight: 700;
+    color: var(--ms-color-text);
+    line-height: 1.1;
+  }
+
+  .ms-price--sm .ms-price__current {
+    font-size: var(--ms-text-sm);
+  }
+
+  .ms-price--md .ms-price__current {
+    font-size: var(--ms-text-lg);
+  }
+
+  .ms-price--lg .ms-price__current {
+    font-size: var(--ms-text-2xl);
+  }
+
+  .ms-price__period {
+    font-family: var(--ms-font-body);
+    font-size: 0.68em;
+    font-weight: 500;
+    color: var(--ms-color-text-muted);
+    margin-left: 2px;
+  }
+
+  .ms-price__compare {
+    font-family: var(--ms-font-mono);
+    font-size: var(--ms-text-xs);
+    color: var(--ms-color-text-muted);
+    text-decoration: line-through;
+  }
+
+  .ms-price__discount {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border: var(--ms-border-width) solid var(--ms-color-border);
+    background-color: var(--ms-color-success);
+    color: var(--ms-color-success-contrast);
+    font-family: var(--ms-font-display);
+    font-size: 10px;
+    line-height: 1.2;
+  }
+}

@@ -370,6 +370,32 @@ function buildExtraProps(
           </>
         ),
       };
+    case 'product-card':
+      return {
+        extraProps: {
+          image: '/demo/ecommerce/hoodie-crimson.jpg',
+          reviewCount: 128,
+          style: { maxWidth: 280 },
+          onAddToCart: () => {},
+        },
+      };
+    case 'cart-item':
+      return {
+        extraProps: {
+          image: '/demo/ecommerce/keyboard-retro.jpg',
+          style: { maxWidth: 420 },
+          onQuantityChange: () => {},
+          onRemove: () => {},
+        },
+      };
+    case 'cart-summary':
+      return {
+        extraProps: {
+          style: { maxWidth: 360 },
+          onApplyCoupon: () => {},
+          onCheckout: () => {},
+        },
+      };
     default:
       return { extraProps: {} };
   }
@@ -520,6 +546,15 @@ function serializeFullDemo(
       break;
     case 'pixel-prose':
       bodyChildren = '\n      <h2>Título editorial</h2>\n      <p>Contenido con Quicksand y Silkscreen.</p>\n    ';
+      break;
+    case 'product-card':
+      extraAttrs = ' image="/demo/ecommerce/hoodie-crimson.jpg" reviewCount={128} onAddToCart={() => {}}';
+      break;
+    case 'cart-item':
+      extraAttrs = ' image="/demo/ecommerce/keyboard-retro.jpg" onQuantityChange={() => {}} onRemove={() => {}}';
+      break;
+    case 'cart-summary':
+      extraAttrs = ' onApplyCoupon={() => {}} onCheckout={() => {}}';
       break;
     default:
       break;

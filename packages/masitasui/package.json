@@ -1,6 +1,6 @@
 {
   "name": "@masitasia/ui",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Componentes React con identidad pixel art. Instalalos de a uno con el CLI o usalos como paquete npm.",
   "license": "MIT",
   "type": "module",
@@ -379,6 +379,30 @@
     "./pixel-video-player": {
       "types": "./dist/media/pixel-video-player/pixel-video-player.d.ts",
       "import": "./dist/media/pixel-video-player/pixel-video-player.js"
+    },
+    "./cart-item": {
+      "types": "./dist/ecommerce/cart-item/cart-item.d.ts",
+      "import": "./dist/ecommerce/cart-item/cart-item.js"
+    },
+    "./cart-summary": {
+      "types": "./dist/ecommerce/cart-summary/cart-summary.d.ts",
+      "import": "./dist/ecommerce/cart-summary/cart-summary.js"
+    },
+    "./price-tag": {
+      "types": "./dist/ecommerce/price-tag/price-tag.d.ts",
+      "import": "./dist/ecommerce/price-tag/price-tag.js"
+    },
+    "./product-card": {
+      "types": "./dist/ecommerce/product-card/product-card.d.ts",
+      "import": "./dist/ecommerce/product-card/product-card.js"
+    },
+    "./quantity-stepper": {
+      "types": "./dist/ecommerce/quantity-stepper/quantity-stepper.d.ts",
+      "import": "./dist/ecommerce/quantity-stepper/quantity-stepper.js"
+    },
+    "./rating-stars": {
+      "types": "./dist/ecommerce/rating-stars/rating-stars.d.ts",
+      "import": "./dist/ecommerce/rating-stars/rating-stars.js"
     },
     "./area-chart": {
       "types": "./dist/data-viz/area-chart/area-chart.d.ts",

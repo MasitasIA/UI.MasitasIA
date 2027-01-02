@@ -2,6 +2,18 @@
 
 Todas las modificaciones relevantes de **MasitasUI** siguen [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] — Nueva categoría E-Commerce (6) y Storefront con fotos reales
+
+### Agregado
+- **Nueva categoría `E-Commerce` (`ecommerce`)** con 6 componentes (103 componentes totales en 11 categorías):
+  - `PriceTag`: formato de moneda `Intl.NumberFormat`, precio tachado `compareAtPrice`, badge de porcentaje automático y texto de cuotas/período.
+  - `RatingStars`: estrellas pixel art en modo solo lectura (con medias estrellas) o selector interactivo accesible (`role="slider"`).
+  - `QuantityStepper`: selector compacto de unidades con límites `min`/`max`, `step` y navegación por teclado.
+  - `ProductCard`: tarjeta de catálogo con fotografía 1:1, badges, vista rápida, calificación, precio y acción de compra con control de stock.
+  - `CartItem`: línea de producto en carrito con miniatura, variante, `QuantityStepper`, subtotal de línea y botón quitar.
+  - `CartSummary`: resumen de compra con subtotal, descuentos, envío, impuestos, cupón promocional y barra de progreso hacia envío gratis.
+- **9.º block CLI `ecommerce-storefront`** y demos interactivas en `/ejemplos` con 4 fotografías de producto reales (`hoodie-crimson.jpg`, `keyboard-retro.jpg`, `mug-ceramic.jpg`, `headphones-studio.jpg`), filtros, carrito en `Drawer` y cupón `MASITA10`.
+
 ## [1.3.0] — Nueva categoría Media & Content (6) y Sidebar colapsable
 
 ### Agregado
